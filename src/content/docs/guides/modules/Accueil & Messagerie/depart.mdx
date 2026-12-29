@@ -1,0 +1,68 @@
+---
+slug: guides/modules/depart
+title: Départ
+description: Découvrez comment configurer les messages et bannières de départ sur Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps, Badge } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Image, Power, PowerOff, Settings, TestTubeDiagonal, Trash2 } from 'lucide-react';
+
+## Où trouver le module Départ ?
+
+Vous trouverez le module Départ dans la commande `/config` du bot.
+Vous pouvez y accéder de deux façons différentes :
+1. En utilisant la commande directe : `/config module:Départ`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Accueil & Messagerie** et enfin le module **Départ** dans le menu déroulant.
+
+Vous pouvez également ajuster les paramètres de ce module depuis le Dashboard Web de Lyxios.
+
+## À quoi sert le module Départ ?
+
+Le module **Départ** permet d'envoyer automatiquement un message personnalisé dans un salon défini lorsqu'un membre (hors bots) quitte votre serveur.
+Vous pouvez personnaliser le texte avec des variables dynamiques et, si vous le souhaitez, y associer une bannière de départ générée automatiquement avec une image de fond personnalisée.
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration du module Départ, utilisez les contrôles suivants :
+
+<Steps>
+1. **Activer ou désactiver le module** : Utilisez le bouton <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> ou <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> pour basculer l'état du module.
+2. **Le salon de départ** : Dans le menu déroulant <span class="discord-element discord-select">Configurer le salon de départ <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez le salon textuel dans lequel les messages de départ seront envoyés. *(Note : La sélection d'un salon active automatiquement le module. Si vous cliquez sur `Message` avant d'avoir défini un salon, le bot utilise le salon système du serveur s'il existe, sinon il vous demandera de configurer un salon d'abord).*
+3. **Le message de départ** : Cliquez sur le bouton <span class="discord-element discord-btn-secondary"><Settings size={14} style={{ marginRight: '4px' }} /> Message</span> pour définir votre texte (1500 caractères maximum). Vous pouvez y intégrer des variables dynamiques (voir [la section ci-dessous](#variables-disponibles-pour-le-message)).
+4. **L'image de fond (Optionnel)** : Cliquez sur le bouton <span class="discord-element discord-btn-primary"><Image size={14} style={{ marginRight: '4px' }} /> Image</span> pour fournir l'URL d'une image de fond qui servira à générer la carte de départ. Pour la retirer, cliquez sur <span class="discord-element discord-btn-secondary"><Trash2 size={14} style={{ marginRight: '4px' }} /> Supprimer l'image</span>.
+</Steps>
+
+Utilisez <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu **Accueil & Messagerie**.
+
+<Aside type="tip" title="Testez votre configuration !">
+Cliquez sur le bouton <span class="discord-element discord-btn-primary"><TestTubeDiagonal size={14} style={{ marginRight: '4px' }} /> Tester</span> pour vérifier le rendu : Lyxios simule votre départ et envoie réellement le message (et la bannière si configurée) **dans le salon de départ configuré**, puis vous affiche une confirmation éphémère (`Message de départ de test envoyé !`).
+</Aside>
+
+---
+
+## Variables disponibles pour le message
+
+* <Badge text="{user.name}" variant="note" /> : Affiche le nom d'utilisateur du membre qui a quitté.
+* <Badge text="{user.id}" variant="note" /> : Affiche l'identifiant (ID) unique du membre.
+* <Badge text="{server.name}" variant="note" /> : Affiche le nom de votre serveur.
+* <Badge text="{server.member_count}" variant="note" /> : Affiche le nombre de membres *humains* restants sur le serveur après le départ.
+* <Badge text="{user.mention}" variant="note" /> ou <Badge text="{user}" variant="note" /> : Mentionne le membre *(déconseillé dans un message de départ, le membre ayant déjà quitté le serveur)*.
+
+---
+
+## À propos de l'image de départ
+
+Si vous fournissez une URL d'image valide, Lyxios génère dynamiquement une bannière au format **1500×600 pixels** :
+
+* **Traitement visuel** : Redimensionnement paysage sans déformation, léger flou gaussien et voile assombri pour la lisibilité.
+* **Avatar & Couleur** : Avatar circulaire du membre entouré de la couleur dominante de l'image de fond, avec contraste automatique du texte (blanc ou noir selon la luminosité).
+* **Texte affiché** : Titre `AU REVOIR` (ou `GOODBYE` si la langue du serveur est l'anglais), nom du membre et sous-titre `Il reste X membres.` (ou `X members remaining.`).
+
+Si aucune image n'est définie ou si l'URL devient inaccessible, le bot bascule automatiquement vers un Embed classique indiquant la date et l'heure du départ.
+
+<Aside type="caution" title="Attention aux liens Discord (CDN)">
+N'utilisez **jamais** de liens d'images hébergées sur Discord (`cdn.discordapp.com` ou `media.discordapp.net`) : ces liens sont refusés par le module car ils expirent avec le temps. Utilisez un hébergeur permanent comme **[Imgur](https://imgur.com/)**.
+</Aside>

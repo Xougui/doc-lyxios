@@ -1,0 +1,113 @@
+---
+slug: guides/feu-de-camp/index
+title: Feu de camp
+description: Guide complet pour lancer un feu de camp interactif avec /feudecamp, gérer le lobby et découvrir les 8 mini-jeux de Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 0
+  badge:
+    text: Nouveau
+    variant: tip
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import { Candy, ChevronDown, Dices, FlameKindling, Repeat } from 'lucide-react';
+
+La commande `/feudecamp` allume un **feu de camp interactif** dans le salon où elle est exécutée. Jusqu'à **10 participants** peuvent s'installer autour du foyer, entretenir les flammes, griller des marshmallows et enchaîner **8 mini-jeux** (duels et jeux de groupe) avec classement en direct et bilan de fin de veillée.
+
+---
+
+## Lancer un feu de camp
+
+<Steps>
+1. **Exécuter la commande** : Tapez `/feudecamp` dans un salon texte du serveur.
+2. **Rejoindre le cercle** : Cliquez sur <span class="discord-element discord-btn-success">Rejoindre</span>. L'auteur de la commande est automatiquement désigné comme **Hôte**.
+3. **Attendre les participants** : Il faut **2 joueurs minimum** pour lancer les mini-jeux (**3 joueurs minimum** pour le Mini-Imposteur).
+4. **Choisir une activité** : L'hôte sélectionne un jeu dans <span class="discord-element discord-select">Choisir un mini-jeu (Hôte) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> ou clique sur <span class="discord-element discord-btn-primary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span>.
+</Steps>
+
+<Aside type="note" title="Limites et temps d'attente">
+- `/feudecamp` fonctionne uniquement sur un serveur (cooldown de **30 secondes** par utilisateur).
+- Un utilisateur ne peut héberger qu'un seul feu de camp actif à la fois par serveur, et un seul feu peut être allumé par salon.
+- Après **15 minutes** d'inactivité, le feu s'éteint automatiquement et le bilan est sauvegardé.
+</Aside>
+
+---
+
+## Contrôles du lobby
+
+Le lobby affiche l'intensité du foyer (**10 %** à **100 %**, initialisée à **70 %**), le nombre de parties jouées, le dernier événement et le classement en direct (points et marshmallows grillés).
+
+| Contrôle | Interface Discord | Fonctionnement |
+| :--- | :--- | :--- |
+| **Rejoindre** | <span class="discord-element discord-btn-success">Rejoindre</span> | Ajoute le membre au cercle (devient **Complet (10/10)** à 10 joueurs). |
+| **Quitter** | <span class="discord-element discord-btn-secondary">Quitter</span> | Retire le membre. Si l'hôte quitte alors qu'il reste des joueurs, le rôle est transféré au participant suivant. S'il était seul, le feu s'éteint. |
+| **Bois** | <span class="discord-element discord-btn-secondary"><FlameKindling size={14} style={{ marginRight: '4px' }} /> Bois</span> | Cooldown de **10 s**. Ajoute une bûche (**+15 %** d'intensité) et affiche une anecdote. Événements aléatoires : **bûche dorée** (+1 pt, 12 %) ou **rafale de vent** (annule le gain, 10 %). |
+| **Marshmallow** | <span class="discord-element discord-btn-secondary"><Candy size={14} style={{ marginRight: '4px' }} /> Marshmallow</span> | Cooldown de **10 s**. Grille un marshmallow avec un résultat aléatoire comptabilisé dans le bilan. |
+| **Sélecteur de jeu** | <span class="discord-element discord-select">Choisir un mini-jeu (Hôte) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> | Réservé à l'hôte. Désactivé sous 2 joueurs. Chaque partie lancée réduit l'intensité du feu de **10 %**. |
+| **Jeu au sort** | <span class="discord-element discord-btn-primary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> | Réservé à l'hôte. Tire un mini-jeu éligible au hasard puis sélectionne les joueurs. |
+| **Éteindre le feu** | <span class="discord-element discord-btn-danger">Éteindre le feu</span> | Réservé à l'hôte. Ferme le lobby et affiche le bilan de la veillée. |
+
+Pendant une partie, l'hôte peut utiliser <span class="discord-element discord-btn-secondary">Interrompre (Hôte)</span> pour revenir au lobby. En fin de manche de groupe, les boutons <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> et <span class="discord-element discord-btn-primary">Retourner autour du feu</span> permettent d'enchaîner.
+
+---
+
+## Mini-jeux de duel (2 joueurs tirés au sort)
+
+<CardGrid>
+  <LinkCard
+    title="Puissance 4"
+    description="Alignez 4 pions avant votre adversaire (+2 pts, paris +1 pt)."
+    href="/guides/feu-de-camp/puissance-4/"
+  />
+  <LinkCard
+    title="Morpion"
+    description="Alignez 3 symboles sur la grille avant votre adversaire (+2 pts, paris +1 pt)."
+    href="/guides/feu-de-camp/morpion/"
+  />
+  <LinkCard
+    title="Jeu des Bâtonnets (Nim)"
+    description="Retirez 1, 2 ou 3 bûches à votre tour sans prendre la dernière (+2 pts, paris +1 pt)."
+    href="/guides/feu-de-camp/jeu-des-batonnets/"
+  />
+  <LinkCard
+    title="Réflexe Étincelle"
+    description="Ne cliquez pas au rouge, tirez dès que le signal passe au vert (+2 pts, paris +1 pt)."
+    href="/guides/feu-de-camp/reflexe-etincelle/"
+  />
+</CardGrid>
+
+---
+
+## Mini-jeux de groupe
+
+<CardGrid>
+  <LinkCard
+    title="Pierre-Feuille-Ciseaux"
+    description="2 à 5 joueurs tirés au sort votent secrètement (+1 pt)."
+    href="/guides/feu-de-camp/pierre-feuille-ciseaux/"
+  />
+  <LinkCard
+    title="Mini-Imposteur"
+    description="3+ joueurs : discutez et démasquez le mot intrus (+1 pt innocents / +2 pts imposteur)."
+    href="/guides/feu-de-camp/mini-imposteur/"
+  />
+  <LinkCard
+    title="Vrai ou Faux"
+    description="Quiz rapide de 182 questions sans doublon par session (+1 à +4 pts)."
+    href="/guides/feu-de-camp/vrai-ou-faux/"
+  />
+  <LinkCard
+    title="Devine le nombre"
+    description="Trouvez le nombre secret entre 1 et 100 (+2 pts plus proche / +3 pts exact)."
+    href="/guides/feu-de-camp/devine-le-nombre/"
+  />
+</CardGrid>
+
+---
+
+## Sauvegarde des scores et stabilité
+
+- **Persistance SQLite** : à la fermeture ou à l'expiration du feu, les points, marshmallows grillés et parties jouées sont sauvegardés pour chaque participant.
+- **Sessions actives** : en cas de redémarrage du bot, les feux de camp orphelins sont automatiquement fermés avec un message dédié.
+- **Départ du serveur** : si un membre quitte le serveur Discord pendant la session, le lobby ou la partie en cours se met à jour automatiquement.

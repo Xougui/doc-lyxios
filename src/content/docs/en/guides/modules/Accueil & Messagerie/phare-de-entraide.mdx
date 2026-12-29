@@ -1,0 +1,71 @@
+---
+slug: en/guides/modules/phare-de-entraide
+title: Phare de l'Entraide
+description: Learn how to configure and use the anonymous mutual aid system and Community Tree in Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, PowerOff } from 'lucide-react';
+
+## Where to find the Phare de l'Entraide module?
+
+You can find the Phare de l'Entraide module in the `/config` command of the bot.
+You can access it in two ways:
+1. Using the direct command: `/config module:Phare de l'Entraide`
+2. Running `/config`, selecting the **Welcome & Messaging** category, and picking **Phare de l'Entraide** from the dropdown.
+
+You can also view this module's settings from the Lyxios Web Dashboard.
+
+## What is the Phare de l'Entraide module for?
+
+**Phare de l'Entraide** (Beacon of Mutual Aid) is an anonymous peer-support system allowing members to send a confidential help request ("a bottle in the sea") and talk one-on-one with a volunteer helper across **two separate private threads**, so neither user can see the other's identity.
+Each completed session grows your server's **Mutual Aid Tree** by adding one golden leaf.
+
+---
+
+## Module Configuration
+
+From the configuration panel, Lyxios displays the module status, configured channel, and the **Successful aids** counter:
+
+<Steps>
+1. **Select the mutual aid channel**: In the dropdown menu <span class="discord-element discord-select">Select a channel to enable <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (which becomes <span class="discord-element discord-select">Change mutual aid channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> once enabled), select the text channel where requests will be posted. Selecting a channel immediately activates the module.
+2. **Disable the module**: To turn off the mutual aid system, click <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span>.
+</Steps>
+
+Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Welcome & Messaging** category.
+
+---
+
+## How It Works & Commands
+
+### Member Commands
+
+* `/entraide`: Opens the `Anonymous Help Request` modal (up to 1000 characters). Once submitted, Lyxios posts `🕯️ A new bottle in the sea...` in the configured channel with the <span class="discord-element discord-btn-success">Extend a hand 🤝</span> button. *(Each member can only have one pending request or one active session at a time, and cannot respond to their own bottle).*
+* `/arbre`: Displays `🌳 The Mutual Aid Tree` along with the total number of **golden leaves** collected on the server.
+
+### Inside an Anonymous Session
+
+When a volunteer clicks <span class="discord-element discord-btn-success">Extend a hand 🤝</span>:
+1. The public button switches to a disabled <span class="discord-element discord-btn-secondary">Extended 🤝</span> state.
+2. Lyxios creates **two separate private threads** (`Mon écoute anonyme 🕯️` for the requester and `Accompagnement anonyme 🤝` for the helper) and sweeps Discord join system messages so no shared member list exists.
+3. Every message sent is deleted and relayed into both threads as an anonymized embed (**Requester 🌊** or **Helper 🤝**) with a random soothing avatar, anti-spam protection (max 5 messages per 5 seconds), and attachment forwarding up to **8 MB**.
+
+Three session control buttons remain available throughout the conversation:
+
+* <span class="discord-element discord-btn-primary">Reveal my identity 🌟</span>: Opts in to reveal your identity. Identities are only revealed in both threads once **both participants** have clicked the button.
+* <span class="discord-element discord-btn-danger">Close session 🌳</span>: The **requester** can close the session at any time; the **helper** can only close it after **24 hours of inactivity**. Closing adds **+1 golden leaf** to the server tree and permanently deletes both private threads after 5 seconds.
+* <span class="discord-element discord-btn-secondary">Signaler / Report ⚠️</span>: In case of abuse or harassment, securely forwards participant identities and chat logs (up to 150 messages) to the bot's moderation administrators.
+
+---
+
+## Privacy & Permissions
+
+<Aside type="note" title="Transparency note on private threads">
+On Discord, server administrators can technically see who is participating in private threads while a session is open. However, this visibility is strictly temporary: both private threads are **permanently deleted** as soon as the session is closed.
+</Aside>
+
+<Aside type="caution" title="Required permissions & user privacy">
+* In the mutual aid channel, Lyxios needs **View Channel**, **Send Messages**, **Embed Links**, **Attach Files**, **Manage Messages**, **Create Private Threads**, **Send Messages in Threads**, and **Manage Threads**.
+* Members must allow being added to private threads in their Discord server privacy settings.
+</Aside>

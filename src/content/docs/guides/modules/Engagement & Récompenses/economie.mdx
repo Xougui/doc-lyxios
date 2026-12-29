@@ -1,0 +1,94 @@
+---
+slug: guides/modules/economie
+title: Économie
+description: Documentation complète pour configurer et gérer le système d'économie propre à votre serveur, la boutique et les commandes associées.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import { Power, PowerOff, ShoppingCart, Trash2, ChevronLeft } from 'lucide-react';
+import economieDaily from '../../../../../assets/exemples/economie_daily.png';
+
+## Où trouver le module Économie ?
+
+Vous trouverez le module Économie dans la commande `/config` du bot.
+Vous pouvez y accéder de deux façons :
+1. En utilisant la commande directe : `/config module:Économie`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Engagement & Récompenses** et enfin le module **Économie** dans le menu déroulant.
+
+## À quoi sert le module Économie ?
+
+Le module **Économie** permet d'activer une économie locale propre à votre serveur, totalement indépendante de l'économie globale du bot. Vous pouvez définir votre propre monnaie, récompenser l'activité des membres (travail, récompense journalière, messages) et proposer une boutique personnalisée permettant d'acheter des rôles, des objets d'inventaire ou des tickets.
+
+<Image src={economieDaily} alt="Exemple de récompense journalière (/daily) affichée par Lyxios" />
+
+---
+
+## Configuration du module
+
+Dans le panneau principal du module, configurez l'économie de votre serveur :
+
+<Steps>
+1. **Activer ou désactiver le module** : Cliquez sur <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> ou <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span>.
+2. **Personnaliser la monnaie** :
+   * <span class="discord-element discord-btn-primary">✏️ Monnaie</span> : Définissez le nom de votre devise (30 caractères max, `Coins` par défaut ; ne peut pas rester vide si le symbole est également vide).
+   * <span class="discord-element discord-btn-primary">💎 Symbole</span> : Définissez un emoji standard ou personnalisé (`<:nom:id>`) affiché à côté des montants.
+3. **Régler les gains de travail et journaliers** :
+   * <span class="discord-element discord-btn-secondary">⏱️ Cooldown de travail</span> : Fixez le délai d'attente de `/economy travailler` entre `1` et `24` heures (`1h` par défaut).
+   * <span class="discord-element discord-btn-secondary">💰 Gains par travail</span> : Définissez les gains minimum et maximum entre `1` et `10 000` (`50` → `500` par défaut).
+   * <span class="discord-element discord-btn-secondary">🎁 Gains journaliers (/daily)</span> : Fixez la récompense de `/economy daily` entre `1` et `1 000 000` (`500` par défaut, réinitialisée chaque jour à minuit heure `Europe/Paris`).
+4. **Configurer les gains par message (`msg-pay`)** :
+   * <span class="discord-element discord-btn-success">💬 Activer msg-pay</span> / <span class="discord-element discord-btn-danger">💬 Désactiver msg-pay</span> : Active ou désactive l'attribution automatique de monnaie lorsque les membres envoient des messages.
+   * <span class="discord-element discord-btn-secondary">💬 Gains par message</span> : Montant aléatoire minimum et maximum par message entre `0` et `1 000` (`1` → `10` par défaut).
+   * <span class="discord-element discord-btn-secondary">⏱️ Cooldown (secondes)</span> : Délai minimum entre deux messages récompensés entre `0` et `3 600` secondes (`60s` par défaut).
+5. **Gérer la boutique** : Cliquez sur <span class="discord-element discord-btn-primary"><ShoppingCart size={14} style={{ marginRight: '4px' }} /> Boutique</span> pour ouvrir l'éditeur de boutique.
+6. **Revenir au menu** : Utilisez <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir à la catégorie **Engagement & Récompenses**.
+</Steps>
+
+---
+
+## Configuration de la boutique
+
+Depuis le panneau <span class="discord-element discord-btn-primary"><ShoppingCart size={14} style={{ marginRight: '4px' }} /> Boutique</span> (paginé par 10 articles), vous pouvez créer trois types d'articles en indiquant leur nom, leur description et leur prix :
+
+* <span class="discord-element discord-btn-success">➕ Rôle</span> : Attribue automatiquement un rôle Discord (via son ID) lors de l'achat.
+* <span class="discord-element discord-btn-success">➕ Item Inventaire</span> : Ajoute un objet personnalisé dans l'inventaire du membre (consultable avec `/economy inventaire`).
+* <span class="discord-element discord-btn-success">➕ Ticket</span> : Ouvre automatiquement un ticket avec le motif configuré via le module [Tickets](/guides/modules/tickets/).
+* <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Supprimer</span> : Retire un article existant de la boutique à l'aide du menu de sélection.
+
+<Aside type="caution" title="Hiérarchie des rôles et modules requis">
+Pour les articles de type **Rôle**, Lyxios doit posséder la permission **Gérer les rôles** (`Manage Roles`) et son rôle le plus élevé doit se trouver **au-dessus** du rôle vendu dans la hiérarchie Discord. Pour les articles de type **Ticket**, le module [Tickets](/guides/modules/tickets/) doit être configuré et actif sur le serveur.
+</Aside>
+
+---
+
+## Commandes disponibles
+
+### Commandes membres (`/economy`)
+
+* **`/economy balance [membre]`** : Affiche l'argent en poche, en banque, le total et le rang dans le classement du serveur.
+* **`/economy travailler`** : Effectue un travail aléatoire pour gagner de la monnaie selon le cooldown configuré.
+* **`/economy daily`** : Récupère la récompense journalière du serveur (réinitialisée à minuit heure `Europe/Paris`).
+* **`/economy deposer <montant|'all'>`** : Dépose de l'argent de la poche vers la banque.
+* **`/economy retrait <montant|'all'>`** : Retire de l'argent de la banque vers la poche.
+* **`/economy payer <membre> <montant>`** : Transfère de l'argent à un autre membre humain du serveur.
+* **`/economy voler <membre>`** : Tente de voler l'argent en poche d'un membre. Nécessite au moins **100** en poche pour le voleur et la cible (45 % de réussite pour dérober 10 % à 35 % ; sinon amende de 10 % à 25 % versée à la cible ; cooldown de **2 heures**).
+* **`/economy classement`** : Affiche le Top 10 des membres les plus riches du serveur.
+* **`/economy shop`** : Affiche la boutique du serveur et permet d'acheter des articles.
+* **`/economy inventaire`** : Affiche les objets achetés dans votre inventaire serveur.
+
+### Commandes administrateurs (`/admin economy`)
+
+*(Réservées aux membres possédant la permission **Administrateur**)*
+
+* **`/admin economy add <membre> <montant> [compte:Poche|Banque]`** : Ajoute de l'argent à un membre.
+* **`/admin economy retirer <membre> <montant> [compte:Poche|Banque]`** : Retire de l'argent à un membre.
+* **`/admin economy set <membre> <montant> [compte:Poche|Banque]`** : Définit le solde exact d'un membre.
+* **`/admin economy reset <membre>`** : Remet à zéro la poche et la banque d'un membre.
+
+---
+
+## Configuration via le Dashboard Web
+
+Vous pouvez également activer le module, ajuster la monnaie, configurer les gains par travail ou par message et gérer la boutique depuis le **Dashboard Web** de Lyxios.

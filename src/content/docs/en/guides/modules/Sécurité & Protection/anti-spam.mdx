@@ -1,0 +1,54 @@
+---
+slug: en/guides/modules/anti-spam
+title: Anti-Spam
+description: Learn how to automatically detect and purge message floods on your server using Lyxios Anti-Spam module.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, SquarePen, Scale, ChevronLeft } from 'lucide-react';
+
+## Where to find the Anti-Spam module?
+
+The Anti-Spam module is directly accessible in Discord:
+1. Using the direct command: `/config module:Anti-Spam`
+2. Running `/config`, selecting the **Security & Protection** category, then choosing **Anti-Spam** in the dropdown menu.
+
+## What is the Anti-Spam module for?
+
+The **Anti-Spam** module protects your channels from message flooding by monitoring how fast each member sends messages.
+
+As soon as a user exceeds the configured tolerance threshold within the specified time window, Lyxios bulk-deletes all offending messages and posts a temporary warning.
+
+---
+
+## Module Configuration
+
+From the Anti-Spam configuration panel:
+
+<Steps>
+1. **Enable or disable the module**: Click <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable module</span> to start monitoring, or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable module</span> to pause it.
+2. **Configure tolerance**: Click <span class="discord-element discord-btn-secondary"><Scale size={14} style={{ marginRight: '4px' }} /> Tolerance</span> to open the **Edit Tolerance** modal and set two positive integer values:
+   * **Number of messages** *(default: `5`)*: maximum allowed messages before triggering.
+   * **Time (in seconds)** *(default: `5`)*: analysis time window duration.
+3. **Customize the warning message**: Click <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Edit message</span> to set a custom warning text (supports `{user}` to mention the sender). Leave empty to use the default message.
+4. **Exempt roles**: In <span class="discord-element discord-select">Manage ignored roles <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select up to **25 roles** excluded from Anti-Spam checks.
+5. **Exempt channels or categories**: In <span class="discord-element discord-select">Manage ignored channels/categories <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select up to **25 channels** (text, announcement, forum) or **categories** where Anti-Spam is disabled.
+6. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Security & Protection** category menu.
+</Steps>
+
+---
+
+## Behavior & Exemptions
+
+* **Bulk deletion**: When a member exceeds the allowed message count within the configured time window, Lyxios bulk-deletes all messages they sent in that window.
+* **Smart warning cooldown**: The public warning is automatically deleted after **5 seconds**, with an internal warning cooldown of `max(10, seconds × 2)` seconds to prevent the bot from flooding the channel.
+* **Admin immunity**: Members with the **Administrator** permission (as well as bots) are always exempt from Anti-Spam.
+
+<Aside type="caution" title="Required Permissions">
+Lyxios requires the **Manage Messages** Discord permission in monitored channels to bulk-delete spam messages.
+</Aside>
+
+<Aside type="tip" title="Web Dashboard">
+You can also configure Anti-Spam tolerance and exemptions from the [Web Dashboard](https://lyxios.fr).
+</Aside>

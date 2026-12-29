@@ -1,0 +1,40 @@
+---
+slug: es/guides/feu-de-camp/reflexe-etincelle
+title: Réflexe Étincelle
+description: Cómo jugar al duelo Réflexe Étincelle (rojo/verde) alrededor de la hoguera en Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 6
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Réflexe Étincelle** pone a prueba la rapidez y el temple de **2 duelistas sorteados** con una señal **roja / verde**.
+
+## Ficha rápida
+
+| Parámetro | Valor |
+| :--- | :--- |
+| **Jugadores** | 2 duelistas sorteados |
+| **Preparación** | 60 segundos |
+| **Fase de disparo** | 30 segundos máx tras el verde |
+| **Recompensa** | +2 pts al ganador |
+| **Apuestas** | +1 pt por acierto (abiertas durante la preparación) |
+
+## Cómo jugar
+
+<Steps>
+1. **Preparación (60 s)**: Ambos duelistas deben pulsar <span class="discord-element discord-btn-success">Je suis prêt !</span>. Durante esta fase, los espectadores pueden apostar con <span class="discord-element discord-btn-secondary">Parier sur ...</span>. Las apuestas se cierran al empezar el duelo.
+2. **Señal roja**: Aparece una imagen **roja**. **No pulses** el botón de disparo. Una salida en falso elimina al jugador y da la victoria al rival.
+3. **Señal verde**: En cuanto cambie a **verde**, el primero que pulse el botón de disparo gana (**+2 pts**).
+</Steps>
+
+## Casos especiales
+
+- Si solo un duelista pulsa **Je suis prêt !** en **60 segundos**, gana por abandono.
+- Si ninguno está listo, el duelo se cancela.
+- Si nadie dispara en los **30 segundos** posteriores a la señal verde, es empate.
+
+<Aside type="caution" title="Salida en falso">
+Pulsar el botón de disparo mientras la imagen sigue roja entrega automáticamente la victoria (+2 pts) a tu rival.
+</Aside>

@@ -1,0 +1,83 @@
+---
+slug: en/guides/modules/salons-vocaux
+title: Temporary Voice
+description: Discover how to configure and manage automatic temporary voice channels on Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Zap, SquarePen, ChevronDown, ChevronLeft, Lock, LockOpen, Users, Crown, UserX } from 'lucide-react';
+
+## Where to find the Temporary Voice module?
+
+You will find the temporary voice channels module in the bot's `/config` command:
+1. Direct command: `/config module:Vocaux Temporaires`
+2. Run `/config`, select the **Administration & Management** category, then choose **Temporary Voice** in the dropdown menu.
+
+You can also initialize the system from scratch using the dedicated `/temp-voc-setup` slash command.
+
+## What is the Temporary Voice module for?
+
+The **Temporary Voice** module lets your members automatically generate their own private voice channel simply by joining a designated main voice channel (the **Hub**).
+As soon as a member joins the Hub, Lyxios creates a customized voice channel, moves the member into it, and grants them room management controls. Once the channel becomes empty, it is deleted automatically.
+
+---
+
+## Module Configuration
+
+In the configuration panel (`/config module:Vocaux Temporaires`), you have access to the following controls:
+
+<Steps>
+1. **Fast Setup**: Click <span class="discord-element discord-btn-success"><Zap size={14} style={{ marginRight: '4px' }} /> Fast Setup</span> to automatically create a category (`Voice Channels`) and a Hub channel (`➕ Create a channel`, with a user limit of `1`) with all 6 commands enabled.
+2. **Name Format**: Click <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Set Name Format</span> to customize created channel names (max 32 characters, `{user}` by default).
+3. **Select the Hub channel**: In the dropdown <span class="discord-element discord-select">📍 Select a voice channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, pick the voice channel that acts as the Hub. Lyxios automatically sets its user limit to `1` (and resets the previous Hub's limit to `0`).
+4. **Select the target category**: In the dropdown <span class="discord-element discord-select">📁 Select a category <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choose the category where temporary voice channels will be generated.
+5. **Manage allowed commands**: In the multi-select dropdown <span class="discord-element discord-select">⚙️ Manage Commands <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, toggle any of the 6 member actions (`Rename channel`, `Lock channel`, `Unlock channel`, `Change limit`, `Kick a member`, `Claim ownership`).
+6. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to **Administration & Management**.
+</Steps>
+
+<Aside type="note" title="Difference between Fast Setup and /temp-voc-setup">
+The **Fast Setup** button inside `/config` creates the `Voice Channels` category and `➕ Create a channel` Hub with a user limit of `1`, and can be used even if already configured.
+The `/temp-voc-setup` command creates a `Lyxios Temp Vocals` category and `➕ Créer un salon` channel (without setting a user limit of `1`), and refuses to run if a Hub is already configured on the server.
+</Aside>
+
+---
+
+## Formatting Variable
+
+When customizing the channel name format, you can use:
+
+* <Badge text="{user}" variant="note" />: Automatically replaced by the creator's display name (e.g., `{user}'s Lounge`).
+
+---
+
+## Member Channel Management
+
+Whenever a temporary channel is created, Lyxios posts an interactive control panel in the voice channel's text chat and enables `/vocal` slash commands (according to the allowed commands configured by admins).
+
+### Interactive Control Panel (5 buttons)
+
+* <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Rename channel</span>: Opens a modal to rename the voice channel (max 32 characters).
+* <span class="discord-element discord-btn-secondary"><Lock size={14} style={{ marginRight: '4px' }} /> Lock channel</span>: Denies `@everyone` from connecting to the channel.
+* <span class="discord-element discord-btn-secondary"><LockOpen size={14} style={{ marginRight: '4px' }} /> Unlock channel</span>: Allows `@everyone` to connect again.
+* <span class="discord-element discord-btn-secondary"><Users size={14} style={{ marginRight: '4px' }} /> Change limit</span>: Sets the user limit between `0` (unlimited) and `99`.
+* <span class="discord-element discord-btn-primary"><Crown size={14} style={{ marginRight: '4px' }} /> Claim ownership</span>: Allows a member inside the room to take ownership if the current owner has left the voice channel.
+
+<Aside type="tip" title="Kicking a member">
+The **Kick a member** action does not have a button in the interactive control panel: it is available exclusively via the `/vocal kick` slash command.
+</Aside>
+
+### `/vocal` Slash Commands (6 subcommands)
+
+* **`/vocal rename <nom>`**: Renames your temporary voice channel.
+* **`/vocal lock`**: Locks your voice channel (`@everyone`).
+* **`/vocal unlock`**: Unlocks your voice channel.
+* **`/vocal limit <nombre>`**: Sets the user limit (`0` to `99`).
+* **`/vocal kick <membre>`**: <UserX size={14} style={{ marginRight: '4px', verticalAlign: 'middle' }} /> Disconnects a member currently in your temporary voice channel.
+* **`/vocal claim`**: Claims ownership of the channel if the current owner has left.
+
+---
+
+## Web Dashboard Configuration
+
+You can also adjust the Hub channel, target category, name format, and allowed commands from the Lyxios **Web Dashboard**.

@@ -1,0 +1,39 @@
+---
+slug: en/guides/feu-de-camp/pierre-feuille-ciseaux
+title: Rock-Paper-Scissors
+description: How to play Rock-Paper-Scissors around the campfire on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat, Scissors } from 'lucide-react';
+
+**Rock-Paper-Scissors** selects **2 to 5 random players** from the campfire circle for a secret, simultaneous vote.
+
+## Quick reference
+
+| Setting | Value |
+| :--- | :--- |
+| **Players** | 2 to 5 drawn at random |
+| **Time limit** | 60 seconds |
+| **Reward** | +1 pt per winner |
+
+## How to play
+
+<Steps>
+1. **Player draw**: Lyxios randomly selects 2 to 5 participants. Only those players can vote.
+2. **Secret pick**: Each player clicks <span class="discord-element discord-btn-secondary">Rock</span>, <span class="discord-element discord-btn-secondary">Paper</span>, or <span class="discord-element discord-btn-secondary"><Scissors size={14} style={{ marginRight: '4px' }} /> Scissors</span>. The pick is stored secretly with an ephemeral confirmation.
+3. **Reveal**: Once everyone has voted (or after **60 seconds**), all moves are revealed together.
+</Steps>
+
+## Win rules
+
+- **Rock** beats **Scissors**, **Paper** beats **Rock**, **Scissors** beat **Paper**.
+- **Overall tie**: no points are awarded if everyone picks the same move or if all 3 moves are played.
+- If no one plays before the timer runs out, the round ends with no winner.
+
+<Aside type="tip" title="End of round">
+Continue easily with <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Play again</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Random game</span> (host), or <span class="discord-element discord-btn-primary">Back to campfire</span>.
+</Aside>

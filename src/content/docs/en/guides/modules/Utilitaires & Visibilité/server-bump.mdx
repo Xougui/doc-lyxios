@@ -1,0 +1,54 @@
+---
+slug: en/guides/modules/server-bump
+title: Server Bump
+description: Complete guide to configure your server listing on the Lyxios website and use the /bump command.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronLeft } from 'lucide-react';
+
+## Where to find the Server Bump module?
+
+You will find the Server Bump module in the bot's `/config` command:
+1. Direct command: `/config module:Server Bump`
+2. Run `/config`, select the **Utilities & Visibility** category, then choose **Server Bump** in the dropdown menu.
+
+## What is the Server Bump module for?
+
+The **Server Bump** module lets you list and promote your server on the official Lyxios website (`lyxios.fr/bump`) every **2 hours** using the `/bump` command.
+
+---
+
+## Module Configuration
+
+In the Server Bump configuration panel, set up your server's listing details:
+
+<Aside type="note" title="Interface labels">
+Even when your server language is set to English, the configuration buttons in Discord are currently displayed with their French labels (`Description`, `Invitation`, `Bannière`, `Retour`) because the module configuration view reads a mismatched translation key (`"server_bump_m"` instead of `"server_bump_config"`).
+</Aside>
+
+<Steps>
+1. **Set the description** *(required)*: Click <span class="discord-element discord-btn-primary">Description</span> to write your server description (up to `2,000` characters).
+2. **Set the invite link** *(required)*: Click <span class="discord-element discord-btn-primary">Invitation</span> to view the required command, then run `/invite-bump [channel]` so Lyxios creates and saves a permanent invite link (`max_age=0`, `max_uses=0`).
+3. **Add a banner** *(optional)*: Click <span class="discord-element discord-btn-secondary">Bannière</span> to provide an `http://` or `https://` image URL. If no custom banner is set, your server's Discord banner is used as fallback if available.
+4. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> to return to **Utilities & Visibility**.
+</Steps>
+
+<Aside type="caution" title="Banner Validation and Permissions">
+* **Banner validation**: The URL must resolve to a public host (anti-SSRF protection), return an `image/*` MIME type, pass image integrity verification, and stay within **10 MB**.
+* **`/invite-bump` permissions**: Requires **Administrator** permission to run, and Lyxios needs **Create Instant Invite** in the target channel.
+</Aside>
+
+---
+
+## Available Slash Commands
+
+* **`/bump`**: Publishes or refreshes your server listing on the Lyxios website. Subject to a **2-hour** global server cooldown. Blocked if the description or invite link is missing, or if the server is banned from the bump system.
+* **`/invite-bump [channel]`**: Automatically creates a permanent invite in the specified channel (or the current channel by default) and saves it for bumps.
+
+---
+
+## Web Dashboard Configuration
+
+You can also edit your server description and banner URL from the Lyxios **Web Dashboard**.

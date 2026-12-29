@@ -1,0 +1,54 @@
+---
+slug: guides/modules/anti-spam
+title: Anti-Spam
+description: Découvrez comment détecter et supprimer automatiquement les vagues de messages indésirables avec le module Anti-Spam de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, SquarePen, Scale, ChevronLeft } from 'lucide-react';
+
+## Où trouver le module Anti-Spam ?
+
+Le module Anti-Spam est accessible directement dans l'interface Discord :
+1. En utilisant la commande directe : `/config module:Anti-Spam`
+2. En exécutant `/config`, en sélectionnant la catégorie **Sécurité & Protection**, puis en choisissant le module **Anti-Spam** dans le menu déroulant.
+
+## À quoi sert le module Anti-Spam ?
+
+Le module **Anti-Spam** protège vos salons contre le flood (envoi rapide et répété de messages) en surveillant la fréquence d'envoi de chaque membre.
+
+Dès qu'un utilisateur dépasse le seuil de tolérance configuré dans une fenêtre de temps donnée, Lyxios supprime en masse tous les messages concernés et envoie un avertissement temporaire.
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration de l'Anti-Spam :
+
+<Steps>
+1. **Activer ou désactiver le module** : Cliquez sur <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer le module</span> pour activer la détection, ou sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver le module</span> pour la suspendre.
+2. **Régler la tolérance** : Cliquez sur <span class="discord-element discord-btn-secondary"><Scale size={14} style={{ marginRight: '4px' }} /> Tolérance</span> pour ouvrir la fenêtre **Modifier la tolérance** et définir deux valeurs (entiers strictement positifs) :
+   * **Nombre de messages** *(défaut : `5`)* : nombre maximal de messages autorisés avant déclenchement.
+   * **Temps (en secondes)** *(défaut : `5`)* : durée de la fenêtre d'analyse.
+3. **Personnaliser le message d'avertissement** : Cliquez sur <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Modifier le message</span> pour définir votre propre texte d'avertissement (la variable `{user}` permet de mentionner l'auteur). Laissez vide pour conserver le message par défaut.
+4. **Exempter des rôles** : Dans le sélecteur <span class="discord-element discord-select">Gérer les rôles ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choisissez jusqu'à **25 rôles** qui ne seront pas surveillés par l'Anti-Spam.
+5. **Exempter des salons ou catégories** : Dans le sélecteur <span class="discord-element discord-select">Gérer les salons/catégories ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choisissez jusqu'à **25 salons** (texte, annonces, forums) ou **catégories** exemptés (utile pour un salon `#flood` ou `#commandes`).
+6. **Retourner au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu de la catégorie **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Fonctionnement et exemptions
+
+* **Suppression en masse** : Lorsqu'un membre envoie strictement plus que le nombre de messages tolérés dans la fenêtre définie, Lyxios supprime en masse (`bulk delete`) tous les messages envoyés durant cette fenêtre.
+* **Avertissement anti-flood** : L'avertissement public est automatiquement supprimé après **5 secondes**, avec un délai de refroidissement interne (`max(10, temps × 2)` secondes) pour éviter que le bot ne spamme le salon en retour.
+* **Administrateurs immunisés** : Les membres possédant la permission **Administrateur** (ainsi que les bots) sont toujours ignorés par l'Anti-Spam.
+
+<Aside type="caution" title="Permissions requises">
+Lyxios doit posséder la permission Discord **Gérer les messages** (`Manage Messages`) dans les salons surveillés pour supprimer les messages de spam en masse.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+Vous pouvez également ajuster la tolérance et les exemptions de l'Anti-Spam depuis le [Dashboard Web](https://lyxios.fr).
+</Aside>

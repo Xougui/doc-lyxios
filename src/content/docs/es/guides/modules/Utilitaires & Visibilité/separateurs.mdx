@@ -1,0 +1,44 @@
+---
+slug: es/guides/modules/separateurs
+title: Séparateurs
+description: Documentación completa para asignar y retirar automáticamente roles separadores según la jerarquía de Discord.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Séparateurs?
+
+Encontrarás el módulo Séparateurs dentro del comando `/config` del bot:
+1. Usando el comando directo: `/config module:Séparateurs`
+2. Ejecutando `/config`, seleccionando la categoría **Utilitaires & Visibilité** y luego el módulo **Séparateurs** en el menú desplegable.
+
+## ¿Para qué sirve el módulo Séparateurs?
+
+El módulo **Séparateurs** gestiona automáticamente los roles separadores visuales en los perfiles de los miembros.
+Un rol separador se asigna únicamente cuando un miembro posee **a la vez** un rol situado **por encima** y un rol situado **por debajo** en la jerarquía de roles de Discord. Si no cumple esta condición (o si quedaran dos separadores seguidos sin ningún rol normal entre ellos), Lyxios retira automáticamente los separadores innecesarios para mantener perfiles limpios.
+
+---
+
+## Configuración del módulo
+
+En el panel de configuración de separadores:
+
+<Steps>
+1. **Añadir roles separadores**: Usa el menú desplegable <span class="discord-element discord-select">Ajouter un rôle séparateur <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> para seleccionar entre `1` y `10` roles a la vez (`@everyone` y los roles gestionados por integraciones quedan excluidos automáticamente).
+2. **Retirar roles separadores**: Cuando hay al menos un separador configurado, aparece un segundo menú desplegable <span class="discord-element discord-select">Retirer un rôle <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> para quitar uno o varios roles de la lista.
+3. **Volver al menú**: Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar a la categoría **Utilitaires & Visibilité**.
+</Steps>
+
+<Aside type="caution" title="Jerarquía de roles y permisos requeridos">
+Para que Lyxios pueda asignar o retirar tus roles separadores:
+1. El bot debe contar con el permiso **Gestionar roles** (`Manage Roles`).
+2. El rol más alto de Lyxios debe situarse **estrictamente por encima** de todos los roles separadores configurados en los ajustes de Discord. Si un separador está por encima del bot, aparecerá el aviso `⚠️ (Rôle trop haut)` en la configuración y el rol no se actualizará.
+</Aside>
+
+---
+
+## Configuración desde el Dashboard Web
+
+También puedes consultar y editar la lista de roles separadores desde el **Dashboard Web** de Lyxios.

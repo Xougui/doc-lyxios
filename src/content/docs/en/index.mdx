@@ -11,24 +11,71 @@ hero:
     - text: Get Started
       link: /en/guides/demarrage/introduction/
       icon: right-arrow
-lastUpdated: 2026-07-22
+    - text: Explore Modules
+      link: /en/guides/modules/
+      icon: open-book
+      variant: minimal
+lastUpdated: 2026-12-29
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-## Next Steps
+## Quick Start
 
-<CardGrid stagger>
-	<Card title="Getting Started" icon="rocket">
-		Check out the getting started guide to add the bot to your server.
-	</Card>
-	<Card title="Features" icon="star">
-		Discover the full list of available commands and modules.
-	</Card>
-	<Card title="Configuration" icon="setting">
-		Learn how to configure the bot to perfectly match your needs.
-	</Card>
-	<Card title="Support" icon="discord">
-		Need help? Join our community to ask your questions.
-	</Card>
+<CardGrid>
+	<LinkCard
+		title="Invite the bot"
+		description="Add Lyxios to your server and check the required permissions."
+		href="/en/guides/demarrage/invite/"
+	/>
+	<LinkCard
+		title="Commands"
+		description="Browse the full list of commands and their parameters."
+		href="/en/commandes/"
+	/>
+	<LinkCard
+		title="Modules"
+		description="Configure each module directly from the /config command on Discord."
+		href="/en/guides/modules/"
+	/>
+	<LinkCard
+		title="Support"
+		description="Need help? Join our Discord server to ask your questions."
+		href="https://discord.gg/RZHrtzwUC2"
+	/>
+</CardGrid>
+
+## Browse by category
+
+<CardGrid>
+	<LinkCard
+		title="Security & Protection"
+		description="Anti-Bot, Anti-Links, Anti-Scam, Anti-Spam, Blacklist Kick, Captcha, Lock, and Report."
+		href="/en/guides/modules/captcha/"
+	/>
+	<LinkCard
+		title="Welcome & Messaging"
+		description="Welcome, Confession, Goodbye, Sticky Message, and Phare de l'Entraide."
+		href="/en/guides/modules/bienvenue/"
+	/>
+	<LinkCard
+		title="Engagement & Rewards"
+		description="Auto Role, full server economy with shop, and Starboard."
+		href="/en/guides/modules/auto-role/"
+	/>
+	<LinkCard
+		title="Administration & Management"
+		description="Custom Commands, counters, staff roster, detailed logs, tickets, and temporary voice channels."
+		href="/en/guides/modules/tickets/"
+	/>
+	<LinkCard
+		title="Utilities & Visibility"
+		description="Disboard bump reminders, automatic separator roles, and Server Bump."
+		href="/en/guides/modules/rappels-de-bump/"
+	/>
+	<LinkCard
+		title="Campfire"
+		description="Interactive mini-games to keep your community engaged on Discord."
+		href="/en/guides/feu-de-camp/"
+	/>
 </CardGrid>

@@ -1,0 +1,58 @@
+---
+slug: guides/modules/anti-bot
+title: Anti-Bot
+description: Découvrez comment protéger votre serveur contre l'ajout de bots non autorisés avec le module Anti-Bot de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, ChevronLeft, Lock, Shield, Crown } from 'lucide-react';
+
+## Où trouver le module Anti-Bot ?
+
+Le module Anti-Bot est accessible directement dans l'interface Discord :
+1. En utilisant la commande directe : `/config module:Anti-Bot`
+2. En exécutant `/config`, en sélectionnant la catégorie **Sécurité & Protection**, puis en choisissant le module **Anti-Bot** dans le menu déroulant.
+
+<Aside type="caution" title="Accès réservé au propriétaire du serveur">
+Pour des raisons de sécurité critique, **seul le propriétaire du serveur** (`Owner`) peut ouvrir le panneau de configuration de l'Anti-Bot et modifier ses paramètres. Même les administrateurs ne peuvent pas y accéder.
+</Aside>
+
+## À quoi sert le module Anti-Bot ?
+
+Le module **Anti-Bot** protège votre serveur contre les ajouts de bots malveillants ou non autorisés (par exemple si le compte d'un modérateur ou d'un administrateur est compromis).
+
+Lorsqu'un bot rejoint le serveur, Lyxios vérifie automatiquement qui l'a invité via les logs d'audit Discord et expulse immédiatement le bot si l'ajout ne respecte pas le niveau de sécurité configuré.
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration (réservé au propriétaire du serveur) :
+
+<Steps>
+1. **Choisir le mode de protection** : Dans le menu déroulant <span class="discord-element discord-select">Choisir le mode de protection <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez l'un des trois modes suivants :
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Lock size={14} /> **Strict (Aucun bot)**</span> : Expulse automatiquement **tous** les bots ajoutés sur le serveur, sans exception.
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Shield size={14} /> **Admin (Admins uniquement)**</span> *(par défaut)* : Autorise uniquement les bots ajoutés par un membre disposant de la permission **Administrateur**.
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Crown size={14} /> **Owner (Propriétaire uniquement)**</span> : Autorise uniquement les bots ajoutés par le **propriétaire du serveur**.
+2. **Activer ou désactiver le module** : Cliquez sur <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> pour activer la protection, ou sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> pour la suspendre.
+3. **Retourner au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu de la catégorie **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Fonctionnement et sécurité (Fail-Closed)
+
+En mode **Admin** ou **Owner**, Discord peut parfois mettre un court instant à enregistrer l'événement d'ajout de bot dans les logs d'audit :
+* Lyxios effectue jusqu'à **3 tentatives espacées d'1 seconde** pour identifier l'auteur de l'invitation dans les logs d'audit (`bot_add`).
+* **Sécurité Fail-Closed** : Si l'entrée reste introuvable après 3 tentatives, le bot ajouté est **expulsé par précaution** afin d'éviter toute faille de sécurité.
+
+<Aside type="caution" title="Permissions requises">
+Pour que le module Anti-Bot fonctionne correctement :
+- Lyxios doit posséder les permissions Discord **Expulser des membres** (`Kick Members`) et **Voir les logs du serveur** (`View Audit Log`).
+- Le rôle de Lyxios doit être placé **au-dessus** du rôle intégré des bots susceptibles d'être expulsés.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+La configuration de ce module est également consultable depuis votre espace sur le [Dashboard Web](https://lyxios.fr), sous réserve d'être le propriétaire du serveur.
+</Aside>

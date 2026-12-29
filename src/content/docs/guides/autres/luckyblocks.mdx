@@ -1,0 +1,84 @@
+---
+slug: guides/autres/luckyblocks
+title: Luckyblocks
+description: Gagnez, fabriquez et ouvrez des Luckyblocks, récupérez votre /daily et personnalisez votre carte /profil.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import { RefreshCw, Globe, ChevronDown } from 'lucide-react';
+import luckyblocksDaily from '../../../../assets/exemples/luckyblocks_daily.png';
+
+## Qu'est-ce que le système de Luckyblocks ?
+
+Les **Luckyblocks** sont un système de récompenses global lié à votre compte Discord sur l'ensemble des serveurs utilisant Lyxios. Ils existent en **5 raretés** (`Commun`, `Peu Commun`, `Rare`, `Épique`, `Légendaire`) et renferment des pièces globales, des fragments, des Tickets de Reroll, d'autres luckyblocks ainsi que des **images d'arrière-plan** pour votre carte `/profil`.
+
+<Aside type="tip" title="Notifications de drop">
+Vous pouvez activer ou désactiver les notifications éphémères lorsque vous trouvez un Luckyblock via `/config-user`. Consultez la page [Configuration Utilisateur](/guides/modules/config-user/) pour plus de détails.
+</Aside>
+
+---
+
+## Obtenir des Luckyblocks
+
+<Image src={luckyblocksDaily} alt="Exemple de récompense journalière (/daily) des Luckyblocks" />
+
+Plusieurs moyens permettent d'accumuler des luckyblocks et des pièces globales :
+
+* **Drops aléatoires sur les commandes** : chaque commande slash exécutée avec Lyxios a **8 % de chance** de vous faire gagner un luckyblock (avec un délai de **60 secondes** entre deux drops).
+* **Récompense journalière (`/daily`)** : disponible une fois par jour (réinitialisation à **minuit, heure de Paris**).
+  * Gain de base : **2 Luckyblocks Rares** + **100 pièces**.
+  * Bonus de série (`streak`) : **+10 pièces par jour** à partir du **4e jour consécutif** (plafonné à **500 pièces**).
+  * Bonus Épique : **+1 Luckyblock Épique** offert au **3e jour** de série, puis **tous les 10 jours** (`10`, `20`, `30`…).
+* **Boutique (`/luckyblock shop`)** : achetez des luckyblocks ou des Tickets de Reroll avec vos pièces globales (`/luckyblock balance`) :
+  * **Commun** : `60 🪙` | **Peu Commun** : `300 🪙` | **Rare** : `1 200 🪙` | **Épique** : `5 000 🪙` | **Légendaire** : `25 000 🪙` | **Ticket de Reroll** : `1 500 🪙`.
+* **Fabrication (`/luckyblock craft`)** : assemblez vos fragments récoltés (**4 fragments** pour un bloc Commun, Peu Commun, Rare ou Épique ; **5 fragments** pour un bloc Légendaire).
+* **Dons (`/luckyblock donate <membre> <type_luckyblock> [amount]`)** : offrez des luckyblocks de votre inventaire à un autre membre.
+
+---
+
+## Ouvrir ses Luckyblocks
+
+### Ouverture à l'unité (`/luckyblocks`)
+
+Exécutez `/luckyblocks` pour afficher votre stock interactif (actualisable via <span class="discord-element discord-btn-secondary"><RefreshCw size={14} style={{ marginRight: '4px' }} /> Rafraîchir</span>) et cliquez sur **Ouvrir** face au type souhaité.
+
+Si vous possédez au moins un **Ticket de Reroll** (`🎟️`), un bouton <span class="discord-element discord-btn-primary">Relancer (Ticket Reroll)</span> apparaît sous votre récompense pour relancer le tirage en multipliant par 3 les chances d'obtenir les récompenses les plus rares.
+
+### Ouverture multiple (`/luckyblock mass-open`)
+
+Pour ouvrir rapidement une grande quantité de luckyblocks :
+* **Commande** : `/luckyblock mass-open <type_luckyblock> [montant]`
+* **Paramètres** :
+  * `type_luckyblock` : choisissez une rareté précise ou `all` pour ouvrir tous types confondus.
+  * `montant` : nombre à ouvrir, fixé à **`"all"` par défaut**.
+* **Limite** : jusqu'à **50 luckyblocks maximum** par utilisation (après confirmation).
+
+<Aside type="caution" title="Pas de Reroll en ouverture multiple">
+Lors de l'utilisation de `/luckyblock mass-open`, il n'est pas possible d'utiliser de **Tickets de Reroll** sur les récompenses obtenues.
+</Aside>
+
+---
+
+## Carte `/profil` & Configuration (`/luckyblock config-profil`)
+
+* **`/profil [member]`** : génère une image de profil personnalisée affichant votre solde global, vos luckyblocks, vos fragments, votre nombre d'images débloquées et le total de luckyblocks ouverts.
+* **`/luckyblock config-profil`** : ouvre le panneau de personnalisation de votre carte :
+
+<Steps>
+1. **Choisir l'arrière-plan** : sélectionnez l'une des images débloquées dans vos luckyblocks via le menu <span class="discord-element discord-select">Choisissez votre image de fond... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, prévisualisez-la puis cliquez sur <span class="discord-element discord-btn-success">Sauvegarder</span>.
+2. **Régler le niveau de flou** : choisissez parmi `Flou : Pas du tout`, `Flou : Léger` *(par défaut)*, `Flou : Moyen` ou `Flou : Beaucoup` dans le menu <span class="discord-element discord-select">Configurer le flou de l'arrière-plan... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>.
+3. **Configuration Web** : cliquez sur <span class="discord-element discord-btn-secondary"><Globe size={14} style={{ marginRight: '4px' }} /> Configurer sur le Web</span> pour gérer votre profil depuis votre navigateur.
+</Steps>
+
+---
+
+## Autres commandes Luckyblocks
+
+| Commande | Description |
+| :--- | :--- |
+| `/luckyblock inventaire [member]` | Affiche vos fragments de craft et vos Tickets de Reroll. |
+| `/luckyblock balance` | Affiche votre solde global de pièces (`🪙`). |
+| `/luckyblock top <mode>` | Affiche le Top 10 des luckyblocks ouverts (`Serveur` ou `Global`). |
+| `/luckyblock help` | Affiche les probabilités de drop et détaille les récompenses de chaque rareté. |

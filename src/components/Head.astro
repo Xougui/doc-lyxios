@@ -17,5 +17,123 @@ const { head } = Astro.locals.starlightRoute;
         details.open = true;
       }
     });
+
+    const updateHeaderScroll = () => {
+      if (window.scrollY > 10) {
+        document.documentElement.dataset.scrolled = 'true';
+      } else {
+        delete document.documentElement.dataset.scrolled;
+      }
+    };
+
+    updateHeaderScroll();
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
+    const sidebarPane = document.querySelector<HTMLElement>('.sidebar-pane');
+    if (!sidebarPane) return;
+
+    const lang = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
+    const labelText = lang === 'en' ? 'New' : lang === 'es' ? 'Novedades' : 'Nouveautés';
+
+    const createPill = (direction: 'up' | 'down') => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `sidebar-new-pill sidebar-new-pill--${direction}`;
+      btn.hidden = true;
+      btn.setAttribute('aria-label', `${labelText} (${direction === 'up' ? '↑' : '↓'})`);
+      const iconPath = direction === 'up' ? 'M18 15l-6-6-6 6' : 'M6 9l6 6 6-6';
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${iconPath}"/></svg><span>${labelText}</span>`;
+      document.body.appendChild(btn);
+      return btn;
+    };
+
+    const pillTop = createPill('up');
+    const pillBottom = createPill('down');
+
+    const getBadges = () =>
+      Array.from(sidebarPane.querySelectorAll<HTMLElement>('.sl-badge')).filter((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+      });
+
+    let nextAbove: HTMLElement | null = null;
+    let nextBelow: HTMLElement | null = null;
+
+    const updatePills = () => {
+      const paneRect = sidebarPane.getBoundingClientRect();
+      if (paneRect.width === 0 || paneRect.height === 0) {
+        pillTop.hidden = true;
+        pillBottom.hidden = true;
+        return;
+      }
+
+      const badges = getBadges();
+      if (badges.length === 0) {
+        pillTop.hidden = true;
+        pillBottom.hidden = true;
+        return;
+      }
+
+      const centerX = `${paneRect.left + paneRect.width / 2}px`;
+      pillTop.style.left = centerX;
+      pillTop.style.top = `${Math.max(paneRect.top + 10, 10)}px`;
+      pillBottom.style.left = centerX;
+      pillBottom.style.bottom = `${Math.max(window.innerHeight - paneRect.bottom + 14, 14)}px`;
+
+      nextAbove = null;
+      nextBelow = null;
+      let closestAboveDist = Infinity;
+      let closestBelowDist = Infinity;
+
+      for (const badge of badges) {
+        const rect = badge.getBoundingClientRect();
+        if (rect.bottom < paneRect.top + 4) {
+          const dist = paneRect.top - rect.bottom;
+          if (dist < closestAboveDist) {
+            closestAboveDist = dist;
+            nextAbove = badge;
+          }
+        } else if (rect.top > paneRect.bottom - 4) {
+          const dist = rect.top - paneRect.bottom;
+          if (dist < closestBelowDist) {
+            closestBelowDist = dist;
+            nextBelow = badge;
+          }
+        }
+      }
+
+      pillTop.hidden = nextAbove === null;
+      pillBottom.hidden = nextBelow === null;
+    };
+
+    const scrollToBadge = (badge: HTMLElement | null) => {
+      if (!badge) return;
+      const target = badge.closest('a, summary') ?? badge;
+      const paneRect = sidebarPane.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const offset = targetRect.top - paneRect.top - paneRect.height / 2 + targetRect.height / 2;
+      sidebarPane.scrollBy({ top: offset, behavior: 'smooth' });
+    };
+
+    pillTop.addEventListener('click', () => scrollToBadge(nextAbove));
+    pillBottom.addEventListener('click', () => scrollToBadge(nextBelow));
+
+    let rafId = 0;
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        updatePills();
+      });
+    };
+
+    sidebarPane.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    sidebarPane.querySelectorAll('details').forEach((d) => {
+      d.addEventListener('toggle', scheduleUpdate);
+    });
+
+    scheduleUpdate();
   });
 </script>

@@ -1,0 +1,44 @@
+---
+slug: en/guides/modules/separateurs
+title: Separators
+description: Complete guide to automatically assign and remove visual separator roles based on your Discord role hierarchy.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft } from 'lucide-react';
+
+## Where to find the Separators module?
+
+You will find the Separators module in the bot's `/config` command:
+1. Direct command: `/config module:Séparateurs`
+2. Run `/config`, select the **Utilities & Visibility** category, then choose **Separators** in the dropdown menu.
+
+## What is the Separators module for?
+
+The **Separators** module automatically manages visual category separator roles on member profiles.
+A separator role is assigned only when a member holds **both** a role positioned **above** it **and** a role positioned **below** it in the Discord role hierarchy. Whenever a member lacks a role above or below (or when two separators would sit back-to-back with no regular role in between), Lyxios automatically removes unnecessary separator roles to keep member profiles clean.
+
+---
+
+## Module Configuration
+
+In the Separators configuration panel:
+
+<Steps>
+1. **Add separator roles**: Use the dropdown <span class="discord-element discord-select">Add a separator role <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> to select `1` to `10` roles at once (`@everyone` and bot-managed integration roles are excluded automatically).
+2. **Remove separator roles**: Once at least one separator is configured, a second dropdown <span class="discord-element discord-select">Remove a role <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> lets you remove one or more roles from the managed list.
+3. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to **Utilities & Visibility**.
+</Steps>
+
+<Aside type="caution" title="Role Hierarchy and Required Permissions">
+For Lyxios to assign or remove separator roles:
+1. The bot must have the **Manage Roles** permission.
+2. Lyxios' highest role must sit **above** every configured separator role in Discord's server role list. If a separator role sits above or equal to the bot's top role, `⚠️ (Role too high)` is displayed in the configuration panel and the bot cannot manage it.
+</Aside>
+
+---
+
+## Web Dashboard Configuration
+
+You can also view and edit your server's separator roles from the Lyxios **Web Dashboard**.

@@ -1,0 +1,57 @@
+---
+slug: guides/modules/anti-liens
+title: Anti-Liens
+description: Découvrez comment filtrer automatiquement les liens publiés sur votre serveur grâce au module Anti-Liens de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, Globe, SquarePen, Bell, BellOff, ChevronLeft } from 'lucide-react';
+
+## Où trouver le module Anti-Liens ?
+
+Le module Anti-Liens est accessible directement dans l'interface Discord :
+1. En utilisant la commande directe : `/config module:Anti-Liens`
+2. En exécutant `/config`, en sélectionnant la catégorie **Sécurité & Protection**, puis en choisissant le module **Anti-Liens** dans le menu déroulant.
+
+## À quoi sert le module Anti-Liens ?
+
+Le module **Anti-Liens** supprime automatiquement les messages contenant des liens URL ou des invitations Discord non autorisés afin de protéger votre communauté contre la publicité sauvage et les liens malveillants.
+
+Vous pouvez configurer une liste blanche de domaines autorisés, ignorer certains rôles ou salons/catégories, personnaliser le message d'avertissement public ainsi que la notification envoyée par message privé (MP).
+
+---
+
+## Configuration du module
+
+Le panneau de configuration de l'Anti-Liens offre un contrôle complet sur le filtrage :
+
+<Steps>
+1. **Activer ou désactiver le module** : Cliquez sur <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer le module</span> pour activer le filtrage, ou sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver le module</span> pour le mettre en pause.
+2. **Définir les domaines autorisés** : Cliquez sur <span class="discord-element discord-btn-secondary"><Globe size={14} style={{ marginRight: '4px' }} /> Gérer les domaines</span> pour ouvrir la fenêtre **Modifier les domaines autorisés**. Saisissez les noms de domaine séparés par des virgules (ex : `youtube.com, discord.com, twitch.tv`).
+3. **Personnaliser le message d'avertissement** : Cliquez sur <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Modifier le message</span> pour définir un avertissement public personnalisé (la variable `{user}` permet de mentionner l'auteur). Laissez vide pour utiliser le message par défaut. Ce message est automatiquement supprimé après **10 secondes**.
+4. **Configurer les notifications MP** :
+   * Utilisez <span class="discord-element discord-btn-success"><Bell size={14} style={{ marginRight: '4px' }} /> Désactiver MP</span> / <span class="discord-element discord-btn-danger"><BellOff size={14} style={{ marginRight: '4px' }} /> Activer MP</span> pour activer ou désactiver l'envoi d'un message privé à l'auteur du lien supprimé (activé par défaut).
+   * Cliquez sur <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Modifier message MP</span> pour personnaliser le texte envoyé en MP (supporte également `{user}`).
+5. **Exempter des rôles** : Dans le sélecteur <span class="discord-element discord-select">Gérer les rôles ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez jusqu'à **25 rôles** autorisés à poster des liens librement.
+6. **Exempter des salons ou catégories** : Dans le sélecteur <span class="discord-element discord-select">Gérer les salons/catégories ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez jusqu'à **25 salons** (texte, annonces, forums) ou **catégories** où les liens restent autorisés.
+7. **Retourner au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu de la catégorie **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Règles de filtrage et exemptions
+
+* **Normalisation automatique** : Les domaines saisis sont automatiquement mis en minuscules et nettoyés (`https://`, `http://` et `www.` sont retirés).
+* **Sous-domaines inclus** : Autoriser un domaine principal autorise automatiquement tous ses sous-domaines (ex : `discord.com` autorise `canary.discord.com`, `youtube.com` autorise `music.youtube.com`).
+* **Liens internes au serveur** : Les liens pointant vers des messages ou salons de **votre propre serveur** (`discord.com/channels/<ID_serveur>/...`) sont **toujours autorisés**.
+* **Liste blanche vide** : Si aucun domaine n'est configuré, **tout lien externe** est bloqué dans les salons non exemptés.
+* **Administrateurs immunisés** : Les membres possédant la permission **Administrateur** (ainsi que les bots) ne sont jamais filtrés par l'Anti-Liens.
+
+<Aside type="caution" title="Permissions requises">
+Lyxios doit posséder la permission Discord **Gérer les messages** (`Manage Messages`) dans les salons surveillés pour pouvoir supprimer les messages contenant des liens non autorisés.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+Vous pouvez également gérer les domaines autorisés et les exemptions depuis le [Dashboard Web](https://lyxios.fr).
+</Aside>

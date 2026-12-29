@@ -1,0 +1,81 @@
+---
+slug: guides/demarrage/bien-demarrer
+title: Bien démarrer
+description: Conseils et étapes essentielles pour configurer Lyxios sur votre serveur Discord dès le premier jour.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 3
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Vous venez d'ajouter **Lyxios** à votre serveur ? Ce guide regroupe les étapes recommandées et quelques bonnes pratiques pour démarrer sereinement sans vous perdre dans toutes les options.
+
+## Les premières étapes
+
+<Steps>
+
+1. **Vérifier le rôle du bot**
+   Ouvrez les paramètres de votre serveur Discord (`Paramètres du serveur` > `Rôles`) et placez le rôle de **Lyxios** au-dessus des rôles qu'il devra attribuer ou modérer (auto-rôle, sanctions, etc.).
+
+2. **Choisir la langue (optionnel)**
+   La langue par défaut de Lyxios est le français (`fr`). Vous pouvez basculer entre **Français** et **English** avec la commande `/langue` (réservée aux administrateurs), depuis `/config` → **Configuration Générale**, ou depuis le [Dashboard en ligne](https://lyxios.fr/dashboard).
+
+3. **Ouvrir le panel de configuration**
+   Tapez la commande suivante dans un salon réservé au staff :
+
+   ```txt
+   /config
+   ```
+
+   Toutes les fonctionnalités sont regroupées par catégorie. Vous pouvez activer uniquement les modules qui vous sont utiles.
+
+4. **Commencer par les essentiels**
+   Inutile de tout activer d'un coup. Commencez par sécuriser et structurer votre serveur avec les modules ci-dessous, puis ajoutez le reste au fur et à mesure.
+
+</Steps>
+
+<Aside type="tip">
+  Vous préférez une interface visuelle ? Vous pouvez aussi gérer l'ensemble de vos modules depuis le [Dashboard en ligne](https://lyxios.fr/dashboard) en vous connectant avec votre compte Discord.
+</Aside>
+
+## Modules recommandés pour débuter
+
+<CardGrid>
+  <LinkCard
+    title="Logs"
+    description="Gardez une trace des modérations, suppressions de messages et arrivées/départs."
+    href="/guides/modules/logs/"
+  />
+  <LinkCard
+    title="Bienvenue"
+    description="Accueillez automatiquement les nouveaux membres avec un message personnalisé."
+    href="/guides/modules/bienvenue/"
+  />
+  <LinkCard
+    title="Auto Role"
+    description="Attribuez un rôle automatiquement à chaque arrivée sur le serveur."
+    href="/guides/modules/auto-role/"
+  />
+  <LinkCard
+    title="Tickets"
+    description="Centralisez les demandes de support de vos membres dans des salons privés."
+    href="/guides/modules/tickets/"
+  />
+</CardGrid>
+
+## Conseils pratiques
+
+- **Créez un salon dédié au staff** : gardez les résultats de `/config` et les logs dans des salons privés pour éviter le bruit dans les discussions publiques.
+- **Testez vos changements** : la plupart des modules proposent un mode test ou une prévisualisation. Vérifiez toujours le rendu et les permissions avant d'ouvrir un salon aux membres.
+- **Pensez à la sécurité** : si votre serveur est public, consultez la catégorie **Sécurité & Protection** (notamment `Anti-Spam`, `Anti-Liens`, `Anti-Scam` et `Captcha`).
+- **Limitez les modules actifs** : un serveur simple et bien configuré est souvent plus agréable qu'un serveur surchargé de notifications automatiques.
+
+<Aside type="caution">
+  Si un module ne réagit pas comme prévu, vérifiez en priorité les **permissions du bot** dans le salon concerné (Voir le salon, Envoyer des messages, Intégrer des liens, Gérer les rôles).
+</Aside>
+
+## Besoin d'un coup de main ?
+
+- Consultez la page [Commandes](/commandes/) pour retrouver la liste complète des commandes disponibles.
+- Rendez-vous sur [Avoir de l'aide](/guides/demarrage/aide/) pour rejoindre le serveur de support et poser vos questions à l'équipe.

@@ -1,0 +1,68 @@
+---
+slug: en/guides/modules/depart
+title: Goodbye
+description: Learn how to configure goodbye messages and banners in Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps, Badge } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Image, Power, PowerOff, Settings, TestTubeDiagonal, Trash2 } from 'lucide-react';
+
+## Where to find the Goodbye module?
+
+You can find the Goodbye module in the `/config` command of the bot.
+You can access it in two ways:
+1. Using the direct command: `/config module:Départ`
+2. Running `/config`, selecting the **Welcome & Messaging** category, and picking the **Goodbye** module from the dropdown.
+
+You can also adjust the settings of this module from the Lyxios Web Dashboard.
+
+## What is the Goodbye module for?
+
+The **Goodbye** module automatically posts a customized farewell message in a chosen channel whenever a non-bot member leaves your server.
+You can personalize the text using dynamic variables and optionally attach an auto-generated farewell banner using a custom background image.
+
+---
+
+## Module Configuration
+
+From the Goodbye configuration panel, configure your setup using the following options:
+
+<Steps>
+1. **Enable or disable the module**: Click <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable</span> or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span> to toggle the module state.
+2. **Goodbye channel**: In the dropdown menu <span class="discord-element discord-select">Configure goodbye channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select the text channel where farewell messages will be sent. *(Note: Selecting a channel automatically enables the module. If you click `Message` before choosing a channel, Lyxios falls back to the server's system channel if available, otherwise it asks you to configure a channel first).*
+3. **Goodbye message**: Click <span class="discord-element discord-btn-secondary"><Settings size={14} style={{ marginRight: '4px' }} /> Message</span> to write your farewell text (up to 1500 characters). You can include dynamic variables (see [the section below](#available-variables)).
+4. **Background image (Optional)**: Click <span class="discord-element discord-btn-primary"><Image size={14} style={{ marginRight: '4px' }} /> Image</span> to provide an image URL used as background for the generated goodbye card. To remove it, click <span class="discord-element discord-btn-secondary"><Trash2 size={14} style={{ marginRight: '4px' }} /> Remove image</span>.
+</Steps>
+
+Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Welcome & Messaging** category.
+
+<Aside type="tip" title="Test your setup!">
+Click <span class="discord-element discord-btn-primary"><TestTubeDiagonal size={14} style={{ marginRight: '4px' }} /> Test</span> to verify your configuration: Lyxios simulates a leave event and actually sends the goodbye message (and banner if configured) **into the configured goodbye channel**, then shows you an ephemeral confirmation (`Test goodbye message sent!`).
+</Aside>
+
+---
+
+## Available Variables
+
+* <Badge text="{user.name}" variant="note" />: Displays the leaving member's username.
+* <Badge text="{user.id}" variant="note" />: Displays the member's unique Discord ID.
+* <Badge text="{server.name}" variant="note" />: Displays your server's name.
+* <Badge text="{server.member_count}" variant="note" />: Displays the remaining human member count on the server.
+* <Badge text="{user.mention}" variant="note" /> or <Badge text="{user}" variant="note" />: Mentions the member *(not recommended in goodbye messages since the user has already left)*.
+
+---
+
+## About the Goodbye Banner
+
+When a valid image URL is configured, Lyxios dynamically generates a **1500×600 pixels** farewell banner:
+
+* **Visual processing**: Landscape crop and resize without stretching, subtle Gaussian blur, and dark overlay for readability.
+* **Avatar & Colors**: Circular user avatar framed with the dominant color extracted from your background, plus smart light/dark text contrast.
+* **Overlay information**: Displays `GOODBYE` (or `AU REVOIR` if server language is French), the member's username, and the subtitle `X members remaining.` (or `Il reste X membres.`).
+
+If no image is set or the URL becomes unreachable, the bot automatically falls back to a standard Discord Embed showing the departure timestamp.
+
+<Aside type="caution" title="Caution with Discord CDN Links">
+Never use direct Discord attachment links (`cdn.discordapp.com` or `media.discordapp.net`): the module explicitly blocks them because they expire over time. Use a permanent image host like **[Imgur](https://imgur.com/)**.
+</Aside>

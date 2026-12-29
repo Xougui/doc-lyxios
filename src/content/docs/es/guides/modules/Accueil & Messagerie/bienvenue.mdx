@@ -1,13 +1,13 @@
 ---
 slug: es/guides/modules/bienvenue
-title: Bienvenida
+title: Bienvenue
 description: Aquí encontrarás toda la documentación relacionada con el módulo de bienvenida.
-lastUpdated: 2026-10-11
+lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps, Badge } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
-import { ChevronDown } from 'lucide-react';
+import { Bell, ChevronDown, ChevronLeft, Image as ImageIcon, Power, PowerOff, Settings, TestTubeDiagonal, Trash2 } from 'lucide-react';
 import welcomeImage from '../../../../../../assets/exemples/welcome.png';
 
 ## ¿Dónde encontrar el módulo de bienvenida?
@@ -17,10 +17,12 @@ Puedes acceder de dos formas diferentes:
 1. Usando el comando directo: `/config module:Bienvenue`
 2. Ejecutando el comando `/config`, seleccionando la categoría **Accueil & Messagerie** y el módulo **Bienvenue** en el menú desplegable.
 
+También puedes ajustar los parámetros de este módulo desde el Dashboard Web de Lyxios.
+
 ## ¿Para qué sirve el módulo de bienvenida?
 
 El módulo de bienvenida permite recibir cálidamente a los nuevos miembros enviando un mensaje personalizado cuando un usuario se une al servidor.
-Puedes configurar el mensaje para enviarlo a un canal específico, personalizar su contenido con variables dinámicas y adjuntar una tarjeta de bienvenida generada con una imagen de fondo personalizada.
+Puedes configurar el mensaje para enviarlo a un canal específico, personalizar su contenido con variables dinámicas, activar o desactivar la mención del miembro y adjuntar una tarjeta de bienvenida generada con una imagen de fondo personalizada.
 
 ---
 
@@ -29,15 +31,18 @@ Puedes configurar el mensaje para enviarlo a un canal específico, personalizar 
 Al acceder al panel de bienvenida, dispones de las siguientes opciones para configurar la recepción de miembros:
 
 <Steps>
-1. **Activar o desactivar el módulo**: Usa el botón <span class="discord-element discord-btn-success">✔️ Activer</span> o <span class="discord-element discord-btn-danger">✖️ Désactiver</span> para alternar el estado del módulo.
-2. **Canal de bienvenida**: En el menú desplegable <span class="discord-element discord-select">Configurer le salon de bienvenue <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona el canal de texto donde se publicará el mensaje de bienvenida. *(Nota: Debes configurar el canal antes de poder editar el mensaje).*
-3. **El mensaje de bienvenida**: Pulsa en el botón <span class="discord-element discord-btn-success">🛠️ Message</span> para redactar el texto de saludo. Puedes incluir varias variables (consulta [la sección inferior](#variables-disponibles-para-el-mensaje)).
-4. **La imagen de fondo**: Pulsa en el botón <span class="discord-element discord-btn-primary">🖼️ Image</span> para proporcionar la URL de una imagen que servirá de fondo para la tarjeta generada por el bot. Para eliminarla, usa el botón <span class="discord-element discord-btn-secondary">🗑️ Supprimer l'image</span>.
-5. **Ghost Ping (Opcional)**: En el menú desplegable <span class="discord-element discord-select">Configurer les salons du ghost ping <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, puedes seleccionar hasta 5 canales donde el nuevo miembro será mencionado fugazmente (se envía y se borra al instante). Resulta ideal para dirigir la atención hacia las normas o anuncios sin saturar el canal.
+1. **Activar o desactivar el módulo**: Usa el botón <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> o <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> para alternar el estado del módulo.
+2. **Canal de bienvenida**: En el menú desplegable <span class="discord-element discord-select">Configurer le salon de bienvenue <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona el canal de texto donde se publicará el mensaje de bienvenida. *(Nota: Al seleccionar un canal se activa automáticamente el módulo. Si pulsas `Message` antes de elegir un canal, el bot usará el canal del sistema del servidor si existe; de lo contrario, te pedirá configurar primero un canal).*
+3. **El mensaje de bienvenida**: Pulsa en el botón <span class="discord-element discord-btn-secondary"><Settings size={14} style={{ marginRight: '4px' }} /> Message</span> para redactar el texto de saludo (máximo 1500 caracteres). Puedes incluir varias variables (consulta [la sección inferior](#variables-disponibles-para-el-mensaje)).
+4. **Mencionar al miembro**: Pulsa en el botón <span class="discord-element discord-btn-success"><Bell size={14} style={{ marginRight: '4px' }} /> Mention</span> (verde cuando está activado, rojo cuando está desactivado) para decidir si Lyxios debe mencionar al nuevo miembro encima del embed al llegar (activado por defecto).
+5. **La imagen de fondo**: Pulsa en el botón <span class="discord-element discord-btn-primary"><ImageIcon size={14} style={{ marginRight: '4px' }} /> Image</span> para proporcionar la URL de una imagen que servirá de fondo para la tarjeta generada por el bot. Para eliminarla, usa el botón <span class="discord-element discord-btn-secondary"><Trash2 size={14} style={{ marginRight: '4px' }} /> Supprimer l'image</span>.
+6. **Ghost Ping (Opcional)**: En el menú desplegable <span class="discord-element discord-select">Configurer les salons du ghost ping (5 max) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, puedes seleccionar hasta 5 canales donde el nuevo miembro será mencionado fugazmente (se envía y se borra tras unos 2 segundos). Resulta ideal para dirigir la atención hacia las normas o anuncios sin saturar el canal.
 </Steps>
 
+Usa el botón <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para volver a la categoría **Accueil & Messagerie**.
+
 <Aside type="tip" title="¡Prueba tu configuración!">
-Puedes verificar el resultado usando el botón <span class="discord-element discord-btn-primary">🧪 Tester</span> en el panel de configuración. El bot simulará la llegada de un usuario y te enviará una vista previa privada del mensaje, la tarjeta y el Ghost Ping.
+Puedes verificar el resultado usando el botón <span class="discord-element discord-btn-primary"><TestTubeDiagonal size={14} style={{ marginRight: '4px' }} /> Tester</span> en el panel de configuración. El bot simulará tu llegada y enviará realmente el mensaje de bienvenida y los Ghost Pings **a los canales configurados**; solo la confirmación (`Message de bienvenue et ghost ping de test envoyés !`) es efímera (visible únicamente para ti).
 </Aside>
 
 ---
@@ -69,9 +74,9 @@ Para asegurar un resultado estético y uniforme con cualquier fondo, el bot apli
 * **Filtros de legibilidad**: Se aplica un desenfoque sutil y una capa oscurecida para resaltar el texto frontal.
 * **Integración del avatar**: La foto de perfil del usuario se inserta en un marco circular a la izquierda, bordeada por el color dominante de la imagen de fondo.
 * **Contraste inteligente del texto**: El bot calcula el brillo del fondo para alternar entre tipografía blanca o negra, garantizando una lectura impecable.
-* **Información superpuesta**: La tarjeta muestra el encabezado, el nombre del usuario, una línea divisoria y su posición de llegada (ej: "Eres el miembro número 150.").
+* **Información superpuesta**: La tarjeta muestra el encabezado ("BIENVENUE" o "WELCOME" según el idioma del servidor), el nombre del usuario, una línea divisoria y su posición de llegada (ej: "Tu es le 150ème membre.").
 
-Si la URL de la imagen no es válida o no está disponible, el bot no falla: envía automáticamente un Embed estándar de Discord con el color distintivo del bot.
+Si la URL de la imagen no es válida o no está disponible, el bot no falla: envía automáticamente un Embed estándar de Discord con el color del servidor.
 
 ### Ejemplo de tarjeta de bienvenida
 <Image src={welcomeImage} alt="Ejemplo de la tarjeta del módulo de bienvenida" />

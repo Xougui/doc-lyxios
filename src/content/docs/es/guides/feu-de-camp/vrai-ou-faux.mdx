@@ -1,0 +1,44 @@
+---
+slug: es/guides/feu-de-camp/vrai-ou-faux
+title: Vrai ou Faux
+description: Cómo jugar al cuestionario Vrai ou Faux alrededor de la hoguera en Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat } from 'lucide-react';
+
+**Vrai ou Faux** es un cuestionario rápido abierto a **todos los jugadores**, con una base de **182 preguntas**, dificultades aleatorias y protección contra duplicados por sesión.
+
+## Ficha rápida
+
+| Parámetro | Valor |
+| :--- | :--- |
+| **Jugadores** | Todos los participantes |
+| **Tiempo límite** | 30 segundos |
+| **Puntos base** | +1 (Fácil), +2 (Medio), +3 (Difícil) |
+| **Bono rapidez** | +1 pt a la respuesta correcta más rápida (hasta +4 pts) |
+
+## Cómo jugar
+
+<Steps>
+1. **Leer la afirmación**: Lyxios muestra una pregunta junto con su dificultad y categoría opcional.
+2. **Responder en secreto**: Cada jugador pulsa <span class="discord-element discord-btn-success">VRAI</span> o <span class="discord-element discord-btn-danger">FAUX</span> en menos de **30 segundos**.
+3. **Explicación y puntos**: Al responder todos (o al terminar el tiempo), se muestra la respuesta correcta, su explicación y los puntos obtenidos.
+</Steps>
+
+## Dificultades y puntuación
+
+| Dificultad | Puntos base | Con bono de rapidez |
+| :--- | :--- | :--- |
+| **Facile** | +1 pt | +2 pts |
+| **Moyen** | +2 pts | +3 pts |
+| **Difficile** | +3 pts | +4 pts |
+
+<Aside type="tip" title="Sin duplicados">
+Una misma pregunta nunca se repite durante la misma sesión de hoguera.
+</Aside>
+
+Al terminar la ronda, usa <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (anfitrión) o <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.

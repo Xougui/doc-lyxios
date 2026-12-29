@@ -1,0 +1,56 @@
+---
+slug: en/guides/autres/raid-mode
+title: Raid Mode
+description: Enable emergency protection against member or bot raids using the /raidmode command.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, Hourglass, Lock, Goal, ChevronDown } from 'lucide-react';
+
+## What is Raid Mode?
+
+**Raid Mode** is an emergency protection tool separate from `/config`, accessible immediately through the `/raidmode` command. It lets you lock down server joins when a wave of malicious accounts or bots attempts to raid your community.
+
+* **Command**: `/raidmode [action]`
+* **Optional `action` parameter**: `Activer` (Enable) or `Désactiver` (Disable) *(leave empty to simply open the control panel without toggling the current state)*.
+* **Required user permissions**: **Manage Server** (`Manage Guild`) or **Administrator**.
+
+---
+
+## Protection Modes
+
+Raid Mode offers two filtering modes when new members join:
+
+| Mode | Behavior on join |
+| :--- | :--- |
+| **Strict** *(default)* | Kicks **all** new members joining the server without exception. |
+| **Targeted** | Kicks only suspicious accounts: **recent accounts** (account age below the configured threshold), **accounts without a custom avatar**, or **bots**. |
+
+When a joining member triggers Raid Mode, Lyxios automatically kicks them from the server and attempts to send them a DM stating that Raid Mode is enabled.
+
+---
+
+## Configuring the `/raidmode` Panel
+
+<Steps>
+1. **Open the emergency panel**
+   Run `/raidmode` (or `/raidmode action:Activer` to enable it right away).
+
+2. **Choose the protection mode**
+   In the <span class="discord-element discord-select">Choose protection mode <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> dropdown, select **Strict** (<Lock size={14} style={{ display: 'inline', verticalAlign: 'middle' }} />) or **Targeted** (<Goal size={14} style={{ display: 'inline', verticalAlign: 'middle' }} />).
+
+3. **Set the age threshold (Targeted mode only)**
+   When **Targeted** mode is selected, click <span class="discord-element discord-btn-secondary"><Hourglass size={14} style={{ marginRight: '4px' }} /> Age Threshold</span> to set the minimum Discord account age in days (default: **`7` days**). This button is disabled in Strict mode.
+
+4. **Enable or disable protection**
+   Click <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable Raid Mode</span> to lock down joins, and click <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable Raid Mode</span> once the threat has passed.
+</Steps>
+
+<Aside type="caution" title="Required bot permission">
+For Lyxios to kick incoming accounts during a raid, the bot must have the **Kick Members** permission on your server.
+</Aside>
+
+<Aside type="tip" title="Remember to disable Raid Mode after the attack">
+In **Strict** mode, no legitimate new member will be able to join while Raid Mode remains enabled. Remember to run `/raidmode action:Désactiver` as soon as the situation is back to normal.
+</Aside>

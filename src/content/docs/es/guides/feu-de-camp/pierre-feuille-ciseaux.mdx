@@ -1,0 +1,39 @@
+---
+slug: es/guides/feu-de-camp/pierre-feuille-ciseaux
+title: Pierre-Feuille-Ciseaux
+description: Cómo jugar a Pierre-Feuille-Ciseaux alrededor de la hoguera en Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat, Scissors } from 'lucide-react';
+
+**Pierre-Feuille-Ciseaux** selecciona entre **2 y 5 jugadores al azar** entre los participantes de la hoguera para una votación secreta y simultánea.
+
+## Ficha rápida
+
+| Parámetro | Valor |
+| :--- | :--- |
+| **Jugadores** | 2 a 5 sorteados |
+| **Tiempo límite** | 60 segundos |
+| **Recompensa** | +1 pt por ganador |
+
+## Cómo jugar
+
+<Steps>
+1. **Sorteo**: Lyxios elige entre 2 y 5 participantes. Solo ellos pueden votar.
+2. **Elección secreta**: Cada jugador pulsa <span class="discord-element discord-btn-secondary">Pierre</span>, <span class="discord-element discord-btn-secondary">Feuille</span> o <span class="discord-element discord-btn-secondary"><Scissors size={14} style={{ marginRight: '4px' }} /> Ciseaux</span>. El voto se guarda en secreto con confirmación efímera.
+3. **Revelación**: Cuando todos hayan votado (o al terminar los **60 segundos**), se muestran las elecciones a la vez.
+</Steps>
+
+## Reglas de victoria
+
+- **Pierre** vence a **Ciseaux**, **Feuille** vence a **Pierre**, **Ciseaux** vence a **Feuille**.
+- **Empate general**: no se otorgan puntos si todos eligen igual o si salen los 3 signos.
+- Si nadie juega antes de que termine el temporizador, la ronda acaba sin ganadores.
+
+<Aside type="tip" title="Final de ronda">
+Continúa con <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (anfitrión) o <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.
+</Aside>

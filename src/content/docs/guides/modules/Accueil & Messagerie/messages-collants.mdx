@@ -1,0 +1,56 @@
+---
+slug: guides/modules/messages-collants
+title: Messages collants
+description: Découvrez comment configurer des messages collants (sticky messages) avec texte et embed sur Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Power, PowerOff, Save, SquarePen, Trash2 } from 'lucide-react';
+
+## Où trouver le module Messages collants ?
+
+Vous trouverez le module Messages collants dans la commande `/config` du bot.
+Vous pouvez y accéder de deux façons différentes :
+1. En utilisant la commande directe : `/config module:Messages collants`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Accueil & Messagerie** et enfin le module **Messages collants** dans le menu déroulant.
+
+Vous pouvez également gérer ce module depuis le Dashboard Web de Lyxios.
+
+## À quoi sert le module Messages collants ?
+
+Le module **Messages collants** (Sticky Message) permet de maintenir automatiquement un message (texte simple et/ou Embed complet) toujours visible **tout en bas d'un salon textuel**.
+Dès qu'un membre (hors bots) publie un message dans un salon configuré, Lyxios supprime l'ancien message collant et le renvoie immédiatement à la suite, idéal pour rappeler les règles d'un salon, un modèle de publication ou un avertissement. Vous pouvez configurer plusieurs salons indépendamment sur le même serveur.
+
+---
+
+## Configuration du module
+
+<Steps>
+1. **Sélectionner le salon à configurer** : Dans le menu déroulant <span class="discord-element discord-select">Sélectionner un salon pour configurer <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choisissez le salon textuel ciblé.
+2. **Créer ou modifier le message** : Une fois le salon sélectionné, cliquez sur <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Message</span> pour ouvrir l'éditeur visuel d'Embed et de texte (`StickyEmbedBuilderView`).
+3. **Activer ou désactiver pour ce salon** :
+   * Si le message collant est actif dans ce salon, cliquez sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> pour le suspendre : le message collant actuellement affiché dans le salon est supprimé, mais sa configuration est conservée.
+   * Si le salon est désactivé et qu'un message a déjà été enregistré pour celui-ci, le bouton <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> apparaît pour le réactiver et le republier immédiatement. *(Si aucun message n'est encore configuré pour ce salon, seul le bouton `Message` est proposé en plus de `Supprimer` et `Retour`).*
+4. **Supprimer la configuration du salon** : Cliquez sur <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Supprimer</span> pour effacer le message collant actif dans le salon et supprimer définitivement sa configuration.
+</Steps>
+
+Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu **Accueil & Messagerie**.
+
+---
+
+## Éditeur visuel du message collant
+
+En cliquant sur <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Message</span>, Lyxios affiche une prévisualisation en direct accompagnée des boutons suivants :
+
+* **Infos Principales** : Permet de modifier le titre, la description, le texte hors embed (contenu principal, jusqu'à 2000 caractères) et la couleur hexadécimale de l'embed.
+* **Auteur/Footer** : Permet d'ajouter un auteur (nom + icône) et un pied de page (texte + icône).
+* **Images** : Permet de définir une miniature (thumbnail) et une image principale via leur URL.
+* **Timestamp** : Active ou désactive l'horodatage en bas de l'embed.
+* **Ajouter Champ** / **Retirer Champ** : Ajoute jusqu'à 25 champs personnalisés (avec option *inline*) ou retire un champ existant.
+* <span class="discord-element discord-btn-success"><Save size={14} style={{ marginRight: '4px' }} /> Sauvegarder</span> : Enregistre la configuration, **active automatiquement** le message collant pour ce salon et le publie immédiatement.
+* <span class="discord-element discord-btn-secondary">Annuler</span> : Ferme l'éditeur sans appliquer les modifications et revient au panneau du module.
+
+<Aside type="caution" title="Permissions requises">
+Dans chaque salon configuré avec un message collant, Lyxios doit posséder les permissions **Voir le salon**, **Envoyer des messages**, **Intégrer des liens** et **Gérer les messages** (`Manage Messages`, indispensable pour supprimer l'ancien message collant avant de le republier).
+</Aside>

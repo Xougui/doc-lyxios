@@ -2,13 +2,13 @@
 slug: es/legal/privacy-policy
 title: Política de Privacidad
 description: Política de privacidad detallada del bot de Discord Lyxios. Transparencia total en la recogida de datos y cumplimiento con el RGPD.
-lastUpdated: 2026-10-11
+lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
 <Aside type="note" title="Información General">
-  **Última actualización:** 11 de Octubre de 2026  
+  **Última actualización:** 29 de Diciembre de 2026  
   **Identificador del Bot:** `1335228717403996160`
 </Aside>
 
@@ -57,6 +57,8 @@ Para prestar sus servicios, Lyxios procesa los siguientes tipos de datos:
 *   **Starboard:** ID del mensaje original, ID de la publicación en Starboard, ID del autor (`author_id`) y recuento de estrellas.
 *   **Reportes / Denuncias:** Metadatos del reporte (ID del denunciante, objetivo denunciado — usuario o mensaje —, motivo) transmitidos directamente al canal de moderación asignado sin retención innecesaria.
 *   **Consultas Meteorológicas:** Consulta temporal y efímera del nombre de la localidad o ciudad enviada a la API meteorológica externa para la ejecución del comando `/meteo`, sin guardado ni vinculación con el perfil del usuario.
+*   **Sesiones de Hoguera (`/feudecamp`):** Seguimiento temporal de las sesiones activas (ID del mensaje, del servidor, del canal, del anfitrión, idioma y fecha de creación) para cerrar correctamente las sesiones huérfanas tras un reinicio del bot. Estos registros se eliminan al finalizar o expirar la sesión.
+*   **Generación de Citas (`/quote`):** Procesamiento temporal en memoria del contenido del mensaje citado, nombre visible y avatar de Discord para generar la imagen PNG de la cita, sin almacenamiento en base de datos.
 
 ### F. Historial de Moderación
 *Para permitir la gestión y seguridad de las comunidades:*
@@ -68,6 +70,7 @@ Para prestar sus servicios, Lyxios procesa los siguientes tipos de datos:
 *   **Confesiones:** Solo se almacena el contador total. El ID del autor se conserva temporalmente (máximo 7 días) exclusivamente para moderación en caso de abuso. El texto de las confesiones nunca se almacena en base de datos.
 *   **Ayuda Mutua Anónima:** Almacenamiento de IDs de los participantes e hilos temporales creados para retransmitir mensajes anónimamente y gestionar preferencias de revelación voluntaria de identidad.
 *   **Seguimiento de Bumps del Servidor:** Registro del ID del miembro que realiza un comando de bump (ej. Disboard), total acumulado de bumps y fecha del último bump para generar las clasificaciones del servidor.
+*   **Hoguera (`/feudecamp`):** Almacenamiento por servidor de los IDs de Discord (`user_id`, `guild_id`), puntuación acumulada, número de malvaviscos tostados y partidas jugadas para alimentar las clasificaciones del módulo. Estos datos se incluyen en la eliminación mediante `/rgpd`.
 
 ### H. Estadísticas y Rendimiento
 *   **Vercel Web Analytics & Speed Insights:** Nuestro sitio principal utiliza Vercel Web Analytics y Speed Insights para recopilar métricas anónimas de tráfico y rendimiento, sin cookies invasivas.
@@ -87,6 +90,7 @@ Los datos recopilados son estrictamente necesarios para el funcionamiento de nue
     - **Utilidades y Participación:** Gestión de recordatorios personales, roles temporales, Starboard, Sticky Messages, Contadores de Miembros, Organigrama del Staff y clasificaciones de bump.
     - **Reclutamiento:** Gestión de convocatorias y asignación automática de roles a postulantes aceptados.
     - **Ayuda Mutua (Entraide):** Conexión y retransmisión de mensajes anónimos entre solicitantes y acompañantes.
+    - **Hoguera y Citas:** Ejecución de minijuegos interactivos (`/feudecamp`), persistencia de clasificaciones del servidor y generación efímera de imágenes de cita (`/quote`).
 *   **Interés Legítimo (Art. 6.1.f RGPD):**
     - **Seguridad y Prevención de Abusos:** Análisis de mensajes para bloquear enlaces maliciosos, interceptación de scam/phishing, detección de ghost ping, control anti-bot, protección anti-raid, aplicación de blacklist del servidor y validación automatizada por Captcha para proteger la infraestructura y las comunidades de Discord.
     - **Mantenimiento y Diagnóstico:** Resolución de errores técnicos, copias de seguridad automáticas y monitorización general del rendimiento.
@@ -179,7 +183,7 @@ De conformidad con el **Reglamento General de Protección de Datos (RGPD - Regla
 * **Derecho de oposición (Art. 21 RGPD):** Oponerte en cualquier momento, por motivos fundados, al tratamiento basado en nuestro interés legítimo.
 
 ### Eliminación instantánea y autónoma mediante el Bot
-Puedes eliminar permanentemente todos tus datos personales guardados por Lyxios (economía, inventarios, perfiles, advertencias, recordatorios, participaciones) directamente desde Discord:
+Puedes eliminar permanentemente todos tus datos personales guardados por Lyxios (economía, inventarios, perfiles, advertencias, recordatorios, participaciones, puntuaciones de Hoguera) directamente desde Discord:
 
 <Steps>
 1. Escribe el comando slash `/rgpd` en cualquier canal donde Lyxios esté presente.

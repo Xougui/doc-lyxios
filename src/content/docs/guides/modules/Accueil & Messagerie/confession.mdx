@@ -1,0 +1,67 @@
+---
+slug: guides/modules/confession
+title: Confession
+description: Découvrez comment configurer et utiliser le système de confessions anonymes sur Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps, Badge } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import { ChevronDown, ChevronLeft, Flag, Hourglass, PowerOff, Send, SquarePen } from 'lucide-react';
+import confessionEmbed from '../../../../../assets/exemples/confession_embed.jpg';
+
+## Où trouver le module Confession ?
+
+Vous trouverez le module Confession dans la commande `/config` du bot.
+Vous pouvez y accéder de deux façons différentes :
+1. En utilisant la commande directe : `/config module:Confession`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Accueil & Messagerie** et enfin le module **Confession** dans le menu déroulant.
+
+Vous pouvez également ajuster ce module depuis le Dashboard Web de Lyxios.
+
+## À quoi sert le module Confession ?
+
+Le module **Confession** permet aux membres de votre serveur de publier des messages et/ou des images de manière **anonyme** dans un salon dédié.
+Chaque confession publiée reçoit un numéro incrémental (`Confession n°X`), une couleur aléatoire et crée automatiquement un fil de discussion (`Discussion Confession n°X`) pour permettre à la communauté d'y réagir.
+
+<Image src={confessionEmbed} alt="Exemple de confession anonyme publiée par Lyxios avec les boutons Confesser et Signaler" />
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration du module, vous pouvez gérer le salon d'envoi et les restrictions anti-abus :
+
+<Steps>
+1. **Sélectionner le salon de confession** : Dans le menu déroulant <span class="discord-element discord-select">Sélectionnez un salon pour activer <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (qui devient <span class="discord-element discord-select">Changer le salon de confession <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> une fois actif), choisissez le salon textuel où seront publiées les confessions. La sélection d'un salon active immédiatement le module.
+2. **Définir le nombre de caractères minimum** : Cliquez sur <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Caractères minimum</span> pour ouvrir la modale `Configuration des caractères` et définir le seuil entre `0` et `100` caractères (par défaut `5`). *(Note : les caractères Markdown `_*~|\`` sont retirés avant le comptage pour éviter le contournement, et cette limite est ignorée si une image est jointe).*
+3. **Configurer le cooldown** : Cliquez sur <span class="discord-element discord-btn-primary"><Hourglass size={14} style={{ marginRight: '4px' }} /> Cooldown (min)</span> pour ouvrir la modale `Configuration du cooldown` et choisir le délai d'attente entre deux confessions pour un même membre, de `0` à `1440` minutes (par défaut `10` min ; `0` désactive le cooldown).
+4. **Désactiver le module** : Si vous souhaitez suspendre les confessions, cliquez sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span>.
+</Steps>
+
+Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu **Accueil & Messagerie**.
+
+---
+
+## Publier une confession
+
+Une fois le module activé, les membres disposent de deux moyens pour se confesser anonymement (jusqu'à **2000 caractères** et/ou une image jointe) :
+
+* **Via la commande slash** : `/confession [confession] [image]` (au moins un texte ou une image doit être fourni).
+* **Via le bouton rapide** : Sous la dernière confession publiée, cliquez sur <span class="discord-element discord-btn-primary"><Send size={14} style={{ marginRight: '4px' }} /> Confesser</span>. Ce bouton vérifie le cooldown avant d'ouvrir la modale `Écrire une confession`, permettant de saisir le texte et de joindre une image facultative (`Ajouter une image (Optionnel)`). Le bouton `Confesser` est automatiquement conservé uniquement sur la confession la plus récente du salon.
+
+---
+
+## Modération, Signalement & Confidentialité
+
+<Aside type="note" title="Signalement et conservation temporaire">
+Pour préserver la sécurité du serveur en cas d'abus ou de contenu illicite, l'identifiant de l'auteur d'une confession est enregistré temporairement en base de données pendant **7 jours**, puis **purgé automatiquement** passé ce délai.
+
+Un membre peut signaler une confession à tout moment de deux façons :
+1. En cliquant sur le bouton <span class="discord-element discord-btn-secondary"><Flag size={14} style={{ marginRight: '4px' }} /> Signaler</span> sous la confession.
+2. Par **clic droit sur le message → Applications → `Signaler la confession`**.
+</Aside>
+
+<Aside type="caution" title="Permissions requises">
+Assurez-vous que Lyxios dispose des permissions **Voir le salon**, **Envoyer des messages**, **Intégrer des liens** et **Créer des fils publics** (`Create Public Threads`) dans le salon de confession afin de publier les embeds et d'ouvrir automatiquement les fils de discussion.
+</Aside>

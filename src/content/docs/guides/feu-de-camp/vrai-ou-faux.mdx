@@ -1,0 +1,44 @@
+---
+slug: guides/feu-de-camp/vrai-ou-faux
+title: Vrai ou Faux
+description: Comment jouer au quiz Vrai ou Faux autour du feu de camp sur Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat } from 'lucide-react';
+
+Le **Vrai ou Faux** est un quiz rapide ouvert à **tous les joueurs** autour du feu, puisé dans une base de **182 questions** avec niveaux de difficulté aléatoires et système anti-doublon par session.
+
+## Fiche rapide
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| **Joueurs** | Tous les participants |
+| **Temps limite** | 30 secondes |
+| **Points** | +1 (Facile), +2 (Moyen), +3 (Difficile) |
+| **Bonus rapidité** | +1 pt à la bonne réponse la plus rapide (jusqu'à +4 pts) |
+
+## Comment jouer
+
+<Steps>
+1. **Lire l'affirmation** : Lyxios affiche une question accompagnée de sa difficulté et éventuellement de sa catégorie.
+2. **Répondre secrètement** : Chaque joueur clique sur <span class="discord-element discord-btn-success">VRAI</span> ou <span class="discord-element discord-btn-danger">FAUX</span> dans les **30 secondes**.
+3. **Correction et explication** : Dès que tout le monde a répondu (ou à la fin du minuteur), la bonne réponse, son explication et les points attribués sont affichés.
+</Steps>
+
+## Difficultés et scores
+
+| Difficulté | Points de base | Avec bonus de rapidité |
+| :--- | :--- | :--- |
+| **Facile** | +1 pt | +2 pts |
+| **Moyen** | +2 pts | +3 pts |
+| **Difficile** | +3 pts | +4 pts |
+
+<Aside type="tip" title="Anti-doublon">
+Une même question ne retombe jamais deux fois au cours de la même session de feu de camp.
+</Aside>
+
+En fin de manche, enchaînez avec <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (hôte) ou <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.

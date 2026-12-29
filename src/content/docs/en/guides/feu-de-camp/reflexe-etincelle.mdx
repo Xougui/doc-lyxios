@@ -1,0 +1,40 @@
+---
+slug: en/guides/feu-de-camp/reflexe-etincelle
+title: Spark Reflex
+description: How to play the Spark Reflex (red/green) duel around the campfire on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 6
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Spark Reflex** tests the speed and composure of **2 randomly drawn duelists** with a **red / green** signal.
+
+## Quick reference
+
+| Setting | Value |
+| :--- | :--- |
+| **Players** | 2 drawn duelists |
+| **Preparation** | 60 seconds |
+| **Fire window** | 30 seconds max after green |
+| **Reward** | +2 pts to the winner |
+| **Spectator bets** | +1 pt per correct bet (open during preparation) |
+
+## How to play
+
+<Steps>
+1. **Preparation (60 s)**: Both duelists must click <span class="discord-element discord-btn-success">I'm ready!</span>. Spectators can bet with <span class="discord-element discord-btn-secondary">Bet on ...</span> during this phase. Bets close as soon as the duel begins.
+2. **Red signal**: A **red** image appears. **Do not press** the fire button! A false start causes immediate elimination and hands the win to your opponent.
+3. **Green signal**: As soon as it turns **green**, the first duelist to press the fire button wins (**+2 pts**).
+</Steps>
+
+## Edge cases
+
+- If only one duelist clicks **I'm ready!** within **60 seconds**, they win by forfeit.
+- If neither duelist gets ready, the duel is cancelled.
+- If nobody fires within **30 seconds** of the green signal, the match ends in a draw.
+
+<Aside type="caution" title="False start penalty">
+Pressing the fire button while the image is still red immediately awards the victory (+2 pts) to your opponent.
+</Aside>

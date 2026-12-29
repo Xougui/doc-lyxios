@@ -1,0 +1,84 @@
+---
+slug: en/guides/autres/luckyblocks
+title: Luckyblocks
+description: Earn, craft, and open Luckyblocks, claim your /daily reward, and customize your /profil card.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import { RefreshCw, Globe, ChevronDown } from 'lucide-react';
+import luckyblocksDaily from '../../../../../assets/exemples/luckyblocks_daily.png';
+
+## What is the Luckyblocks System?
+
+**Luckyblocks** are a global reward system tied to your Discord account across all servers using Lyxios. They come in **5 rarities** (`Commun`, `Peu Commun`, `Rare`, `Épique`, `Légendaire`) and contain global coins, crafting fragments, Reroll Tickets, bonus luckyblocks, and **profile background images** for your `/profil` card.
+
+<Aside type="tip" title="Drop notifications">
+You can enable or disable ephemeral drop notifications when discovering a Luckyblock using `/config-user`. See [User Configuration](/en/guides/modules/config-user/) for details.
+</Aside>
+
+---
+
+## Getting Luckyblocks
+
+<Image src={luckyblocksDaily} alt="Example of a Luckyblocks daily reward (/daily)" />
+
+You can earn luckyblocks and global coins in several ways:
+
+* **Random command drops**: every slash command executed with Lyxios has an **8% chance** to drop a luckyblock (with a **60-second** cooldown per user).
+* **Daily reward (`/daily`)**: claimable once per day (resets at **midnight, Europe/Paris time**).
+  * Base reward: **2 Rare Luckyblocks** + **100 coins**.
+  * Streak bonus: **+10 coins per day** starting from day **4** of a consecutive streak (capped at **500 coins**).
+  * Epic bonus: **+1 Epic Luckyblock** on day **3**, and then **every 10 days** (`10`, `20`, `30`…).
+* **Shop (`/luckyblock shop`)**: buy luckyblocks or Reroll Tickets using your global coin balance (`/luckyblock balance`):
+  * **Commun**: `60 🪙` | **Peu Commun**: `300 🪙` | **Rare**: `1,200 🪙` | **Épique**: `5,000 🪙` | **Légendaire**: `25,000 🪙` | **Reroll Ticket**: `1,500 🪙`.
+* **Crafting (`/luckyblock craft`)**: combine collected fragments (**4 fragments** for Commun, Peu Commun, Rare, or Épique; **5 fragments** for Légendaire).
+* **Donations (`/luckyblock donate <member> <type_luckyblock> [amount]`)**: gift luckyblocks from your inventory to another member.
+
+---
+
+## Opening Luckyblocks
+
+### Single Opening (`/luckyblocks`)
+
+Run `/luckyblocks` to open your interactive inventory (with a <span class="discord-element discord-btn-secondary"><RefreshCw size={14} style={{ marginRight: '4px' }} /> Refresh</span> button) and click **Open** next to any available luckyblock.
+
+If you own at least one **Reroll Ticket** (`🎟️`), a <span class="discord-element discord-btn-primary">Reroll (Reroll Ticket)</span> button appears below your reward, letting you consume 1 ticket to re-roll with a 3× weight boost on the rarest rewards.
+
+### Mass Opening (`/luckyblock mass-open`)
+
+To open many luckyblocks at once:
+* **Command**: `/luckyblock mass-open <type_luckyblock> [montant]`
+* **Parameters**:
+  * `type_luckyblock`: choose a specific rarity, or `all` to open across all types.
+  * `montant`: amount to open, set to **`"all"` by default**.
+* **Limit**: up to **50 luckyblocks maximum** per execution (after confirmation).
+
+<Aside type="caution" title="No Reroll on mass open">
+When using `/luckyblock mass-open`, **Reroll Tickets** cannot be used on the obtained rewards.
+</Aside>
+
+---
+
+## `/profil` Card & Customization (`/luckyblock config-profil`)
+
+* **`/profil [member]`**: generates a custom profile image displaying your global balance, luckyblocks, fragments, unlocked background count, and total luckyblocks opened.
+* **`/luckyblock config-profil`**: opens your profile customization panel:
+
+<Steps>
+1. **Pick a background**: select one of the background images unlocked from luckyblocks in <span class="discord-element discord-select">Choose your background image... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, preview it, and click <span class="discord-element discord-btn-success">Save</span>.
+2. **Adjust blur level**: pick between `Blur: None`, `Blur: Light` *(default)*, `Blur: Medium`, or `Blur: Heavy` in <span class="discord-element discord-select">Configure background blur... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>.
+3. **Web configuration**: click <span class="discord-element discord-btn-secondary"><Globe size={14} style={{ marginRight: '4px' }} /> Configure on Web</span> to manage your profile in your browser.
+</Steps>
+
+---
+
+## Other Luckyblocks Commands
+
+| Command | Description |
+| :--- | :--- |
+| `/luckyblock inventaire [member]` | View your crafting fragments and Reroll Tickets. |
+| `/luckyblock balance` | Check your global coin balance (`🪙`). |
+| `/luckyblock top <mode>` | View the Top 10 leaderboard of opened luckyblocks (`Serveur` or `Global`). |
+| `/luckyblock help` | View command drop odds and inspect reward rates for each rarity. |

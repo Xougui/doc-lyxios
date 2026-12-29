@@ -1,30 +1,40 @@
 ---
 slug: es/guides/modules/rappels-de-bump
-title: Recordatorios de Bump
+title: Rappels de bump
 description: Descubre cómo automatizar tus recordatorios de bump de Disboard en Lyxios.
-lastUpdated: 2026-08-25
+lastUpdated: 2026-12-29
 ---
 
-import { Aside, Badge, Steps } from '@astrojs/starlight/components';
-import { ChevronDown } from 'lucide-react';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, RefreshCw, ChevronDown, ChevronLeft } from 'lucide-react';
 
 ## ¿Dónde encontrar el módulo de recordatorios de bump?
 
-Comando directo: `/config module:Rappels de Bump` o en la categoría **Utilitaires & Visibilité** -> **Rappels de Bump**.
+Puedes encontrar el módulo de recordatorios de bump mediante el comando `/config` del bot.
+Puedes acceder de dos formas:
+1. Usando el comando directo: `/config module:Rappels de bump`
+2. Ejecutando `/config`, seleccionando la categoría **Utilitaires & Visibilité** y eligiendo **Rappels de bump** en el menú desplegable.
 
 ## ¿Para qué sirve el módulo de recordatorios de bump?
 
-El módulo monitorea los bumps de Disboard (`/bump`), envía un agradecimiento e invita a hacer bump 2 horas después.
+El módulo supervisa los bumps de Disboard (`/bump`), envía un mensaje de agradecimiento automático y programa un recordatorio exactamente 2 horas después para avisar al servidor.
 
 ---
 
 ## Configuración del módulo
 
+En el panel de configuración del recordatorio de bump, puedes personalizar las siguientes opciones:
+
 <Steps>
-1. **Activar o desactivar**: Usa el botón <span class="discord-element discord-btn-success">✔️ Activer</span> o <span class="discord-element discord-btn-danger">✖️ Désactiver</span>.
-2. **Mensaje de recordatorio**: Haz clic en el botón <span class="discord-element discord-btn-primary">Message de rappel</span>.
-3. **Mensaje de agradecimiento**: Haz clic en el botón <span class="discord-element discord-btn-primary">Message de remerciement</span>.
-4. **Color del embed**: Haz clic en el botón <span class="discord-element discord-btn-primary">Couleur</span>.
-5. **Rol a mencionar**: En el menú desplegable <span class="discord-element discord-select">Sélectionner un rôle à mentionner... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>.
-6. **Eliminar mención**: Haz clic en el botón <span class="discord-element discord-btn-secondary">Supprimer la mention</span>.
+1. **Activar o desactivar**: Usa el botón <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> o <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span>.
+2. **Mensaje de recordatorio**: Haz clic en el botón <span class="discord-element discord-btn-primary">Message de rappel</span> para redactar el texto enviado 2 horas después del bump.
+3. **Mensaje de agradecimiento**: Haz clic en el botón <span class="discord-element discord-btn-primary">Message de remerciement</span> para personalizar el mensaje inmediato tras un bump válido.
+4. **Color del embed**: Haz clic en el botón <span class="discord-element discord-btn-primary">Couleur</span> para cambiar el color en formato Hex (por ejemplo `FF0000`).
+5. **Rol a mencionar**: En el menú desplegable <span class="discord-element discord-select">Sélectionner un rôle à mentionner... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, elige el rol que será mencionado en el recordatorio.
+6. **Eliminar mención**: Haz clic en el botón <span class="discord-element discord-btn-secondary">Supprimer la mention</span> si ya no deseas mencionar ningún rol.
+7. **Actualizar o volver**: Haz clic en <span class="discord-element discord-btn-secondary"><RefreshCw size={14} /></span> para recargar la configuración guardada, o en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar a la categoría **Utilitaires & Visibilité**.
 </Steps>
+
+<Aside type="note" title="Compatibilidad con Disboard">
+Este módulo funciona exclusivamente con el bot oficial **Disboard**.
+</Aside>

@@ -1,0 +1,71 @@
+---
+slug: es/guides/modules/phare-de-entraide
+title: Phare de l'Entraide
+description: Descubre cómo configurar y utilizar el sistema de ayuda mutua anónima y el Árbol de la Ayuda en Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, PowerOff } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Phare de l'Entraide?
+
+Puedes encontrar el módulo Phare de l'Entraide en el comando `/config` del bot.
+Puedes acceder de dos formas distintas:
+1. Usando el comando directo: `/config module:Phare de l'Entraide`
+2. Ejecutando `/config`, seleccionando la categoría **Accueil & Messagerie** y eligiendo el módulo **Phare de l'Entraide** en el menú desplegable.
+
+También puedes consultar la configuración de este módulo desde el Dashboard Web de Lyxios.
+
+## ¿Para qué sirve el módulo Phare de l'Entraide?
+
+**Phare de l'Entraide** es un sistema de escucha y apoyo solidario que permite a los miembros solicitar ayuda de forma **anónima** («una botella al mar») y conversar de forma privada con un miembro voluntario mediante **dos hilos privados separados**, garantizando que ninguno vea la identidad del otro.
+Cada sesión completada hace crecer el árbol comunitario del servidor añadiéndole una hoja de oro.
+
+---
+
+## Configuración del módulo
+
+Desde el panel de configuración, el bot muestra el estado del módulo, el canal configurado y el contador de **Entraides réussies** (ayudas completadas):
+
+<Steps>
+1. **Seleccionar el canal de ayuda**: En el menú desplegable <span class="discord-element discord-select">Sélectionner un salon pour activer <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (que pasa a ser <span class="discord-element discord-select">Modifier le salon d'entraide <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> cuando está activo), elige el canal de texto donde se publicarán las solicitudes. Seleccionar un canal activa inmediatamente el módulo.
+2. **Desactivar el módulo**: Para suspender el sistema, haz clic en <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span>.
+</Steps>
+
+Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para volver a la categoría **Accueil & Messagerie**.
+
+---
+
+## Funcionamiento y Comandos
+
+### Comandos disponibles para los miembros
+
+* `/entraide`: Abre el formulario `Demande d'aide anonyme` (máximo 1000 caracteres). Al enviarlo, Lyxios publica un embed anónimo `🕯️ Une nouvelle bouteille à la mer...` en el canal configurado con el botón <span class="discord-element discord-btn-success">Tendre la main 🤝</span>. *(Un miembro solo puede tener una solicitud pendiente o una sesión activa a la vez, y no puede responder a su propia solicitud).*
+* `/arbre`: Muestra `🌳 L'Arbre de l'Entraide` con el número total de **hojas de oro** recolectadas en el servidor.
+
+### Desarrollo de una sesión anónima
+
+Cuando un miembro voluntario pulsa <span class="discord-element discord-btn-success">Tendre la main 🤝</span>:
+1. El botón público pasa al estado deshabilitado `Tendu 🤝`.
+2. Lyxios crea **dos hilos privados distintos** (`Mon écoute anonyme 🕯️` para quien pide ayuda y `Accompagnement anonyme 🤝` para quien ayuda) y borra los mensajes del sistema para evitar cualquier lista compartida de participantes.
+3. Cada mensaje enviado se elimina y se reenvía a ambos hilos en forma de embed anonimizado (**Demandeur 🌊** o **Aidant 🤝**) con un avatar relajante aleatorio, protección anti-spam (máximo 5 mensajes cada 5 segundos) y reenvío de archivos adjuntos de hasta **8 MB**.
+
+Tres botones de control permanecen disponibles durante la sesión:
+
+* <span class="discord-element discord-btn-primary">Révéler mon identité 🌟</span>: Permite proponer revelar la identidad. Las identidades solo se muestran en ambos hilos cuando **ambos participantes** han pulsado el botón.
+* <span class="discord-element discord-btn-danger">Fermer la session 🌳</span>: El **solicitante** puede cerrar la sesión en cualquier momento; el **ayudante** solo puede hacerlo tras **24 horas de inactividad**. Al cerrar, se suma **+1 hoja de oro** al árbol del servidor y ambos hilos privados se eliminan permanentemente tras 5 segundos.
+* <span class="discord-element discord-btn-secondary">Signaler / Report ⚠️</span>: En caso de abuso o acoso, envía de forma segura la identidad de los participantes y el historial de la conversación (hasta 150 mensajes) a los administradores del bot.
+
+---
+
+## Privacidad y Permisos
+
+<Aside type="note" title="Nota de transparencia sobre los hilos privados">
+En Discord, los administradores del servidor pueden ver técnicamente quién participa en los hilos privados mientras la sesión está abierta. Sin embargo, esa visibilidad es estrictamente temporal: en cuanto se cierra la sesión, ambos hilos se **eliminan de forma permanente**.
+</Aside>
+
+<Aside type="caution" title="Permisos requeridos y privacidad del usuario">
+* En el canal configurado, Lyxios necesita los permisos **Ver canal**, **Enviar mensajes**, **Insertar enlaces**, **Adjuntar archivos**, **Gestionar mensajes**, **Crear hilos privados**, **Enviar mensajes en hilos** y **Gestionar hilos**.
+* Los miembros deben permitir que se les añada a hilos privados en su configuración de privacidad de Discord.
+</Aside>

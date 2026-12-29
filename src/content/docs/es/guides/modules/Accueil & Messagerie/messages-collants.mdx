@@ -1,0 +1,56 @@
+---
+slug: es/guides/modules/messages-collants
+title: Messages collants
+description: Descubre cómo configurar mensajes fijados dinámicos (sticky messages) con texto y embed en Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Power, PowerOff, Save, SquarePen, Trash2 } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Messages collants?
+
+Puedes encontrar el módulo Messages collants en el comando `/config` del bot.
+Puedes acceder de dos formas distintas:
+1. Usando el comando directo: `/config module:Messages collants`
+2. Ejecutando `/config`, seleccionando la categoría **Accueil & Messagerie** y eligiendo el módulo **Messages collants** en el menú desplegable.
+
+También puedes gestionar este módulo desde el Dashboard Web de Lyxios.
+
+## ¿Para qué sirve el módulo Messages collants?
+
+El módulo **Messages collants** (Sticky Message) permite mantener automáticamente un mensaje (texto plano y/o Embed completo) siempre visible **al final de un canal de texto**.
+Cada vez que un miembro (sin contar bots) envía un mensaje en un canal configurado, Lyxios elimina el mensaje collant anterior y lo vuelve a enviar al instante al final, ideal para recordar normas del canal, plantillas o avisos. Puedes configurar varios canales de forma independiente en el mismo servidor.
+
+---
+
+## Configuración del módulo
+
+<Steps>
+1. **Seleccionar el canal a configurar**: En el menú desplegable <span class="discord-element discord-select">Sélectionner un salon pour configurer <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, elige el canal de texto deseado.
+2. **Crear o editar el mensaje**: Una vez seleccionado un canal, haz clic en <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Message</span> para abrir el editor visual de Embed y texto (`StickyEmbedBuilderView`).
+3. **Activar o desactivar para ese canal**:
+   * Si el mensaje collant está activo en el canal, haz clic en <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> para suspenderlo: el mensaje publicado actualmente en el canal se elimina, pero la configuración del mensaje se conserva.
+   * Si el canal está desactivado y ya tiene un mensaje guardado configurado, aparecerá el botón <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> para reactivarlo y volver a publicarlo al instante. *(Si aún no hay ningún mensaje configurado para ese canal, `Activer` no se muestra hasta que configures uno desde `Message`).*
+4. **Eliminar la configuración del canal**: Haz clic en <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Supprimer</span> para borrar el mensaje activo del canal y eliminar permanentemente su configuración.
+</Steps>
+
+Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para volver a la categoría **Accueil & Messagerie**.
+
+---
+
+## Editor visual del mensaje collant
+
+Al pulsar <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Message</span>, Lyxios muestra una vista previa en vivo junto con los siguientes controles:
+
+* **Infos Principales**: Permite editar el título, la descripción, el contenido de texto fuera del embed (hasta 2000 caracteres) y el color hexadecimal.
+* **Auteur/Footer**: Permite configurar el autor (nombre e icono) y el pie de página (texto e icono).
+* **Images**: Permite definir las URL de la miniatura y la imagen principal.
+* **Timestamp**: Activa o desactiva la marca de tiempo en el embed.
+* **Ajouter Champ** / **Retirer Champ**: Añade hasta 25 campos personalizados (con opción *inline*) o elimina un campo existente.
+* <span class="discord-element discord-btn-success"><Save size={14} style={{ marginRight: '4px' }} /> Sauvegarder</span>: Guarda los cambios, **activa automáticamente** el mensaje collant en ese canal y lo publica de inmediato.
+* <span class="discord-element discord-btn-secondary">Annuler</span>: Cierra el editor sin guardar y vuelve al panel del módulo.
+
+<Aside type="caution" title="Permisos requeridos">
+En cada canal con mensaje collant, Lyxios necesita los permisos **Ver canal**, **Enviar mensajes**, **Insertar enlaces** y **Gestionar mensajes** (`Manage Messages`, necesario para eliminar el mensaje anterior antes de republicarlo).
+</Aside>

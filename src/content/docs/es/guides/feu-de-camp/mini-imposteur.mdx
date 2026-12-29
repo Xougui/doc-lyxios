@@ -1,0 +1,40 @@
+---
+slug: es/guides/feu-de-camp/mini-imposteur
+title: Mini-Imposteur
+description: Cómo jugar a Mini-Imposteur alrededor de la hoguera en Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Dices, Repeat, Vote } from 'lucide-react';
+
+**Mini-Imposteur** es un juego de deducción social que requiere al menos **3 jugadores** alrededor del fuego. Un jugador recibe una palabra ligeramente distinta y debe pasar desapercibido.
+
+## Ficha rápida
+
+| Parámetro | Valor |
+| :--- | :--- |
+| **Jugadores** | 3+ jugadores (todos los participantes) |
+| **Tiempo de votación** | 60 segundos |
+| **Recompensa** | +1 pt inocentes si es descubierto / +2 pts impostor si escapa |
+
+## Cómo jugar
+
+<Steps>
+1. **Ver tu palabra**: Pulsa <span class="discord-element discord-btn-secondary">Voir mon mot secret</span>. Los inocentes reciben la palabra común; el impostor recibe una distinta.
+2. **Debatir**: Hablad en el canal dando pistas sutiles sin revelar la palabra directamente.
+3. **Iniciar la votación**: Cuando todos estén listos, el anfitrión pulsa <span class="discord-element discord-btn-primary"><Vote size={14} style={{ marginRight: '4px' }} /> Lancer la phase de vote</span>.
+4. **Votar al sospechoso**: Cada jugador elige a alguien en <span class="discord-element discord-select">Sélectionne le suspect... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (no puedes votarte a ti mismo).
+</Steps>
+
+## Resultado de la ronda
+
+- **Impostor descubierto**: cada inocente recibe **+1 pt**.
+- **Impostor escapa**: el impostor gana **+2 pts**.
+- Tras la revelación, usa <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (anfitrión) o <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.
+
+<Aside type="note" title="Requisito de jugadores">
+Si hay menos de 3 jugadores en el lobby, la opción **Mini-Imposteur** muestra cuántos faltan y no se puede iniciar.
+</Aside>

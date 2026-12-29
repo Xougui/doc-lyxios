@@ -1,0 +1,55 @@
+---
+slug: es/guides/modules/starboard
+title: Starboard
+description: Documentación completa para configurar el tablero de estrellas (Starboard) y destacar los mejores mensajes del servidor.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, Info, SquarePen, Palette, ChevronDown, ChevronLeft } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Starboard?
+
+Encontrarás el módulo Starboard dentro del comando `/config` del bot.
+Puedes acceder de dos formas:
+1. Usando el comando directo: `/config module:Starboard`
+2. Ejecutando `/config`, seleccionando la categoría **Engagement & Récompenses** y luego el módulo **Starboard** en el menú desplegable.
+
+## ¿Para qué sirve el módulo Starboard?
+
+El módulo **Starboard** crea un tablón de destacados en tu servidor: cuando un mensaje recibe suficientes reacciones con el emoji configurado, Lyxios lo republica automáticamente en un canal dedicado junto con el contador de estrellas y un enlace directo al mensaje original.
+
+---
+
+## Configuración del módulo
+
+En el panel de configuración de Starboard, dispones de las siguientes opciones:
+
+<Steps>
+1. **Activar o desactivar el módulo**: Haz clic en <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Module: ON</span> o <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Module: OFF</span> para activar o suspender el Starboard.
+2. **Permitir o prohibir el Self-Star**: Haz clic en <span class="discord-element discord-btn-primary"><Info size={14} style={{ marginRight: '4px' }} /> Self-Star: ON</span> o <span class="discord-element discord-btn-secondary"><Info size={14} style={{ marginRight: '4px' }} /> Self-Star: OFF</span> para definir si el autor de un mensaje puede contabilizar su propia reacción (`OFF` por defecto).
+3. **Modificar el umbral de estrellas**: Haz clic en <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Modifier le seuil</span> para fijar la cantidad de reacciones necesarias entre `1` y `50` (`3` por defecto).
+4. **Elegir el emoji de reacción**: Haz clic en <span class="discord-element discord-btn-secondary"><Palette size={14} style={{ marginRight: '4px' }} /> Modifier l'emoji</span> para definir un emoji estándar (ej. `⭐`) o un emoji personalizado accesible por el bot.
+5. **Definir el canal Starboard**: En el menú <span class="discord-element discord-select">Sélectionner le salon Starboard <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, elige el canal de texto o anuncios donde se publicarán los mensajes destacados.
+6. **Excluir canales**: En el menú <span class="discord-element discord-select">Sélectionner les salons ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona hasta 15 canales (texto, anuncios o voz) que serán ignorados.
+7. **Volver al menú**: Usa <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar a la categoría **Engagement & Récompenses**.
+</Steps>
+
+---
+
+## Funcionamiento y actualizaciones automáticas
+
+* **Contador dinámico**: Cada vez que se añade o retira una reacción, el contador mostrado en el canal Starboard se actualiza en tiempo real.
+* **Filtros integrados**: Se ignoran las reacciones de los bots, los mensajes dentro del propio canal Starboard y los canales excluidos.
+* **Sincronización al borrar**: Si el número de estrellas vuelve a `0` o si el mensaje original es eliminado, la entrada correspondiente en el canal Starboard se borra automáticamente.
+* **Multimedia y enlace directo**: Lyxios incluye la primera imagen adjunta (o de un embed) del mensaje original y añade el enlace **Aller au message**.
+
+<Aside type="caution" title="Permisos requeridos">
+En el canal Starboard configurado, el bot debe contar con los permisos **Enviar mensajes** (`Send Messages`) e **Insertar enlaces** (`Embed Links`), además de poder ver los canales y leer el historial de mensajes en los canales supervisados.
+</Aside>
+
+---
+
+## Configuración desde el Dashboard Web
+
+También puedes modificar el canal Starboard, el umbral de estrellas, el emoji, el Self-Star y los canales ignorados desde el **Dashboard Web** de Lyxios.

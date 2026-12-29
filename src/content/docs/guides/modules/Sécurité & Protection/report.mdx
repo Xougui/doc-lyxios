@@ -1,0 +1,62 @@
+---
+slug: guides/modules/report
+title: Report
+description: Découvrez comment permettre à vos membres de signaler des messages aux modérateurs avec un transcript HTML de contexte sur Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, ChevronLeft } from 'lucide-react';
+
+## Où trouver le module Report ?
+
+Le module Report est accessible directement dans l'interface Discord :
+1. En utilisant la commande directe : `/config module:Report`
+2. En exécutant `/config`, en sélectionnant la catégorie **Sécurité & Protection**, puis en choisissant le module **Report** dans le menu déroulant.
+
+## À quoi sert le module Report ?
+
+Le module **Report** permet à vos membres de signaler facilement tout message inapproprié à votre équipe de modération, sans exposer le signalement en public.
+
+Lorsqu'un signalement est envoyé, Lyxios transmet dans votre salon de modération un rapport détaillé accompagné d'un **transcript HTML interactif des 30 messages entourant le message signalé** (14 messages avant, le message ciblé, et 15 messages après, au format 24h `Europe/Paris`).
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration du module Report :
+
+<Steps>
+1. **Choisir le salon de signalement** : Dans le sélecteur <span class="discord-element discord-select">Sélectionner le salon de signalement... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choisissez un salon textuel ou d'annonces réservé à votre staff. La sélection d'un salon active automatiquement le module.
+2. **Activer ou désactiver le module** : Utilisez le bouton <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> ou <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> pour activer ou suspendre les signalements à tout moment.
+3. **Retourner au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu de la catégorie **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Utilisation par les membres
+
+Les membres disposent de deux moyens pour signaler un message :
+
+1. **Menu contextuel Discord (recommandé)** : Effectuez un **clic droit sur un message → Applications → `Signaler ce message`**. Une fenêtre **Signaler un message** s'ouvre pour saisir la **Raison du signalement** (jusqu'à 1000 caractères).
+2. **Commande slash `/report`** : Exécutez `/report message:<lien ou ID> raison:<texte>` en fournissant directement le lien du message Discord (ou l'ID d'un message présent dans le salon courant) ainsi que la raison.
+
+### Contenu du rapport et protections
+
+Chaque rapport envoyé dans le salon staff inclut :
+* Le **signaleur**, l'**auteur** du message et le **salon** concerné (avec leurs identifiants).
+* La **raison** saisie par le membre.
+* Un aperçu du **contenu du message** (jusqu'à 1000 caractères), le **lien direct** vers le message et ses éventuelles **pièces jointes**.
+* Le fichier joint `transcript-report-<ID>.html` contenant les **30 messages de contexte**.
+
+Des garde-fous empêchent les abus :
+* **Cooldown** de **30 secondes** entre deux signalements par utilisateur sur le serveur.
+* Impossible de signaler ses propres messages ou les messages envoyés par Lyxios.
+
+<Aside type="caution" title="Permissions requises">
+Dans le salon de signalement configuré, Lyxios doit posséder les permissions **Envoyer des messages** (`Send Messages`), **Intégrer des liens** (`Embed Links`) et **Joindre des fichiers** (`Attach Files`). Il doit également pouvoir lire l'historique des messages dans les salons où des signalements sont effectués pour générer le transcript.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+Vous pouvez également activer le module Report et définir le salon de réception depuis le [Dashboard Web](https://lyxios.fr).
+</Aside>

@@ -131,6 +131,7 @@ export default defineConfig({
 					collapsed: false,
 					items: [
 						{ label: 'Sommaire', translations: { en: 'Overview', es: 'Resumen' }, link: 'guides/modules/' },
+						{ label: 'Commandes Perso', translations: { en: 'Custom Commands', es: 'Commandes Perso' }, link: 'guides/modules/commandes-perso/' },
 						{
 							label: 'Sécurité & Protection',
 							translations: { en: 'Security & Protection', es: 'Seguridad & Protección' },
@@ -167,7 +168,15 @@ export default defineConfig({
 					label: 'Autres fonctionnalités',
 					translations: { en: 'Other Features', es: 'Otras Funciones' },
 					collapsed: true,
-					items: [{ autogenerate: { directory: 'guides/autres' } }]
+					items: [
+						{ autogenerate: { directory: 'guides/autres' } },
+						{
+							label: 'Feu de camp',
+							translations: { en: 'Campfire', es: 'Hoguera' },
+							collapsed: true,
+							items: [{ autogenerate: { directory: 'guides/feu-de-camp' } }]
+						}
+					]
 				},
 				{
 					label: 'Légal & Informations',

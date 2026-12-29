@@ -1,0 +1,53 @@
+---
+slug: es/guides/autres/check-security
+title: Auditoría de Seguridad
+description: Analiza los permisos de riesgo de roles, bots y miembros recientes en tu servidor con /check-security.
+lastUpdated: 2026-12-29
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## ¿Para qué sirve `/check-security`?
+
+El comando `/check-security` realiza una **auditoría completa de seguridad** en tu servidor de Discord. Revisa los ajustes globales de protección del servidor e identifica los roles, integraciones o miembros que poseen permisos sensibles.
+
+* **Comando**: `/check-security [mode]`
+* **Permiso requerido**: **Administrador** (`Administrator`).
+
+<Aside type="caution" title="Visibilidad del informe">
+El resultado de `/check-security` se envía de forma **pública** en el canal donde se ejecuta el comando. Ejecútalo preferiblemente en un canal privado reservado al equipo de administración.
+</Aside>
+
+---
+
+## Modos de análisis disponibles
+
+Puedes elegir el alcance de la auditoría con el parámetro `mode`:
+
+| Modo | Objetivo analizado |
+| :--- | :--- |
+| **Rôles** *(por defecto)* | Analiza todos los roles estándar (excluyendo roles gestionados por bots). Los roles vacíos sin miembros se rebajan automáticamente a advertencias. |
+| **Bots & Intégrations** | Analiza exclusivamente las integraciones y roles gestionados por bots para detectar permisos excesivos. |
+| **Membres (Récents + Dangereux)** | Se centra en los miembros humanos que se unieron hace **menos de 14 días** y ya cuentan con permisos críticos o peligrosos. |
+
+---
+
+## Indicadores y niveles de gravedad
+
+Cada informe muestra primero un resumen de la configuración global del servidor:
+* **Nivel de verificación** para los nuevos miembros.
+* **A2F (MFA) de moderación** (requisito de autenticación en dos pasos para moderadores).
+* **Filtro de contenido explícito**.
+* **Total de administradores** detectados en el objetivo analizado.
+
+Los resultados se dividen en tres pestañas navegables mediante botones (<span class="discord-element discord-btn-danger">🚨 Dangereux</span>, <span class="discord-element discord-btn-danger">🔴 Critiques</span>, <span class="discord-element discord-btn-primary">🟡 Avertissements</span>):
+
+| Nivel | Permisos supervisados |
+| :--- | :--- |
+| 🚨 **Dangereux** | `Administrateur` |
+| 🔴 **Critiques** | `Gérer le serveur`, `Gérer les rôles`, `Gérer les salons`, `Gérer les webhooks`, `Bannir des membres`, `Expulser des membres`, `Exclure temporairement (Timeout)`, `Mentionner @everyone` |
+| 🟡 **Avertissements** | `Gérer les messages`, `Gérer les émojis et autocollants`, `Gérer les fils`, `Gérer les événements`, `Gérer les surnoms`, `Voir les logs d'audit`, `Voir les analyses du serveur`, `Rendre muet (Vocal)`, `Rendre sourd (Vocal)`, `Déplacer des membres (Vocal)`, `Créer des fils privés`, `Créer des fils publics` |
+
+<Aside type="tip" title="Buena práctica">
+Ejecuta `/check-security` periódicamente en modo **Rôles** y **Bots & Intégrations** para comprobar que `@everyone` o algún bot externo no tengan permisos críticos innecesarios.
+</Aside>

@@ -1,0 +1,56 @@
+---
+slug: guides/autres/raid-mode
+title: Raid Mode
+description: Activez une protection d'urgence contre les raids de membres ou de bots avec la commande /raidmode.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, Hourglass, Lock, Goal, ChevronDown } from 'lucide-react';
+
+## Qu'est-ce que le Raid Mode ?
+
+Le **Raid Mode** est une protection d'urgence indépendante du menu `/config`, accessible instantanément via la commande `/raidmode`. Il permet de verrouiller les arrivées sur votre serveur lorsqu'une vague de comptes malveillants ou de bots tente de le rejoindre.
+
+* **Commande** : `/raidmode [action]`
+* **Paramètre optionnel `action`** : `Activer` ou `Désactiver` *(laisser vide pour ouvrir simplement le panneau de contrôle sans changer l'état actuel)*.
+* **Permissions utilisateur requises** : **Gérer le serveur** (`Manage Server`) ou **Administrateur**.
+
+---
+
+## Modes de protection
+
+Le Raid Mode propose deux niveaux de filtrage à l'arrivée des nouveaux membres :
+
+| Mode | Comportement à l'arrivée |
+| :--- | :--- |
+| **Strict** *(par défaut)* | Expulse **tous** les nouveaux membres rejoignant le serveur, sans exception. |
+| **Ciblé** | Expulse uniquement les comptes suspects : **comptes récents** (âge inférieur au seuil configuré), **comptes sans avatar personnalisé** ou **bots**. |
+
+Lorsqu'un membre est bloqué, Lyxios l'expulse automatiquement du serveur et tente de lui envoyer un message privé l'informant que le Raid Mode est activé.
+
+---
+
+## Configuration du panneau `/raidmode`
+
+<Steps>
+1. **Ouvrir le panneau d'urgence**
+   Exécutez `/raidmode` (ou `/raidmode action:Activer` pour l'enclencher immédiatement).
+
+2. **Choisir le mode de protection**
+   Dans le menu déroulant <span class="discord-element discord-select">Choisir le mode de protection <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez **Strict** (<Lock size={14} style={{ display: 'inline', verticalAlign: 'middle' }} />) ou **Ciblé** (<Goal size={14} style={{ display: 'inline', verticalAlign: 'middle' }} />).
+
+3. **Définir le seuil d'âge (Mode Ciblé uniquement)**
+   Si le mode **Ciblé** est sélectionné, cliquez sur le bouton <span class="discord-element discord-btn-secondary"><Hourglass size={14} style={{ marginRight: '4px' }} /> Seuil Âge</span> pour définir l'ancienneté minimale du compte Discord en jours (par défaut **`7` jours**). Ce bouton reste désactivé en mode Strict.
+
+4. **Activer ou désactiver la protection**
+   Cliquez sur <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer le Raid Mode</span> pour verrouiller les arrivées, puis sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver le Raid Mode</span> une fois l'alerte terminée.
+</Steps>
+
+<Aside type="caution" title="Permission requise pour le bot">
+Pour que Lyxios puisse expulser les comptes entrants pendant un raid, le bot doit disposer de la permission **Expulser des membres** (`Kick Members`) sur votre serveur.
+</Aside>
+
+<Aside type="tip" title="Pensez à désactiver le Raid Mode après l'attaque">
+En mode **Strict**, aucun nouveau membre légitime ne pourra rejoindre le serveur tant que le Raid Mode reste actif. Pensez à exécuter `/raidmode action:Désactiver` dès que la situation est sous contrôle.
+</Aside>

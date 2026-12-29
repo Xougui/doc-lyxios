@@ -2,7 +2,7 @@
 slug: es/guides/modules/index
 title: Resumen de Módulos
 description: Descubre y configura todos los módulos disponibles en Lyxios.
-lastUpdated: 2026-08-25
+lastUpdated: 2026-12-29
 sidebar:
   order: 0
 ---
@@ -10,29 +10,59 @@ sidebar:
 import { LinkCard, CardGrid, Aside } from '@astrojs/starlight/components';
 
 ¡Bienvenido al centro de configuración de módulos de Lyxios!
-Lyxios ofrece una amplia variedad de funciones (Seguridad, Moderación, Comunidad, Herramientas) para gestionar y dinamizar tu servidor de Discord.
+Lyxios ofrece 25 módulos configurables para gestionar, proteger y dinamizar tu servidor de Discord, organizados en 5 categorías principales junto con acceso directo a comandos personalizados y configuración general.
 
 <Aside type="tip" title="El Panel de Control Centralizado">
-Toda la configuración se realiza mediante un único comando en tu servidor: `/config`.
-Al escribir este comando, Lyxios mostrará un menú interactivo organizado en 5 categorías para ajustar fácilmente los parámetros sin salir de Discord.
+Toda la configuración se realiza mediante un único comando en tu servidor: `/config` (o directamente `/config module:<Nombre>`).
+También puedes personalizar el color de los embeds, el idioma del bot y consultar el estado global de tus módulos en [Configuration Générale](/es/guides/autres/configuration-generale/).
 </Aside>
 
 ---
 
 ## 🚨 Sécurité & Protection
 
-Protege tu servidor contra spam, raids y verifica a los nuevos miembros.
+Protege tu servidor contra bots maliciosos, enlaces no deseados, estafas, spam y raids.
 
 <CardGrid>
   <LinkCard
-    title="Captcha"
-    description="Verifica a los nuevos miembros con un sistema de captcha visual para bloquear bots."
-    href="/es/guides/modules/captcha/"
+    title="Anti-Bot"
+    description="Impide la entrada no autorizada de bots en tu servidor con los modos Strict, Admin o Propriétaire."
+    href="/es/guides/modules/anti-bot/"
+  />
+  <LinkCard
+    title="Anti-Liens"
+    description="Bloquea automáticamente enlaces externos mientras gestionas dominios permitidos, roles y canales ignorados."
+    href="/es/guides/modules/anti-liens/"
+  />
+  <LinkCard
+    title="Anti-Scam"
+    description="Configura un canal trampa (honeypot) para neutralizar al instante cuentas comprometidas y bots de spam."
+    href="/es/guides/modules/anti-scam/"
+  />
+  <LinkCard
+    title="Anti-Spam"
+    description="Limita el flood en tus canales con umbrales de mensajes por tiempo y borrado masivo."
+    href="/es/guides/modules/anti-spam/"
   />
   <LinkCard
     title="Blacklist Kick"
     description="Expulsa automáticamente a los miembros maliciosos incluidos en la lista negra global de Lyxios al unirse."
     href="/es/guides/modules/blacklist-kick/"
+  />
+  <LinkCard
+    title="Captcha"
+    description="Verifica a los nuevos miembros con un sistema de captcha matemático visual para bloquear bots y raids."
+    href="/es/guides/modules/captcha/"
+  />
+  <LinkCard
+    title="Lock"
+    description="Configura hasta 25 roles adicionales para bloquear y desbloquear automáticamente junto a @everyone con /lock-channel y /unlock-channel."
+    href="/es/guides/modules/lock/"
+  />
+  <LinkCard
+    title="Report"
+    description="Permite a los miembros reportar mensajes mediante /report o el menú contextual, con transcripción HTML de 30 mensajes."
+    href="/es/guides/modules/report/"
   />
 </CardGrid>
 
@@ -40,13 +70,33 @@ Protege tu servidor contra spam, raids y verifica a los nuevos miembros.
 
 ## 🌿 Accueil & Messagerie
 
-Anima tu servidor y da la bienvenida a tus miembros de la mejor manera.
+Anima tu servidor, da la bienvenida a los miembros y ofrece espacios de comunicación seguros.
 
 <CardGrid>
   <LinkCard
-    title="Bienvenida"
-    description="Da una cálida bienvenida a los nuevos miembros con mensajes personalizados y tarjetas de bienvenida."
+    title="Bienvenue"
+    description="Da una cálida bienvenida a los nuevos miembros con mensajes dinámicos, menciones, ghost-pings y banners personalizados."
     href="/es/guides/modules/bienvenue/"
+  />
+  <LinkCard
+    title="Confession"
+    description="Permite a tu comunidad publicar confesiones anónimas con hilos automáticos y moderación mediante reportes."
+    href="/es/guides/modules/confession/"
+  />
+  <LinkCard
+    title="Départ"
+    description="Anuncia la salida de miembros con mensajes personalizables y banners generados automáticamente."
+    href="/es/guides/modules/depart/"
+  />
+  <LinkCard
+    title="Messages collants"
+    description="Mantén automáticamente un mensaje o embed fijado siempre al final de uno o varios canales."
+    href="/es/guides/modules/messages-collants/"
+  />
+  <LinkCard
+    title="Phare de l'Entraide"
+    description="Ofrece un sistema anónimo de ayuda mutua con dos hilos privados aislados y un árbol comunitario."
+    href="/es/guides/modules/phare-de-entraide/"
   />
 </CardGrid>
 
@@ -62,6 +112,16 @@ Fideliza a tu comunidad, asigna roles automáticos y premia la actividad.
     description="Asigna automáticamente roles al unirse (con duración temporal), estado personalizado, Guild Tag o Boost del servidor."
     href="/es/guides/modules/auto-role/"
   />
+  <LinkCard
+    title="Économie"
+    description="Crea la economía local de tu servidor con moneda propia, trabajo, /daily, banco, robos y tienda completa."
+    href="/es/guides/modules/economie/"
+  />
+  <LinkCard
+    title="Starboard"
+    description="Destaca los mejores mensajes de tu comunidad en un canal dedicado al alcanzar un umbral de reacciones."
+    href="/es/guides/modules/starboard/"
+  />
 </CardGrid>
 
 ---
@@ -72,9 +132,19 @@ Gestiona la base de tu servidor, sigue la actividad de tus miembros y facilita e
 
 <CardGrid>
   <LinkCard
-    title="Tickets"
-    description="Crea y gestiona tickets de soporte completos con transcripciones de alta fidelidad, enrutamiento por motivos y calificaciones."
-    href="/es/guides/modules/tickets/"
+    title="Commandes Perso"
+    description="Crea tus propios comandos con prefijo, argumentos tipados, condiciones y acciones avanzadas desde el Dashboard."
+    href="/es/guides/modules/commandes-perso/"
+  />
+  <LinkCard
+    title="Compteur de membres"
+    description="Muestra estadísticas en tiempo real (humanos, bots, miembros con un rol concreto) en la parte superior del servidor."
+    href="/es/guides/modules/compteur-de-membres/"
+  />
+  <LinkCard
+    title="Effectif"
+    description="Organiza y muestra el organigrama de tu equipo de staff por categorías y roles jerárquicos con actualización automática."
+    href="/es/guides/modules/effectif/"
   />
   <LinkCard
     title="Logs"
@@ -82,14 +152,14 @@ Gestiona la base de tu servidor, sigue la actividad de tus miembros y facilita e
     href="/es/guides/modules/logs/"
   />
   <LinkCard
-    title="Contador de miembros"
-    description="Muestra estadísticas de miembros en tiempo real en los nombres de los canales."
-    href="/es/guides/modules/compteur-de-membres/"
+    title="Tickets"
+    description="Crea y gestiona tickets de soporte completos con transcripciones de alta fidelidad, enrutamiento por motivos y calificaciones."
+    href="/es/guides/modules/tickets/"
   />
   <LinkCard
-    title="Organigrama (Effectif)"
-    description="Organiza y muestra el organigrama de tu equipo de staff por categorías y roles jerárquicos con actualización automática."
-    href="/es/guides/modules/effectif/"
+    title="Vocaux Temporaires"
+    description="Permite a tus miembros crear y gestionar automáticamente canales de voz privados temporales mediante panel interactivo y /vocal."
+    href="/es/guides/modules/salons-vocaux/"
   />
 </CardGrid>
 
@@ -97,23 +167,56 @@ Gestiona la base de tu servidor, sigue la actividad de tus miembros y facilita e
 
 ## 🚀 Utilitaires & Visibilité
 
-Herramientas útiles para automatizar las tareas de tu servidor y mejorar su visibilidad.
+Herramientas útiles para organizar roles, automatizar tareas recurrentes y mejorar la visibilidad.
 
 <CardGrid>
   <LinkCard
-    title="Recordatorios de Bump"
-    description="No te pierdas ningún bump de Disboard gracias a los recordatorios y agradecimientos automáticos."
+    title="Rappels de bump"
+    description="No te pierdas ningún bump de Disboard gracias a los recordatorios y agradecimientos automáticos cada 2 horas."
     href="/es/guides/modules/rappels-de-bump/"
   />
   <LinkCard
-    title="Canales de Voz Temporales"
-    description="Permite a tus miembros crear y gestionar automáticamente canales de voz privados temporales."
-    href="/es/guides/modules/salons-vocaux/"
+    title="Séparateurs"
+    description="Asigna y retira automáticamente roles separadores según la jerarquía de roles de cada miembro."
+    href="/es/guides/modules/separateurs/"
+  />
+  <LinkCard
+    title="Server Bump"
+    description="Promociona tu servidor en el sitio web de Lyxios cada 2 horas con /bump, descripción, invitación y banner."
+    href="/es/guides/modules/server-bump/"
   />
 </CardGrid>
 
 ---
 
-<Aside type="note" title="¡Más módulos en curso de documentación!">
-Trabajamos activamente en la documentación de todos los demás módulos (Economía, Confesiones, Starboard, etc.).
-</Aside>
+## 🛠️ Configuración y herramientas autónomas
+
+Además de los 25 módulos anteriores, Lyxios ofrece funciones transversales y de emergencia accesibles mediante comandos dedicados o desde el menú principal de `/config`:
+
+<CardGrid>
+  <LinkCard
+    title="Configuration Générale"
+    description="Cambia el color de los embeds, el idioma del bot, consulta el estado de los módulos o reinicia los datos con /reset_data."
+    href="/es/guides/autres/configuration-generale/"
+  />
+  <LinkCard
+    title="Raid Mode"
+    description="Bloquea de emergencia las entradas al servidor en modo Strict o Ciblé mediante /raidmode."
+    href="/es/guides/autres/raid-mode/"
+  />
+  <LinkCard
+    title="Giveaways"
+    description="Organiza sorteos interactivos con vista previa, condiciones, sorteo automático y /giveaway reroll."
+    href="/es/guides/autres/giveaways/"
+  />
+  <LinkCard
+    title="Auditoría de Seguridad"
+    description="Analiza los permisos sensibles de roles, bots y miembros recientes con /check-security."
+    href="/es/guides/autres/check-security/"
+  />
+  <LinkCard
+    title="Luckyblocks"
+    description="Consigue, fabrica y abre Luckyblocks, reclama tu /daily y personaliza tu tarjeta /profil."
+    href="/es/guides/autres/luckyblocks/"
+  />
+</CardGrid>

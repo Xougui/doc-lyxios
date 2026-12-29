@@ -1,0 +1,55 @@
+---
+slug: guides/modules/starboard
+title: Starboard
+description: Documentation complète pour configurer le tableau d'étoiles (Starboard) et mettre en avant les meilleurs messages du serveur.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, Info, SquarePen, Palette, ChevronDown, ChevronLeft } from 'lucide-react';
+
+## Où trouver le module Starboard ?
+
+Vous trouverez le module Starboard dans la commande `/config` du bot.
+Vous pouvez y accéder de deux façons :
+1. En utilisant la commande directe : `/config module:Starboard`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Engagement & Récompenses** et enfin le module **Starboard** dans le menu déroulant.
+
+## À quoi sert le module Starboard ?
+
+Le module **Starboard** crée un tableau d'honneur sur votre serveur : lorsqu'un message reçoit suffisamment de réactions avec l'emoji configuré, Lyxios le republie automatiquement dans un salon dédié avec le compteur d'étoiles et un lien direct vers le message d'origine.
+
+---
+
+## Configuration du module
+
+Dans le panneau de configuration du Starboard, vous disposez des paramètres suivants :
+
+<Steps>
+1. **Activer ou désactiver le module** : Cliquez sur <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Module: ON</span> ou <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Module: OFF</span> pour activer ou suspendre le Starboard.
+2. **Autoriser ou interdire le Self-Star** : Cliquez sur <span class="discord-element discord-btn-primary"><Info size={14} style={{ marginRight: '4px' }} /> Self-Star: ON</span> ou <span class="discord-element discord-btn-secondary"><Info size={14} style={{ marginRight: '4px' }} /> Self-Star: OFF</span> pour choisir si l'auteur d'un message peut compter sa propre réaction (`OFF` par défaut).
+3. **Modifier le seuil d'étoiles** : Cliquez sur <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Modifier le seuil</span> pour définir le nombre de réactions nécessaires entre `1` et `50` (`3` par défaut).
+4. **Choisir l'emoji de réaction** : Cliquez sur <span class="discord-element discord-btn-secondary"><Palette size={14} style={{ marginRight: '4px' }} /> Modifier l'emoji</span> pour définir un emoji standard (ex. `⭐`) ou un emoji personnalisé accessible par le bot.
+5. **Définir le salon Starboard** : Dans le menu <span class="discord-element discord-select">Sélectionner le salon Starboard <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choisissez le salon textuel ou d'annonces où seront publiés les messages mis en avant.
+6. **Exclure des salons** : Dans le menu <span class="discord-element discord-select">Sélectionner les salons ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez jusqu'à 15 salons (texte, annonces ou vocaux) à ignorer.
+7. **Revenir au menu** : Utilisez <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir à la catégorie **Engagement & Récompenses**.
+</Steps>
+
+---
+
+## Fonctionnement et mises à jour automatiques
+
+* **Compteur dynamique** : À chaque ajout ou retrait de réaction, le compteur affiché dans le salon Starboard est mis à jour en temps réel.
+* **Filtres intégrés** : Les réactions des bots, les réactions sur des messages situés dans le salon Starboard lui-même ainsi que celles des salons ignorés ne sont pas comptabilisées.
+* **Synchronisation de suppression** : Si le nombre d'étoiles retombe à `0` ou si le message original est supprimé, l'entrée correspondante dans le salon Starboard est automatiquement supprimée.
+* **Médias et lien direct** : Lyxios inclut la première image jointe (ou issue d'un embed) du message original et ajoute un lien **Aller au message**.
+
+<Aside type="caution" title="Permissions requises">
+Dans le salon Starboard configuré, le bot doit disposer des permissions **Envoyer des messages** (`Send Messages`) et **Intégrer des liens** (`Embed Links`), ainsi que de la permission de lire l'historique des messages dans les salons surveillés.
+</Aside>
+
+---
+
+## Configuration via le Dashboard Web
+
+Vous pouvez également modifier le salon Starboard, le seuil d'étoiles, l'emoji, le Self-Star et les salons ignorés depuis le **Dashboard Web** de Lyxios.

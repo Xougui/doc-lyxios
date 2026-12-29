@@ -1,0 +1,113 @@
+---
+slug: en/guides/feu-de-camp/index
+title: Campfire
+description: Complete guide to starting an interactive campfire with /feudecamp, managing the lobby, and playing all 8 mini-games on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 0
+  badge:
+    text: New
+    variant: tip
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import { Candy, ChevronDown, Dices, FlameKindling, Repeat } from 'lucide-react';
+
+The `/feudecamp` command lights an **interactive campfire** in the channel where it is run. Up to **10 participants** can gather around the fire, tend the flames, toast marshmallows, and play **8 mini-games** (duels and group games) with live scoring and an end-of-session summary.
+
+---
+
+## Starting a campfire
+
+<Steps>
+1. **Run the command**: Type `/feudecamp` in a server text channel.
+2. **Join the circle**: Click <span class="discord-element discord-btn-success">Join</span>. The command author is automatically assigned as the **Host**.
+3. **Wait for players**: At least **2 players** are required to start mini-games (**3+ players** for Mini-Impostor).
+4. **Pick an activity**: The host chooses a game from <span class="discord-element discord-select">Choose a mini-game (Host) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> or clicks <span class="discord-element discord-btn-primary"><Dices size={14} style={{ marginRight: '4px' }} /> Random game</span>.
+</Steps>
+
+<Aside type="note" title="Limits and cooldowns">
+- `/feudecamp` only works inside a server (**30-second** cooldown per user).
+- A user can host only one active campfire per server at a time, and only one campfire can be active per channel.
+- After **15 minutes** of inactivity, the fire goes out automatically and the summary is saved.
+</Aside>
+
+---
+
+## Lobby controls
+
+The lobby displays the fire intensity (**10%** to **100%**, starting at **70%**), rounds played, the latest event, and the live leaderboard (points and toasted marshmallows).
+
+| Control | Discord UI | Behavior |
+| :--- | :--- | :--- |
+| **Join** | <span class="discord-element discord-btn-success">Join</span> | Adds the member to the circle (changes to **Full (10/10)** at 10 players). |
+| **Leave** | <span class="discord-element discord-btn-secondary">Leave</span> | Removes the member. If the host leaves while others remain, host ownership transfers to the next participant. If alone, the campfire closes. |
+| **Wood** | <span class="discord-element discord-btn-secondary"><FlameKindling size={14} style={{ marginRight: '4px' }} /> Wood</span> | **10 s** cooldown. Adds a log (**+15%** intensity) with a short story. Random events: **golden log** (+1 pt, 12%) or **gust of wind** (cancels the gain, 10%). |
+| **Marshmallow** | <span class="discord-element discord-btn-secondary"><Candy size={14} style={{ marginRight: '4px' }} /> Marshmallow</span> | **10 s** cooldown. Toasts a marshmallow with a random outcome tracked in the summary. |
+| **Game selector** | <span class="discord-element discord-select">Choose a mini-game (Host) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> | Host only. Disabled with fewer than 2 players. Each launched game reduces fire intensity by **10%**. |
+| **Random game** | <span class="discord-element discord-btn-primary"><Dices size={14} style={{ marginRight: '4px' }} /> Random game</span> | Host only. Randomly selects an eligible mini-game and draws players. |
+| **Put out fire** | <span class="discord-element discord-btn-danger">Put out fire</span> | Host only. Closes the lobby and displays the night watch summary. |
+
+During a game, the host can use <span class="discord-element discord-btn-secondary">Stop (Host)</span> to return to the lobby. At the end of a group round, <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Play again</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Random game</span>, and <span class="discord-element discord-btn-primary">Back to campfire</span> let you keep going.
+
+---
+
+## Duel mini-games (2 random players)
+
+<CardGrid>
+  <LinkCard
+    title="Connect 4"
+    description="Connect 4 discs before your opponent (+2 pts, bets +1 pt)."
+    href="/en/guides/feu-de-camp/puissance-4/"
+  />
+  <LinkCard
+    title="Tic-Tac-Toe"
+    description="Align 3 symbols on the grid before your opponent (+2 pts, bets +1 pt)."
+    href="/en/guides/feu-de-camp/morpion/"
+  />
+  <LinkCard
+    title="Stick Game (Nim)"
+    description="Remove 1, 2, or 3 logs on your turn without taking the last one (+2 pts, bets +1 pt)."
+    href="/en/guides/feu-de-camp/jeu-des-batonnets/"
+  />
+  <LinkCard
+    title="Spark Reflex"
+    description="Don't click on red, fire as soon as it turns green (+2 pts, bets +1 pt)."
+    href="/en/guides/feu-de-camp/reflexe-etincelle/"
+  />
+</CardGrid>
+
+---
+
+## Group mini-games
+
+<CardGrid>
+  <LinkCard
+    title="Rock-Paper-Scissors"
+    description="2 to 5 randomly drawn players vote secretly (+1 pt)."
+    href="/en/guides/feu-de-camp/pierre-feuille-ciseaux/"
+  />
+  <LinkCard
+    title="Mini-Impostor"
+    description="3+ players: discuss and unmask the odd word (+1 pt innocents / +2 pts impostor)."
+    href="/en/guides/feu-de-camp/mini-imposteur/"
+  />
+  <LinkCard
+    title="True or False"
+    description="Fast quiz with 182 questions and no duplicates per session (+1 to +4 pts)."
+    href="/en/guides/feu-de-camp/vrai-ou-faux/"
+  />
+  <LinkCard
+    title="Guess the Number"
+    description="Find the secret number between 1 and 100 (+2 pts closest / +3 pts exact)."
+    href="/en/guides/feu-de-camp/devine-le-nombre/"
+  />
+</CardGrid>
+
+---
+
+## Score persistence and reliability
+
+- **SQLite persistence**: when the campfire closes or times out, each participant's points, toasted marshmallows, and games played are saved to the database.
+- **Active sessions**: if the bot restarts, orphaned campfires are automatically closed with a restart notice.
+- **Server departures**: if a participant leaves the Discord server mid-session, the lobby or active game updates automatically.

@@ -1,0 +1,83 @@
+---
+slug: guides/modules/salons-vocaux
+title: Vocaux Temporaires
+description: Découvrez comment configurer et gérer les salons vocaux temporaires automatiques sur Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Zap, SquarePen, ChevronDown, ChevronLeft, Lock, LockOpen, Users, Crown, UserX } from 'lucide-react';
+
+## Où trouver le module Vocaux Temporaires ?
+
+Vous trouverez le module des salons vocaux temporaires dans la commande `/config` du bot :
+1. En utilisant la commande directe : `/config module:Vocaux Temporaires`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Administration & Gestion** et enfin le module **Vocaux Temporaires** dans le menu déroulant.
+
+Vous pouvez également initialiser rapidement le système depuis zéro grâce à la commande slash dédiée `/temp-voc-setup`.
+
+## À quoi sert le module Vocaux Temporaires ?
+
+Le module **Vocaux Temporaires** permet à vos membres de générer instantanément leur propre salon vocal privé en rejoignant un salon vocal principal (le **Hub**).
+Dès qu'un membre rejoint le Hub, Lyxios crée un nouveau salon vocal personnalisé, y déplace le membre et lui accorde les droits de gestion sur son salon. Une fois que tous les participants ont quitté le salon temporaire, celui-ci est supprimé automatiquement.
+
+---
+
+## Configuration du module
+
+Dans le panneau de configuration (`/config module:Vocaux Temporaires`), vous disposez des contrôles suivants :
+
+<Steps>
+1. **Configuration rapide** : Cliquez sur <span class="discord-element discord-btn-success"><Zap size={14} style={{ marginRight: '4px' }} /> Configuration rapide</span> pour créer automatiquement une catégorie (`Vocaux`) et un salon Hub (`➕ Créer un salon`, limité à `1` utilisateur) avec l'ensemble des 6 commandes activées.
+2. **Format du nom** : Cliquez sur <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Définir le format du nom</span> pour personnaliser le nom des salons créés (32 caractères maximum, `{user}` par défaut).
+3. **Choisir le salon Hub** : Dans le menu déroulant <span class="discord-element discord-select">📍 Sélectionnez un salon vocal <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez le salon vocal qui servira de Hub. Lyxios règle automatiquement sa limite d'utilisateurs à `1` (et réinitialise à `0` celle de l'ancien Hub).
+4. **Choisir la catégorie d'accueil** : Dans le menu déroulant <span class="discord-element discord-select">📁 Sélectionnez une catégorie <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, indiquez la catégorie dans laquelle les salons temporaires seront créés.
+5. **Gérer les commandes autorisées** : Dans le menu multi-sélection <span class="discord-element discord-select">⚙️ Gérer les commandes <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, activez ou désactivez librement les 6 actions disponibles pour les membres (`Renommer le salon`, `Verrouiller le salon`, `Déverrouiller le salon`, `Modifier la limite`, `Expulser un membre`, `Réclamer la propriété`).
+6. **Revenir au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir à la catégorie **Administration & Gestion**.
+</Steps>
+
+<Aside type="note" title="Différence entre Configuration rapide et /temp-voc-setup">
+Le bouton **Configuration rapide** du menu `/config` crée la catégorie `Vocaux` ainsi que le salon `➕ Créer un salon` avec une limite de `1` utilisateur et peut être réutilisé à tout moment.
+La commande `/temp-voc-setup` crée quant à elle la catégorie `Lyxios Temp Vocals` et le salon `➕ Créer un salon` (sans limite de `1` utilisateur), et refuse de s'exécuter si un Hub est déjà configuré sur le serveur.
+</Aside>
+
+---
+
+## Variable de formatage
+
+Lors de la personnalisation du format du nom des salons, vous pouvez utiliser :
+
+* <Badge text="{user}" variant="note" /> : Remplacé automatiquement par le nom d'affichage du membre créateur du salon (ex. `Salon de {user}`).
+
+---
+
+## Gestion du salon par les membres
+
+Dès la création du salon temporaire, Lyxios envoie un panneau de contrôle interactif dans le chat textuel du salon vocal et met à disposition les commandes slash `/vocal` (selon les commandes autorisées dans la configuration).
+
+### Panneau de contrôle interactif (5 boutons)
+
+* <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Renommer le salon</span> : Ouvre un formulaire pour renommer le salon (32 caractères max).
+* <span class="discord-element discord-btn-secondary"><Lock size={14} style={{ marginRight: '4px' }} /> Verrouiller le salon</span> : Retire la permission de connexion à `@everyone`.
+* <span class="discord-element discord-btn-secondary"><LockOpen size={14} style={{ marginRight: '4px' }} /> Déverrouiller le salon</span> : Rétablit la permission de connexion à `@everyone`.
+* <span class="discord-element discord-btn-secondary"><Users size={14} style={{ marginRight: '4px' }} /> Modifier la limite</span> : Définit la limite d'utilisateurs entre `0` (illimité) et `99`.
+* <span class="discord-element discord-btn-primary"><Crown size={14} style={{ marginRight: '4px' }} /> Réclamer la propriété</span> : Permet à un participant présent dans le salon d'en devenir le propriétaire si le propriétaire initial a quitté le vocal.
+
+<Aside type="tip" title="Expulsion d'un membre">
+L'action **Expulser un membre** ne possède pas de bouton dans le panneau interactif : elle s'utilise uniquement via la commande slash `/vocal kick`.
+</Aside>
+
+### Commandes slash `/vocal` (6 sous-commandes)
+
+* **`/vocal rename <nom>`** : Renomme votre salon vocal temporaire.
+* **`/vocal lock`** : Verrouille votre salon aux autres membres (`@everyone`).
+* **`/vocal unlock`** : Déverrouille votre salon.
+* **`/vocal limit <nombre>`** : Modifie la limite de places (`0` à `99`).
+* **`/vocal kick <membre>`** : <UserX size={14} style={{ marginRight: '4px', verticalAlign: 'middle' }} /> Déconnecte un membre présent dans votre salon vocal temporaire.
+* **`/vocal claim`** : Réclame la propriété du salon si le propriétaire actuel l'a quitté.
+
+---
+
+## Configuration via le Dashboard Web
+
+Vous pouvez également modifier le salon Hub, la catégorie cible, le format de nom et les commandes autorisées depuis le **Dashboard Web** de Lyxios.

@@ -1,0 +1,38 @@
+---
+slug: es/guides/feu-de-camp/jeu-des-batonnets
+title: Jeu des Bâtonnets
+description: Cómo jugar al duelo Jeu des Bâtonnets (Nim) alrededor de la hoguera en Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 4
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Jeu des Bâtonnets** (variante de **Nim**) es un duelo de estrategia en el que debes evitar coger el último tronco de la hoguera.
+
+## Ficha rápida
+
+| Parámetro | Valor |
+| :--- | :--- |
+| **Jugadores** | 2 duelistas sorteados |
+| **Tiempo por turno** | 45 segundos |
+| **Recompensa** | +2 pts al ganador |
+| **Apuestas** | +1 pt por acierto |
+
+## Cómo jugar
+
+<Steps>
+1. **Preparación**: Se sortean 2 jugadores frente a un montón de troncos.
+2. **Retirar troncos**: En tu turno, elige <span class="discord-element discord-btn-secondary">Prendre 1</span>, <span class="discord-element discord-btn-secondary">Prendre 2</span> o <span class="discord-element discord-btn-secondary">Prendre 3</span> antes de **45 segundos**.
+3. **Condición de derrota**: **Quien tome el último tronco pierde.** Su rival gana **+2 pts**.
+</Steps>
+
+## Apuestas y revancha
+
+- Los espectadores pueden apostar mediante <span class="discord-element discord-btn-secondary">Parier sur ...</span> (**+1 pt** por acierto).
+- Tras el duelo, los duelistas o el anfitrión pueden iniciar <span class="discord-element discord-btn-success">Revanche</span>.
+
+<Aside type="tip" title="Consejo estratégico">
+Para obligar a tu rival a tomar el último tronco, intenta dejarle siempre **5**, **9** o **13** troncos al terminar tu turno.
+</Aside>

@@ -1,0 +1,59 @@
+---
+slug: es/guides/autres/configuration-generale
+title: Configuration Générale
+description: Personaliza el color de los embeds, cambia el idioma del bot, consulta el estado de todos tus módulos o restablece los datos del servidor.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Settings, Palette, Trash2, ChartNoAxesColumn, ChevronLeft } from 'lucide-react';
+
+## ¿Dónde encontrar Configuration Générale?
+
+Puedes acceder a la configuración general directamente desde el menú principal de configuración del servidor:
+1. Ejecuta `/config` y haz clic en el botón verde <span class="discord-element discord-btn-success"><Settings size={14} style={{ marginRight: '4px' }} /> Configuration Générale</span>.
+2. O utiliza el comando directo: `/config module:Général`.
+
+*(Permiso requerido: **Administrador**.)*
+
+---
+
+## Opciones disponibles
+
+El panel `Configuration Générale` centraliza los ajustes globales de Lyxios en tu servidor y ofrece una vista general del estado de tus módulos.
+
+<Steps>
+1. **Personalizar el color de los embeds**
+   Haz clic en <span class="discord-element discord-btn-primary"><Palette size={14} style={{ marginRight: '4px' }} /> Changer la couleur</span> para abrir un formulario e introducir un código hexadecimal (ej. `#3498db`). Por defecto, Lyxios utiliza `#376A45`.
+   Para volver al color original en cualquier momento, haz clic en <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Réinitialiser</span>.
+
+2. **Cambiar el idioma del servidor**
+   Por defecto, el idioma del bot en todo servidor nuevo es **francés** (`fr`). Haz clic en el botón <span class="discord-element discord-btn-secondary">🇬🇧 English</span> (o <span class="discord-element discord-btn-secondary">🇫🇷 Français</span>) para alternar al instante todos los menús, embeds y respuestas del bot en tu servidor entre francés e inglés.
+
+3. **Consultar el estado de los módulos**
+   Haz clic en <span class="discord-element discord-btn-success"><ChartNoAxesColumn size={14} style={{ marginRight: '4px' }} /> Statut des modules</span> para ver un resumen completo del estado (activo / inactivo) de todos los módulos ordenados por categoría. Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para volver a las opciones generales.
+
+4. **Volver al menú `/config`**
+   Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar al selector principal de categorías de módulos.
+</Steps>
+
+<Aside type="tip" title="También disponible en el Dashboard">
+También puedes consultar y ajustar el idioma y el color principal de tu servidor desde el Dashboard Web de Lyxios.
+</Aside>
+
+---
+
+## Restablecimiento completo (`/reset_data`)
+
+Si deseas empezar desde cero en tu servidor, el comando `/reset_data` (reservado a **Administradores**) borra todas las configuraciones guardadas para el servidor en la base de datos de Lyxios.
+
+Para evitar borrados accidentales, la eliminación requiere una **doble confirmación**:
+
+<Steps>
+1. **Primer paso**: Ejecuta `/reset_data` y haz clic en <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Réinitialiser les données du serveur</span> (o en <span class="discord-element discord-btn-secondary">Annuler</span>).
+2. **Segundo paso**: Lee la advertencia final y haz clic en <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> CONFIRMER LA SUPPRESSION DÉFINITIVE</span> para confirmar el borrado.
+</Steps>
+
+<Aside type="danger" title="Acción irreversible">
+No se conserva ninguna copia de seguridad tras la confirmación. Todos los ajustes de los módulos (tickets, logs, economía, auto-roles, bienvenida, seguridad, etc.) se eliminarán de forma permanente en este servidor.
+</Aside>

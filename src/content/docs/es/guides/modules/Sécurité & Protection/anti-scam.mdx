@@ -1,0 +1,59 @@
+---
+slug: es/guides/modules/anti-scam
+title: Anti-Scam
+description: Descubre cómo atrapar y sancionar al instante a las cuentas comprometidas y bots de spam con el canal trampa Anti-Scam de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, Plus, Link, ChevronLeft, Shield, Gavel } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Anti-Scam?
+
+El módulo Anti-Scam está disponible directamente desde Discord:
+1. Usando el comando directo: `/config module:Anti-Scam`
+2. Ejecutando `/config`, seleccionando la categoría **Sécurité & Protection** y eligiendo **Anti-Scam** en el menú desplegable.
+
+## ¿Para qué sirve el módulo Anti-Scam?
+
+El módulo **Anti-Scam** protege tu servidor contra bots de spam, mensajes de estafa (enlaces de phishing, falsos regalos de Nitro, etc.) y cuentas robadas mediante un **canal trampa (honeypot)**.
+
+Los bots de spam y cuentas comprometidas suelen enviar mensajes indiscriminadamente en todos los canales donde esté permitido escribir, sin leer el nombre ni los avisos del canal. En cuanto un miembro envía un mensaje en el canal trampa, Lyxios borra el mensaje y aplica de inmediato la sanción configurada.
+
+---
+
+## Configuración del módulo
+
+Desde el panel de configuración de Anti-Scam:
+
+<Steps>
+1. **Definir el canal trampa**: Tienes dos opciones:
+   * Seleccionar un canal de texto existente en <span class="discord-element discord-select">Sélectionner le salon Anti-Scam <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>.
+   * O pulsar en <span class="discord-element discord-btn-secondary"><Plus size={14} style={{ marginRight: '4px' }} /> Créer un salon</span> para que Lyxios cree automáticamente el canal `#⛔auto-ban⛔` con los permisos necesarios (visible y con permiso de escritura para `@everyone`).
+   En ambos casos, Lyxios publica automáticamente un **embed de advertencia estricto** adaptado al modo de sanción elegido.
+2. **Elegir el modo de sanción**: En <span class="discord-element discord-select">Choisir le mode de punition <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona entre:
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Shield size={14} /> **Soft (Mute + Suppr messages -30min)**</span>: Borra el mensaje, aplica un **aislamiento (timeout) de 24 horas** y purga los mensajes del miembro de los **últimos 30 minutos** en todo el servidor.
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Gavel size={14} style={{ marginRight: '2px' }} /> **Hard (Ban définitif + Suppr messages)**</span> *(por defecto)*: Borra el mensaje y **banea permanentemente** al usuario eliminando sus mensajes de las últimas **24 horas**.
+3. **Definir un enlace de apelación (opcional)**: Haz clic en <span class="discord-element discord-btn-primary"><Link size={14} style={{ marginRight: '4px' }} /> Définir le lien d'appel</span> para añadir una invitación de Discord o un formulario externo. Aparecerá en el embed de advertencia para que los usuarios legítimos hackeados puedan contactarte tras recuperar su cuenta.
+4. **Activar o desactivar el módulo**: Haz clic en <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> para iniciar la vigilancia del canal trampa, o en <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> para pausarla.
+5. **Volver al menú**: Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar a la categoría **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Exenciones y buenas prácticas
+
+* **Administradores y bots inmunes**: Los miembros con permiso de **Administrador** y los bots no activan la sanción en el canal trampa.
+* **Permiso de escritura indispensable**: Asegúrate de que los miembros normales tengan los permisos **Ver canal** y **Enviar mensajes** en este canal para que la trampa funcione.
+* **Actualización automática del embed**: Cualquier cambio de canal, modo o enlace de apelación actualiza automáticamente el embed de advertencia.
+
+<Aside type="caution" title="Permisos necesarios">
+Para funcionar correctamente, Lyxios necesita:
+- **Banear miembros** (`Ban Members`) para el modo **Hard**, o **Aislar miembros** (`Moderate Members`) para el modo **Soft**.
+- **Gestionar mensajes** (`Manage Messages`) y **Gestionar canales** (`Manage Channels` para crear el canal automáticamente).
+- Un rol situado **por encima** de los miembros que puedan ser sancionados.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+También puedes configurar el canal Anti-Scam, el modo de sanción y el enlace de apelación desde el [Dashboard Web](https://lyxios.fr).
+</Aside>
