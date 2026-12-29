@@ -6,7 +6,13 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { Sparkles, LayoutDashboard, ChevronLeft } from 'lucide-react';
+import commandesPersoEditor from '../../../../../assets/exemples/commandes_perso_editor.png';
+import commandesPersoVariables from '../../../../../assets/exemples/commandes_perso_variables.png';
+import commandesPersoToolbar from '../../../../../assets/exemples/commandes_perso_toolbar.png';
+import commandesPersoArgs from '../../../../../assets/exemples/commandes_perso_args.png';
+import commandesPersoVarsPanel from '../../../../../assets/exemples/commandes_perso_vars_panel.png';
 
 ## ¿Dónde encontrar el módulo Commandes Perso?
 
@@ -30,9 +36,15 @@ A diferencia de los demás módulos configurados directamente en Discord, la cre
 3. Usa <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para volver al menú principal de `/config`.
 </Steps>
 
+La barra de herramientas en la parte superior del editor permite deshacer/rehacer cambios, **Enregistrer** (Guardar), **Simuler** (Simular) el comando antes de publicarlo y **Exporter** / **Importer** tu configuración:
+
+<Image src={commandesPersoToolbar} alt="Barra de herramientas del editor Commandes Perso (Deshacer, Rehacer, Guardar, Simular, Exportar, Importar)" />
+
 ---
 
 ## Funcionamiento del motor por bloques
+
+<Image src={commandesPersoEditor} alt="Ejemplo de cadena de bloques en el editor de Commandes Perso" />
 
 ### 1. Disparador y argumentos tipados (`trigger_prefix`)
 
@@ -43,6 +55,8 @@ Cada comando se ejecuta cuando un miembro escribe `<prefijo><nombre_comando>` se
 * **Membre**: Mención (`@Miembro`), identificador o nombre de un miembro del servidor.
 * **Salon**: Mención (`#canal`), identificador o nombre de un canal visible para el bot.
 * **Rôle**: Mención (`@Rol`), identificador o nombre de un rol del servidor.
+
+<Image src={commandesPersoArgs} alt="Configuración de argumentos tipados en el editor Commandes Perso" />
 
 ### 2. Bloques de Condiciones (`cond_*`)
 
@@ -84,14 +98,22 @@ Las acciones de gestión de roles, apodos o moderación requieren que Lyxios cue
 
 ## Variables dinámicas disponibles
 
+El editor ofrece autocompletado automático en cuanto escribes `{` en un campo compatible:
+
+<Image src={commandesPersoVariables} alt="Autocompletado de variables dinámicas en el editor de Commandes Perso" />
+
+<Image src={commandesPersoVarsPanel} alt="Panel de variables dinámicas clicables en el editor de Commandes Perso" />
+
 Puedes insertar estas variables en textos, embeds y configuraciones de bloques:
 
 * <Badge text="{user}" variant="note" />: Mención del autor del comando.
 * <Badge text="{username}" variant="note" />: Nombre visible del autor.
+* <Badge text="{user.id}" variant="note" />: Identificador de Discord del autor.
 * <Badge text="{args}" variant="note" />: Todos los argumentos escritos tras el comando.
 * <Badge text="{arg.1}" variant="note" />, <Badge text="{arg.2}" variant="note" />…: Argumentos posicionales individuales.
 * <Badge text="{nom_arg}" variant="note" /> / <Badge text="{nom_arg.name}" variant="note" />: Valor (mención o texto) y nombre legible de un argumento tipado declarado en el disparador.
 * <Badge text="{random}" variant="note" />: Número aleatorio entre `1` y `100`.
 * <Badge text="{now}" variant="note" />: Marca de tiempo actual de Discord.
 * <Badge text="{server}" variant="note" />: Nombre del servidor.
+* <Badge text="{server.member_count}" variant="note" />: Número de miembros del servidor.
 * <Badge text="{channel}" variant="note" />: Mención del canal donde se ejecuta.

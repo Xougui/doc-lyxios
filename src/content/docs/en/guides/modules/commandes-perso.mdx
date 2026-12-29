@@ -6,7 +6,13 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { Sparkles, LayoutDashboard, ChevronLeft } from 'lucide-react';
+import commandesPersoEditor from '../../../../../assets/exemples/commandes_perso_editor.png';
+import commandesPersoVariables from '../../../../../assets/exemples/commandes_perso_variables.png';
+import commandesPersoToolbar from '../../../../../assets/exemples/commandes_perso_toolbar.png';
+import commandesPersoArgs from '../../../../../assets/exemples/commandes_perso_args.png';
+import commandesPersoVarsPanel from '../../../../../assets/exemples/commandes_perso_vars_panel.png';
 
 ## Where to find the Custom Commands module?
 
@@ -30,9 +36,15 @@ Unlike modules configured directly inside Discord, creating and editing block ch
 3. Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the `/config` main menu.
 </Steps>
 
+The toolbar at the top of the editor lets you undo/redo changes, **Save**, **Simulate** the command before going live, and **Export** / **Import** your configuration:
+
+<Image src={commandesPersoToolbar} alt="Custom Commands editor toolbar (Undo, Redo, Save, Simulate, Export, Import)" />
+
 ---
 
 ## How the Block Engine Works
+
+<Image src={commandesPersoEditor} alt="Example block chain in the Custom Commands visual editor" />
 
 ### 1. Trigger & Typed Arguments (`trigger_prefix`)
 
@@ -43,6 +55,8 @@ Each command runs when a member types `<prefix><command_name>` followed by optio
 * **Member** (`Membre`): Member mention (`@Member`), ID, or username/display name.
 * **Channel** (`Salon`): Channel mention (`#channel`), ID, or name of a channel visible to the bot.
 * **Role** (`Rôle`): Role mention (`@Role`), ID, or role name.
+
+<Image src={commandesPersoArgs} alt="Typed arguments configuration in the Custom Commands editor" />
 
 ### 2. Condition Blocks (`cond_*`)
 
@@ -84,14 +98,22 @@ Role management, nickname changes, and moderation actions require Lyxios to hold
 
 ## Available Dynamic Variables
 
+The editor provides automatic variable suggestions as soon as you type `{` in a supported field:
+
+<Image src={commandesPersoVariables} alt="Dynamic variable autocomplete in the Custom Commands editor" />
+
+<Image src={commandesPersoVarsPanel} alt="Clickable dynamic variables panel in the Custom Commands editor" />
+
 You can insert these variables inside message texts, embeds, and block fields:
 
 * <Badge text="{user}" variant="note" />: Mentions the command author.
 * <Badge text="{username}" variant="note" />: Author's display name.
+* <Badge text="{user.id}" variant="note" />: Author's Discord ID.
 * <Badge text="{args}" variant="note" />: All arguments typed after the command.
 * <Badge text="{arg.1}" variant="note" />, <Badge text="{arg.2}" variant="note" />…: Individual positional arguments.
 * <Badge text="{nom_arg}" variant="note" /> / <Badge text="{nom_arg.name}" variant="note" />: Value (mention or text) and readable name of a typed argument declared in the trigger.
 * <Badge text="{random}" variant="note" />: Random integer between `1` and `100`.
 * <Badge text="{now}" variant="note" />: Current Discord timestamp.
 * <Badge text="{server}" variant="note" />: Server name.
+* <Badge text="{server.member_count}" variant="note" />: Server member count.
 * <Badge text="{channel}" variant="note" />: Mention of the execution channel.

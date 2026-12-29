@@ -6,7 +6,13 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { Sparkles, LayoutDashboard, ChevronLeft } from 'lucide-react';
+import commandesPersoEditor from '../../../../assets/exemples/commandes_perso_editor.png';
+import commandesPersoVariables from '../../../../assets/exemples/commandes_perso_variables.png';
+import commandesPersoToolbar from '../../../../assets/exemples/commandes_perso_toolbar.png';
+import commandesPersoArgs from '../../../../assets/exemples/commandes_perso_args.png';
+import commandesPersoVarsPanel from '../../../../assets/exemples/commandes_perso_vars_panel.png';
 
 ## Où trouver le module Commandes Perso ?
 
@@ -30,9 +36,15 @@ Contrairement aux autres modules configurés directement dans Discord, la créat
 3. Utilisez <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu principal de `/config`.
 </Steps>
 
+La barre d'outils en haut de l'éditeur permet d'annuler/rétablir vos modifications, d'**Enregistrer**, de **Simuler** la commande avant mise en ligne, et d'**Exporter** / **Importer** votre configuration :
+
+<Image src={commandesPersoToolbar} alt="Barre d'outils de l'éditeur Commandes Perso (Annuler, Rétablir, Enregistrer, Simuler, Exporter, Importer)" />
+
 ---
 
 ## Fonctionnement du moteur par blocs
+
+<Image src={commandesPersoEditor} alt="Exemple de chaîne de blocs dans l'éditeur Commandes Perso" />
 
 ### 1. Déclencheur et arguments typés (`trigger_prefix`)
 
@@ -43,6 +55,8 @@ Chaque commande se lance lorsqu'un membre saisit `<préfixe><nom_commande>` suiv
 * **Membre** : Mention (`@Membre`), identifiant ou nom d'un membre du serveur.
 * **Salon** : Mention (`#salon`), identifiant ou nom d'un salon visible par le bot.
 * **Rôle** : Mention (`@Rôle`), identifiant ou nom d'un rôle du serveur.
+
+<Image src={commandesPersoArgs} alt="Configuration des arguments typés dans l'éditeur Commandes Perso" />
 
 ### 2. Blocs de Conditions (`cond_*`)
 
@@ -84,14 +98,22 @@ Les actions de gestion de rôles, de pseudonyme ou de modération nécessitent q
 
 ## Variables dynamiques disponibles
 
+L'éditeur propose une autocomplétion automatique dès que vous saisissez `{` dans un champ compatible :
+
+<Image src={commandesPersoVariables} alt="Autocomplétion des variables dynamiques dans l'éditeur Commandes Perso" />
+
+<Image src={commandesPersoVarsPanel} alt="Panneau des variables dynamiques cliquables dans l'éditeur Commandes Perso" />
+
 Vous pouvez insérer ces variables dans les textes, embeds et configurations de blocs :
 
 * <Badge text="{user}" variant="note" /> : Mention de l'auteur de la commande.
 * <Badge text="{username}" variant="note" /> : Nom d'affichage de l'auteur.
+* <Badge text="{user.id}" variant="note" /> : Identifiant Discord de l'auteur.
 * <Badge text="{args}" variant="note" /> : L'ensemble des arguments saisis après la commande.
 * <Badge text="{arg.1}" variant="note" />, <Badge text="{arg.2}" variant="note" />… : Arguments positionnels individuels.
 * <Badge text="{nom_arg}" variant="note" /> / <Badge text="{nom_arg.name}" variant="note" /> : Valeur (mention ou texte) et nom lisible d'un argument typé déclaré dans le déclencheur.
 * <Badge text="{random}" variant="note" /> : Nombre aléatoire entre `1` et `100`.
 * <Badge text="{now}" variant="note" /> : Horodatage Discord actuel.
 * <Badge text="{server}" variant="note" /> : Nom du serveur.
+* <Badge text="{server.member_count}" variant="note" /> : Nombre de membres du serveur.
 * <Badge text="{channel}" variant="note" /> : Mention du salon d'exécution.
