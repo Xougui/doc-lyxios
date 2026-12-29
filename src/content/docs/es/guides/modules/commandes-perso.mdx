@@ -13,6 +13,8 @@ import commandesPersoVariables from '../../../../../assets/exemples/commandes_pe
 import commandesPersoToolbar from '../../../../../assets/exemples/commandes_perso_toolbar.png';
 import commandesPersoArgs from '../../../../../assets/exemples/commandes_perso_args.png';
 import commandesPersoVarsPanel from '../../../../../assets/exemples/commandes_perso_vars_panel.png';
+import commandesPersoSimulator from '../../../../../assets/exemples/commandes_perso_simulator.png';
+import commandesPersoArgError from '../../../../../assets/exemples/commandes_perso_arg_error.png';
 
 ## ¿Dónde encontrar el módulo Commandes Perso?
 
@@ -40,6 +42,10 @@ La barra de herramientas en la parte superior del editor permite deshacer/rehace
 
 <Image src={commandesPersoToolbar} alt="Barra de herramientas del editor Commandes Perso (Deshacer, Rehacer, Guardar, Simular, Exportar, Importar)" />
 
+El **Simulador de ejecución** permite probar tu comando con un canal, rol y modo administrador simulados antes de publicarlo:
+
+<Image src={commandesPersoSimulator} alt="Simulador de ejecución en el editor Commandes Perso" />
+
 ---
 
 ## Funcionamiento del motor por bloques
@@ -57,6 +63,10 @@ Cada comando se ejecuta cuando un miembro escribe `<prefijo><nombre_comando>` se
 * **Rôle**: Mención (`@Rol`), identificador o nombre de un rol del servidor.
 
 <Image src={commandesPersoArgs} alt="Configuración de argumentos tipados en el editor Commandes Perso" />
+
+Si un miembro omite un argumento obligatorio en Discord, Lyxios muestra automáticamente el error junto con la sintaxis esperada:
+
+<Image src={commandesPersoArgError} alt="Mensaje de error mostrado por Lyxios cuando falta un argumento obligatorio" />
 
 ### 2. Bloques de Condiciones (`cond_*`)
 
