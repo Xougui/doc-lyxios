@@ -1,0 +1,81 @@
+---
+slug: es/guides/demarrage/bien-demarrer
+title: Primeros pasos
+description: Pasos esenciales y consejos para configurar Lyxios en tu servidor de Discord desde el primer día.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 3
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+¿Acabas de añadir **Lyxios** a tu servidor? Esta guía reúne los pasos recomendados y buenas prácticas para empezar con buen pie sin perderte entre todas las opciones.
+
+## Primeros pasos
+
+<Steps>
+
+1. **Verifica la posición del rol del bot**
+   Abre los ajustes de tu servidor de Discord (`Ajustes del servidor` > `Roles`) y coloca el rol de **Lyxios** por encima de los roles que deba asignar o moderar (auto-rol, sanciones, etc.).
+
+2. **Elige el idioma (opcional)**
+   El idioma predeterminado de Lyxios es el francés (`fr`). Los administradores pueden cambiar entre **Français** y **English** con el comando `/langue`, desde `/config` → **Configuration Générale** o desde el [Dashboard en línea](https://lyxios.fr/dashboard).
+
+3. **Abre el panel de configuración**
+   Ejecuta el siguiente comando en un canal exclusivo para el staff:
+
+   ```txt
+   /config
+   ```
+
+   Todas las funciones están agrupadas por categoría. Activa únicamente los módulos que necesites.
+
+4. **Empieza por lo esencial**
+   No hace falta activarlo todo a la vez. Comienza asegurando y organizando tu servidor con los módulos siguientes, y añade el resto poco a poco.
+
+</Steps>
+
+<Aside type="tip">
+  ¿Prefieres una interfaz visual? También puedes gestionar todos tus módulos desde el [Dashboard en línea](https://lyxios.fr/dashboard) iniciando sesión con tu cuenta de Discord.
+</Aside>
+
+## Módulos recomendados para empezar
+
+<CardGrid>
+  <LinkCard
+    title="Logs"
+    description="Registra acciones de moderación, mensajes eliminados y entradas o salidas."
+    href="/es/guides/modules/logs/"
+  />
+  <LinkCard
+    title="Bienvenue"
+    description="Da la bienvenida automáticamente a los nuevos miembros con un mensaje personalizado."
+    href="/es/guides/modules/bienvenue/"
+  />
+  <LinkCard
+    title="Auto Role"
+    description="Asigna un rol automáticamente a cada miembro que se une al servidor."
+    href="/es/guides/modules/auto-role/"
+  />
+  <LinkCard
+    title="Tickets"
+    description="Centraliza las solicitudes de soporte de tus miembros en canales privados."
+    href="/es/guides/modules/tickets/"
+  />
+</CardGrid>
+
+## Consejos prácticos
+
+- **Crea un canal para el staff**: mantén los paneles de `/config` y los logs en canales privados para evitar ruido en los chats públicos.
+- **Prueba tus cambios**: la mayoría de los módulos ofrecen un modo de prueba o vista previa. Comprueba siempre el resultado y los permisos antes de abrir un canal a los miembros.
+- **Cuida la seguridad**: si tu servidor es público, revisa la categoría **Seguridad & Protección** (en especial `Anti-Spam`, `Anti-Liens`, `Anti-Scam` y `Captcha`).
+- **Limita los módulos activos**: un servidor sencillo y bien configurado suele ser más agradable que uno saturado de notificaciones automáticas.
+
+<Aside type="caution">
+  Si un módulo no responde como esperabas, revisa primero los **permisos del bot** en el canal correspondiente (Ver canal, Enviar mensajes, Insertar enlaces, Gestionar roles).
+</Aside>
+
+## ¿Necesitas ayuda?
+
+- Consulta la página [Comandos](/es/commandes/) para ver la lista completa de comandos disponibles.
+- Visita [Obtener ayuda](/es/guides/demarrage/aide/) para unirte al servidor de soporte y preguntar al equipo.

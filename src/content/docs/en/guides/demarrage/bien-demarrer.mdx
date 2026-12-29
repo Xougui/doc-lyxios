@@ -1,0 +1,81 @@
+---
+slug: en/guides/demarrage/bien-demarrer
+title: Quick Start Guide
+description: Essential steps and tips to configure Lyxios on your Discord server from day one.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 3
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Just added **Lyxios** to your server? This guide covers the recommended steps and best practices to get started smoothly without getting lost in every option.
+
+## First steps
+
+<Steps>
+
+1. **Check the bot's role position**
+   Open your Discord server settings (`Server Settings` > `Roles`) and place the **Lyxios** role above any roles it needs to assign or moderate (auto-role, moderation actions, etc.).
+
+2. **Choose your language (optional)**
+   Lyxios defaults to French (`fr`). Administrators can switch between **Français** and **English** using the `/langue` command, from `/config` → **General Configuration**, or from the [online Dashboard](https://lyxios.fr/dashboard).
+
+3. **Open the configuration panel**
+   Run the following command in a staff-only channel:
+
+   ```txt
+   /config
+   ```
+
+   All features are grouped by category. You can enable only the modules you actually need.
+
+4. **Start with the essentials**
+   No need to turn everything on at once. Start by securing and structuring your server with the modules below, then enable more over time.
+
+</Steps>
+
+<Aside type="tip">
+  Prefer a visual interface? You can also manage all your modules from the [online Dashboard](https://lyxios.fr/dashboard) by signing in with your Discord account.
+</Aside>
+
+## Recommended starter modules
+
+<CardGrid>
+  <LinkCard
+    title="Logs"
+    description="Keep track of moderation actions, deleted messages, and member joins/leaves."
+    href="/en/guides/modules/logs/"
+  />
+  <LinkCard
+    title="Welcome"
+    description="Automatically greet new members with a custom welcome message."
+    href="/en/guides/modules/bienvenue/"
+  />
+  <LinkCard
+    title="Auto Role"
+    description="Automatically assign a role to every member joining your server."
+    href="/en/guides/modules/auto-role/"
+  />
+  <LinkCard
+    title="Tickets"
+    description="Centralize member support requests in private channels."
+    href="/en/guides/modules/tickets/"
+  />
+</CardGrid>
+
+## Practical tips
+
+- **Create a staff-only channel**: keep `/config` panels and logs in private channels to avoid cluttering public chats.
+- **Test your changes**: most modules include a test or preview option. Always check the output and permissions before opening a channel to members.
+- **Think about security**: if your server is public, explore the **Security & Protection** category (including `Anti-Spam`, `Anti-Liens`, `Anti-Scam`, and `Captcha`).
+- **Keep active modules focused**: a clean, well-configured server is usually better than one overloaded with automatic notifications.
+
+<Aside type="caution">
+  If a module does not behave as expected, first check the **bot's permissions** in the target channel (View Channel, Send Messages, Embed Links, Manage Roles).
+</Aside>
+
+## Need a hand?
+
+- Check the [Commands](/en/commandes/) page for the full list of available commands.
+- Visit [Getting Help](/en/guides/demarrage/aide/) to join the support server and ask the team.
