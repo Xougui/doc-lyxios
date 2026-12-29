@@ -1,0 +1,63 @@
+---
+slug: en/guides/autres/giveaways
+title: Giveaways
+description: Host and manage complete giveaways with interactive previews, entry conditions, automatic draws, and rerolls.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Globe } from 'lucide-react';
+
+## Overview
+
+Lyxios includes a full-featured **Giveaways** system accessible via the `/giveaway` command group. It lets you build custom giveaways with an interactive preview before publishing, live participant tracking, automatic winner draws, and rerolls.
+
+*(Required permission to manage giveaways: **Manage Server** / `Manage Guild`.)*
+
+---
+
+## Creating a Giveaway (`/giveaway create`)
+
+<Steps>
+1. **Start creation**
+   Run `/giveaway create` in the channel where the giveaway should be posted. A modal opens with three fields:
+   * **Duration**: supported units `s` (seconds), `m` (minutes), `h` (hours), `d` or `j` (days), `w` (weeks), which can be combined (e.g. `10m`, `2h`, `1d`, `1d12h`).
+   * **Number of winners**: integer `>= 1` (default `1`).
+   * **Prize**: prize description (up to 256 characters).
+
+2. **Customize in the interactive preview**
+   Lyxios displays a private preview of your giveaway along with editing buttons:
+   * <span class="discord-element discord-btn-primary">Edit Basic Info</span>: edits duration, winner count, or prize.
+   * <span class="discord-element discord-btn-secondary">Details</span>: opens a modal to set a custom **Title** (default `🎉 GIVEAWAY 🎉`), **Description**, and **Conditions**.
+   * <span class="discord-element discord-btn-success"><Globe size={14} style={{ marginRight: '4px' }} /> Website: Yes</span> / <span class="discord-element discord-btn-danger"><Globe size={14} style={{ marginRight: '4px' }} /> Website: No</span>: toggles public listing of the giveaway on the Lyxios website.
+
+3. **Publish or cancel**
+   Click <span class="discord-element discord-btn-success">Send</span> to publish the giveaway in the channel, or <span class="discord-element discord-btn-danger">Cancel</span> to discard it.
+</Steps>
+
+### Member Participation
+
+Below the published giveaway embed, members have two buttons:
+* <span class="discord-element discord-btn-primary">🎉 Participate</span>: toggles participation with a single click (the live participant counter updates automatically).
+* <span class="discord-element discord-btn-secondary"><Globe size={14} style={{ marginRight: '4px' }} /> Participants</span>: link to the online participants page.
+
+---
+
+## Managing Active and Ended Giveaways
+
+| Command | Parameters | Purpose |
+| :--- | :--- | :--- |
+| `/giveaway list` | — | Lists all active giveaways on the server (prize, channel, end time, participant count, and message ID). |
+| `/giveaway end` | `message_id` | Immediately ends an active giveaway and draws the winner(s). |
+| `/giveaway cancel` | `message_id` | Cancels an active giveaway without picking winners and marks the embed as cancelled. |
+| `/giveaway reroll` | `message_id`, `[winners]` | Draws new winner(s) for an already ended giveaway (`1` winner by default). |
+
+<Aside type="caution" title="Reroll in the same channel">
+`/giveaway reroll` must be run **in the same channel** as the original giveaway message so Lyxios can locate the message and its participants.
+</Aside>
+
+<Aside type="note" title="Automatic Draw & Cleanup">
+* Expired giveaways are automatically finalized every 10 seconds, and bot accounts are excluded from draws.
+* If a giveaway message is manually deleted on Discord, it is automatically removed from active giveaways.
+* Ended giveaways are kept in the database for **30 days** (allowing `/giveaway reroll`) before being automatically purged.
+</Aside>

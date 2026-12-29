@@ -1,0 +1,57 @@
+---
+slug: guides/modules/lock
+title: Lock
+description: Découvrez comment verrouiller ou déverrouiller rapidement des salons et gérer les rôles concernés avec le module Lock de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Lock, LockOpen } from 'lucide-react';
+
+## Où trouver le module Lock ?
+
+Le module Lock est accessible directement dans l'interface Discord :
+1. En utilisant la commande directe : `/config module:Lock`
+2. En exécutant `/config`, en sélectionnant la catégorie **Sécurité & Protection**, puis en choisissant le module **Lock** dans le menu déroulant.
+
+## À quoi sert le module Lock ?
+
+Le module **Lock** complète les commandes de verrouillage `/lock-channel` et `/unlock-channel`.
+
+Par défaut, ces commandes verrouillent ou déverrouillent la permission d'envoyer des messages pour le rôle `@everyone`. Si votre serveur possède des rôles de membres spécifiques (par exemple un rôle *Membre Vérifié*) qui outrepassent `@everyone` dans vos salons, ce module vous permet de définir jusqu'à **25 rôles supplémentaires** qui seront automatiquement verrouillés et déverrouillés en même temps.
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration du module Lock :
+
+<Steps>
+1. **Ajouter des rôles à verrouiller** : Dans le sélecteur <span class="discord-element discord-select">Ajouter un rôle <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, sélectionnez entre **1 et 25 rôles** supplémentaires à inclure lors des verrouillages et déverrouillages (`@everyone` est déjà géré automatiquement et donc ignoré s'il est sélectionné).
+2. **Retirer des rôles** : Dès qu'au moins un rôle est configuré, un second menu déroulant <span class="discord-element discord-select">Retirer un rôle <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> apparaît pour retirer un ou plusieurs rôles de la liste.
+3. **Retourner au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu de la catégorie **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Commandes de verrouillage et suggestion intelligente
+
+Les modérateurs disposant de la permission **Gérer les permissions** (`Manage Permissions`) peuvent utiliser à tout moment :
+
+* <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Lock size={14} /> `/lock-channel [salon]`</span> : Bloque l'envoi de messages dans le salon spécifié (ou le salon courant par défaut) pour `@everyone` et tous les rôles configurés dans le module Lock.
+* <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><LockOpen size={14} /> `/unlock-channel [salon]`</span> : Rétablit l'autorisation d'envoyer des messages pour `@everyone` et les rôles configurés.
+
+### Détection intelligente des rôles oubliés
+
+Lors de l'exécution de `/lock-channel` ou `/unlock-channel`, Lyxios analyse les permissions spécifiques du salon (jusqu'à **10 rôles** détectés, hors `@everyone`, administrateurs, rôles gérés par des bots et rôles modérateurs/muets) :
+* S'il repère des rôles ayant une permission explicite contraire (`Envoyer des messages` autorisé lors d'un verrouillage, ou refusé lors d'un déverrouillage), il vous envoie un message éphémère de suggestion.
+* Vous pouvez alors choisir de les bloquer/débloquer immédiatement avec les boutons <span class="discord-element discord-btn-danger">Bloquer</span> / <span class="discord-element discord-btn-success">Débloquer</span> (ou <span class="discord-element discord-btn-primary">Valider la sélection</span> / <span class="discord-element discord-btn-danger">Tout bloquer</span> / <span class="discord-element discord-btn-success">Tout débloquer</span> s'il y en a plusieurs), ou <span class="discord-element discord-btn-secondary">Ignorer</span>.
+* Une fois l'action appliquée, le bouton <span class="discord-element discord-btn-primary">Ajouter à la config</span> permet aux administrateurs de mémoriser directement ces rôles dans le module Lock pour les prochains verrouillages.
+
+<Aside type="caution" title="Permissions requises">
+Lyxios doit posséder la permission Discord **Gérer les permissions** (`Manage Permissions`) dans les salons concernés pour modifier les autorisations des rôles.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+La liste des rôles associés au verrouillage est également administrable depuis le [Dashboard Web](https://lyxios.fr).
+</Aside>

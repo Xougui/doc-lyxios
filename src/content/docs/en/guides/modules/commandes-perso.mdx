@@ -1,0 +1,97 @@
+---
+slug: en/guides/modules/commandes-perso
+title: Custom Commands
+description: Create and automate your own prefix commands with typed arguments, conditions, and actions from the Lyxios Web Dashboard.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Sparkles, LayoutDashboard, ChevronLeft } from 'lucide-react';
+
+## Where to find the Custom Commands module?
+
+The **Custom Commands** module sits directly **at the very top of the main dropdown menu** in `/config`:
+1. Direct command: `/config module:Commandes Perso`
+2. Run `/config` and pick **✨ Custom Commands** directly at the top of the category dropdown menu.
+
+## What is the Custom Commands module for?
+
+The **Custom Commands** module lets you build custom commands triggered by your **server prefix** (`<prefix><command_name> [arguments]`) using a visual block editor on the Lyxios Web Dashboard.
+
+---
+
+## Accessing the Dashboard Editor
+
+Unlike modules configured directly inside Discord, creating and editing block chains takes place on the dedicated web interface:
+
+<Steps>
+1. Open `/config` and select **<Sparkles size={14} style={{ marginRight: '4px', verticalAlign: 'middle' }} /> Custom Commands** at the top of the menu.
+2. Click the link button <span class="discord-element discord-btn-secondary"><LayoutDashboard size={14} style={{ marginRight: '4px' }} /> Dashboard - Commands</span> to open your server's visual editor.
+3. Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the `/config` main menu.
+</Steps>
+
+---
+
+## How the Block Engine Works
+
+### 1. Trigger & Typed Arguments (`trigger_prefix`)
+
+Each command runs when a member types `<prefix><command_name>` followed by optional or required arguments. Arguments can be **required** (`<arg>`) or **optional** (`[arg]`) using 5 types:
+
+* **Text** (`Texte`): Free-form text (if placed as the last argument, it captures the remainder of the message).
+* **Number** (`Nombre`): Integer or decimal number.
+* **Member** (`Membre`): Member mention (`@Member`), ID, or username/display name.
+* **Channel** (`Salon`): Channel mention (`#channel`), ID, or name of a channel visible to the bot.
+* **Role** (`Rôle`): Role mention (`@Role`), ID, or role name.
+
+### 2. Condition Blocks (`cond_*`)
+
+If a condition fails, execution stops immediately and a customizable fallback message (`else_msg`) is sent:
+
+* **`cond_role`**: Requires the author to hold a specific role.
+* **`cond_cooldown`**: Enforces a per-member cooldown in seconds for the command.
+* **`cond_channel`**: Restricts command execution to a specific channel.
+* **`cond_permission`**: Checks whether the author has a specific Discord permission.
+* **`cond_chance`**: Adds a percentage success chance (`0` to `100`%).
+
+### 3. Action Blocks (`act_*`)
+
+Chain as many actions as needed once conditions pass:
+
+* **Messages & Reactions**:
+  * **`act_send_msg`**: Sends a text message (as a reply or in a target channel).
+  * **`act_send_embed`**: Sends a full embed (title, description, color, author, thumbnail, image, footer).
+  * **`act_send_dm`**: Sends a direct message to the command author.
+  * **`act_add_reaction`**: Adds an emoji reaction to the triggering message.
+  * **`act_random_choice`**: Picks and sends a random response from a list of choices.
+  * **`act_delete_trigger`**: Deletes the user's trigger message.
+  * **`act_wait`**: Pauses execution for a given number of seconds before the next block.
+* **Roles & Profile** *(target: author, mentioned member, or variable)*:
+  * **`act_add_role`**: Grants a role.
+  * **`act_remove_role`**: Removes a role.
+  * **`act_set_nickname`**: Changes nickname (truncated to 32 characters).
+* **Moderation** *(target: author, mentioned member, or variable)*:
+  * **`act_purge`**: Bulk deletes `1` to `100` messages in the current channel.
+  * **`act_kick`**: Kicks the target with a custom reason.
+  * **`act_ban`**: Bans the target with optional recent message deletion (`delete_days`).
+  * **`act_timeout`**: Times out the target for a given `duration` in seconds.
+
+<Aside type="caution" title="Discord Permissions and Role Hierarchy">
+Role management, nickname changes, and moderation actions require Lyxios to hold the corresponding Discord permissions and have its highest role positioned **above** the target role or member.
+</Aside>
+
+---
+
+## Available Dynamic Variables
+
+You can insert these variables inside message texts, embeds, and block fields:
+
+* <Badge text="{user}" variant="note" />: Mentions the command author.
+* <Badge text="{username}" variant="note" />: Author's display name.
+* <Badge text="{args}" variant="note" />: All arguments typed after the command.
+* <Badge text="{arg.1}" variant="note" />, <Badge text="{arg.2}" variant="note" />…: Individual positional arguments.
+* <Badge text="{nom_arg}" variant="note" /> / <Badge text="{nom_arg.name}" variant="note" />: Value (mention or text) and readable name of a typed argument declared in the trigger.
+* <Badge text="{random}" variant="note" />: Random integer between `1` and `100`.
+* <Badge text="{now}" variant="note" />: Current Discord timestamp.
+* <Badge text="{server}" variant="note" />: Server name.
+* <Badge text="{channel}" variant="note" />: Mention of the execution channel.

@@ -1,0 +1,90 @@
+---
+slug: en/guides/modules/economie
+title: Economy
+description: Complete guide to configure and manage your server-specific economy system, shop, and commands.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, ShoppingCart, Trash2, ChevronLeft } from 'lucide-react';
+
+## Where to find the Economy module?
+
+You will find the Economy module in the bot's `/config` command.
+You can access it in two ways:
+1. Direct command: `/config module:Économie`
+2. Run `/config`, select the **Engagement & Rewards** category, then choose **Economy** in the dropdown menu.
+
+## What is the Economy module for?
+
+The **Economy** module enables a local economy dedicated to your server, completely separate from the bot's global economy. You can customize your currency, reward member activity (work, daily rewards, messages), and run a custom shop selling roles, inventory items, or support tickets.
+
+---
+
+## Module Configuration
+
+In the main panel of the module, configure your server economy settings:
+
+<Steps>
+1. **Enable or disable the module**: Click <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable</span> or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span>.
+2. **Customize the currency**:
+   * <span class="discord-element discord-btn-primary">✏️ Currency</span>: Set your currency name (max 30 characters, defaults to `Coins`; cannot be empty if the symbol is also empty).
+   * <span class="discord-element discord-btn-primary">💎 Symbol</span>: Set a standard or custom emoji (`<:name:id>`) displayed next to amounts.
+3. **Configure work and daily rewards**:
+   * <span class="discord-element discord-btn-secondary">⏱️ Work Cooldown</span>: Set the wait time for `/economy travailler` between `1` and `24` hours (default `1h`).
+   * <span class="discord-element discord-btn-secondary">💰 Work Earnings</span>: Set minimum and maximum earnings between `1` and `10,000` (default `50` → `500`).
+   * <span class="discord-element discord-btn-secondary">🎁 Daily reward (/daily)</span>: Set the `/economy daily` reward between `1` and `1,000,000` (default `500`, resets daily at midnight `Europe/Paris` time).
+4. **Configure money per message (`msg-pay`)**:
+   * <span class="discord-element discord-btn-success">💬 Enable msg-pay</span> / <span class="discord-element discord-btn-danger">💬 Disable msg-pay</span>: Toggles automatic currency rewards when members send messages.
+   * <span class="discord-element discord-btn-secondary">💬 Earnings per message</span>: Random min/max amount per message between `0` and `1,000` (default `1` → `10`).
+   * <span class="discord-element discord-btn-secondary">⏱️ Cooldown (seconds)</span>: Minimum delay between rewarded messages between `0` and `3,600` seconds (default `60s`).
+5. **Manage the shop**: Click <span class="discord-element discord-btn-primary"><ShoppingCart size={14} style={{ marginRight: '4px' }} /> Shop</span> to open the shop editor.
+6. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to go back to **Engagement & Rewards**.
+</Steps>
+
+---
+
+## Shop Configuration
+
+From the <span class="discord-element discord-btn-primary"><ShoppingCart size={14} style={{ marginRight: '4px' }} /> Shop</span> panel (paginated by 10 items), you can create three types of items with a name, description, and price:
+
+* <span class="discord-element discord-btn-success">➕ Role</span>: Automatically grants a Discord role (by ID) upon purchase.
+* <span class="discord-element discord-btn-success">➕ Inventory Item</span>: Adds a custom item to the member's server inventory (viewable with `/economy inventaire`).
+* <span class="discord-element discord-btn-success">➕ Ticket</span>: Automatically opens a ticket with the configured reason via the [Tickets](/en/guides/modules/tickets/) module.
+* <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Remove</span>: Deletes an existing item from the shop via a selection menu.
+
+<Aside type="caution" title="Role Hierarchy and Required Modules">
+For **Role** items, Lyxios needs the **Manage Roles** permission and its highest role must be placed **above** the sold role in Discord's role hierarchy. For **Ticket** items, the [Tickets](/en/guides/modules/tickets/) module must be configured and enabled on the server.
+</Aside>
+
+---
+
+## Available Commands
+
+### Member Commands (`/economy`)
+
+* **`/economy balance [membre]`**: Displays pocket balance, bank balance, total, and server rank.
+* **`/economy travailler`**: Performs a random job to earn currency according to the configured cooldown.
+* **`/economy daily`**: Claims the server's daily reward (resets at midnight `Europe/Paris` time).
+* **`/economy deposer <montant|'all'>`**: Deposits money from pocket to bank.
+* **`/economy retrait <montant|'all'>`**: Withdraws money from bank to pocket.
+* **`/economy payer <membre> <montant>`**: Transfers money to another human member on the server.
+* **`/economy voler <membre>`**: Attempts to rob a member's pocket money. Requires at least **100** in pocket for both robber and target (45% success rate to steal 10%–35%; otherwise a 10%–25% fine is paid to the target; **2-hour** cooldown).
+* **`/economy classement`**: Displays the server's Top 10 richest members.
+* **`/economy shop`**: Displays the server shop and lets members buy items.
+* **`/economy inventaire`**: Displays items stored in your server inventory.
+
+### Administrator Commands (`/admin economy`)
+
+*(Requires the **Administrator** permission)*
+
+* **`/admin economy add <membre> <montant> [compte:Poche|Banque]`**: Adds money to a member.
+* **`/admin economy retirer <membre> <montant> [compte:Poche|Banque]`**: Removes money from a member.
+* **`/admin economy set <membre> <montant> [compte:Poche|Banque]`**: Sets a member's exact balance.
+* **`/admin economy reset <membre>`**: Resets both pocket and bank balances of a member to zero.
+
+---
+
+## Web Dashboard Configuration
+
+You can also enable the module, customize your currency, configure work and message rewards, and manage shop items from the Lyxios **Web Dashboard**.

@@ -2,7 +2,7 @@
 slug: en/guides/modules/captcha
 title: Captcha
 description: Learn how to secure server access with Lyxios visual and mathematical Captcha system.
-lastUpdated: 2026-10-11
+lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
@@ -36,12 +36,13 @@ The Captcha configuration dashboard contains several options, role selectors, an
 <Steps>
 1. **Choose captcha type**: In the dropdown menu <span class="discord-element discord-select">Choisir le type de captcha <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choose the desired mode:
    * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Lock size={14} /> **Strict**</span>: Verifies every newcomer.
-   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Goal size={14} /> **Ciblé**</span>: Verifies suspicious accounts only.
-2. **Define age threshold (Targeted Mode only)**: Click <span class="discord-element discord-btn-secondary"><Hourglass size={14} style={{ marginRight: '4px' }} /> Seuil Âge</span> to open a modal and define account age in days (e.g., `7` days). Accounts created less than 7 days ago must pass the captcha.
-3. **Configure restrictive role**: In the selector <span class="discord-element discord-select">Manage verified role <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, pick the restrictive role assigned to unverified members. If you don't have one, click <span class="discord-element discord-btn-primary"><Settings size={14} style={{ marginRight: '4px' }} /> Create & Configure Permissions</span> to let the bot create `Unverified` and apply channel overrides automatically.
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Goal size={14} /> **Targeted**</span>: Verifies suspicious accounts only.
+2. **Define age threshold (Targeted Mode only)**: Click <span class="discord-element discord-btn-secondary"><Hourglass size={14} style={{ marginRight: '4px' }} /> Edit settings</span> to open a modal and define account age in days (e.g., `7` days). Accounts created less than 7 days ago must pass the captcha.
+3. **Configure restrictive role**: In the selector <span class="discord-element discord-select">Choisir le rôle restrictif (Unverified) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, pick the restrictive role assigned to unverified members. If you don't have one, click <span class="discord-element discord-btn-primary"><Settings size={14} style={{ marginRight: '4px' }} /> Create & Configure Permissions</span> to let the bot create `Unverified` and apply channel overrides automatically.
 4. **Configure verification channel**: In the selector <span class="discord-element discord-select">Manage verification channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select the channel where captcha prompts will appear. You can also click <span class="discord-element discord-btn-primary">Créer salon vérif</span> to let Lyxios create a `#verification` channel.
 5. **Configure logs channel**: In the selector <span class="discord-element discord-select">Manage log channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select where verification outcomes (success, failure, kicks) will be logged.
 6. **Enable module**: Once valid channels and roles are set, click <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable module</span>. To turn it off later, use <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable module</span>.
+7. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Security & Protection** category menu.
 </Steps>
 
 <Aside type="caution" title="Automatic Permissions Configuration">

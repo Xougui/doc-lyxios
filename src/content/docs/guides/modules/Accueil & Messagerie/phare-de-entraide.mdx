@@ -1,0 +1,71 @@
+---
+slug: guides/modules/phare-de-entraide
+title: Phare de l'Entraide
+description: Découvrez comment configurer et animer le système d'entraide anonyme et l'Arbre de l'Entraide sur Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, PowerOff } from 'lucide-react';
+
+## Où trouver le module Phare de l'Entraide ?
+
+Vous trouverez le module Phare de l'Entraide dans la commande `/config` du bot.
+Vous pouvez y accéder de deux façons différentes :
+1. En utilisant la commande directe : `/config module:Phare de l'Entraide`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Accueil & Messagerie** et enfin le module **Phare de l'Entraide** dans le menu déroulant.
+
+Vous pouvez également consulter la configuration de ce module depuis le Dashboard Web de Lyxios.
+
+## À quoi sert le module Phare de l'Entraide ?
+
+Le **Phare de l'Entraide** est un espace d'écoute et de soutien bienveillant permettant à vos membres de demander de l'aide **anonymement** (« une bouteille à la mer ») et d'échanger en tête-à-tête avec un membre volontaire au sein de **deux fils privés séparés** afin qu'aucun des deux participants ne voie l'identité de l'autre.
+Chaque session clôturée fait grandir **l'Arbre de l'Entraide** du serveur en lui ajoutant une feuille d'or.
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration, le bot affiche l'état du module, le salon configuré ainsi que le compteur d'**Entraides réussies** :
+
+<Steps>
+1. **Choisir le salon d'entraide** : Dans le menu déroulant <span class="discord-element discord-select">Sélectionner un salon pour activer <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (qui devient <span class="discord-element discord-select">Modifier le salon d'entraide <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> une fois actif), sélectionnez le salon textuel où seront publiées les « bouteilles à la mer ». La sélection d'un salon active immédiatement le module.
+2. **Désactiver le module** : Pour suspendre le système d'entraide, cliquez sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span>.
+</Steps>
+
+Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir au menu **Accueil & Messagerie**.
+
+---
+
+## Fonctionnement et Commandes
+
+### Commandes disponibles pour les membres
+
+* `/entraide` : Ouvre la modale `Demande d'aide anonyme` (1000 caractères maximum). Une fois validée, Lyxios publie un embed anonyme `🕯️ Une nouvelle bouteille à la mer...` dans le salon configuré avec le bouton <span class="discord-element discord-btn-success">Tendre la main 🤝</span>. *(Un membre ne peut avoir qu'une seule demande en attente ou une seule session active à la fois, et ne peut pas répondre à sa propre demande).*
+* `/arbre` : Affiche `🌳 L'Arbre de l'Entraide` avec le nombre total de **feuilles d'or** récoltées sur le serveur.
+
+### Déroulement d'une session anonyme
+
+Lorsqu'un membre volontaire clique sur <span class="discord-element discord-btn-success">Tendre la main 🤝</span> :
+1. Le bouton public passe à l'état désactivé (`Tendu 🤝`).
+2. Lyxios crée **deux fils privés distincts** (`Mon écoute anonyme 🕯️` pour le demandeur et `Accompagnement anonyme 🤝` pour l'aidant) et supprime les messages système d'ajout afin qu'aucune liste de membres ne soit partagée.
+3. Chaque message envoyé est supprimé puis relayé dans les deux fils sous forme d'embed anonymisé (**Demandeur 🌊** ou **Aidant 🤝**) avec un avatar apaisant aléatoire, une protection anti-spam (5 messages max toutes les 5 secondes) et le transfert des pièces jointes jusqu'à **8 Mo**.
+
+Trois boutons restent disponibles pendant toute la session :
+
+* <span class="discord-element discord-btn-primary">Révéler mon identité 🌟</span> : Permet à un participant de proposer la levée de l'anonymat. Les identités ne sont affichées publiquement dans les deux fils que lorsque **les deux participants** ont cliqué sur ce bouton.
+* <span class="discord-element discord-btn-danger">Fermer la session 🌳</span> : Le **demandeur** peut fermer la session à tout moment ; l'**aidant** ne peut la fermer qu'après **24 heures d'inactivité**. La fermeture ajoute **+1 feuille d'or** à l'arbre du serveur et supprime définitivement les deux fils après 5 secondes.
+* <span class="discord-element discord-btn-secondary">Signaler / Report ⚠️</span> : En cas d'abus ou de harcèlement, transmet de façon sécurisée les identités des participants et l'historique de la discussion (jusqu'à 150 messages) aux administrateurs du bot.
+
+---
+
+## Confidentialité & Permissions
+
+<Aside type="note" title="Note de transparence sur les fils privés">
+Sur Discord, les administrateurs d'un serveur peuvent techniquement consulter la liste des participants des fils privés tant qu'une session est ouverte. Toutefois, cette visibilité est strictement temporaire : dès que la session est fermée, les deux fils privés sont **supprimés définitivement**.
+</Aside>
+
+<Aside type="caution" title="Permissions requises & confidentialité utilisateur">
+* Dans le salon d'entraide, Lyxios a besoin des permissions **Voir le salon**, **Envoyer des messages**, **Intégrer des liens**, **Joindre des fichiers**, **Gérer les messages**, **Créer des fils privés**, **Envoyer des messages dans les fils** et **Gérer les fils**.
+* Les membres doivent autoriser l'ajout aux fils privés / messages de membres du serveur dans leurs paramètres de confidentialité Discord.
+</Aside>

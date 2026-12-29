@@ -2,18 +2,18 @@
 slug: en/guides/modules/compteur-de-membres
 title: Member Counter
 description: Full guide to configure and customize member counter channels (Total, Humans, Bots, Roles).
-lastUpdated: 2026-10-11
+lastUpdated: 2026-12-29
 ---
 
-import { Aside, Card, CardGrid, Badge, Steps } from '@astrojs/starlight/components';
-import { ChevronDown } from 'lucide-react';
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, Plus, SquarePen, Trash2, ChevronDown, ChevronLeft } from 'lucide-react';
 
 ## Where to find the member counter module?
 
 You will find the member counter module in the `/config` command of the bot.
 You can access it in two ways:
 1. Direct command: `/config module:Compteur de membres`
-2. Run `/config`, select **Administration & Management**, then choose **Counter** in the dropdown menu.
+2. Run `/config`, select **Administration & Management**, then choose **Member Counter** in the dropdown menu.
 
 ## What is the member counter module for?
 
@@ -36,12 +36,14 @@ Once in the configuration panel, you can choose among 4 counter types:
 After selecting a type (e.g., "Total"), you access the detailed editing view:
 
 <Steps>
-1. **Enable the counter**: Use <span class="discord-element discord-btn-success">✔️ Enable</span> or <span class="discord-element discord-btn-danger">✖️ Disable</span> to control automatic updates.
+1. **Enable the counter**: Use <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable</span> or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span> to control automatic updates.
 2. **Define channel**: You have two options:
-    * Click <span class="discord-element discord-btn-primary">➕ Create Channel</span>: The bot automatically creates a locked voice channel with proper permissions.
+    * Click <span class="discord-element discord-btn-primary"><Plus size={14} style={{ marginRight: '4px' }} /> Create Channel</span>: The bot automatically creates a locked voice channel with proper permissions.
     * Or use the dropdown <span class="discord-element discord-select">Select an existing channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> to pick an existing voice channel, text channel, or category.
-3. **Customize name format**: Click <span class="discord-element discord-btn-secondary">✏️ Edit Format</span> to alter display text (e.g., `Members: {count}`).
-4. **Choose tracked role** *(Role mode only)*: An extra dropdown appears allowing you to select the specific role to monitor.
+3. **Customize name format**: Click <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Edit Format</span> to alter display text (e.g., `Members: {count}`).
+4. **Choose tracked role** *(Role mode only)*: An extra dropdown <span class="discord-element discord-select">Select role to count <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> appears allowing you to select the specific role to monitor.
+5. **Reset a counter**: Click <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Reset</span> to delete the saved configuration for this counter type.
+6. **Return to overview**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the global counters overview.
 </Steps>
 
 <Aside type="caution" title="Discord Rate Limits">

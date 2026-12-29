@@ -1,0 +1,97 @@
+---
+slug: es/guides/modules/commandes-perso
+title: Commandes Perso
+description: Crea y automatiza tus propios comandos por prefijo con argumentos tipados, condiciones y acciones desde el Dashboard Web de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Sparkles, LayoutDashboard, ChevronLeft } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Commandes Perso?
+
+El módulo **Commandes Perso** se encuentra directamente **en la parte superior del menú desplegable principal** de `/config`:
+1. Usando el comando directo: `/config module:Commandes Perso`
+2. Ejecutando `/config` y seleccionando directamente **✨ Commandes Perso** arriba del todo en el menú desplegable de categorías.
+
+## ¿Para qué sirve el módulo Commandes Perso?
+
+El módulo **Commandes Perso** permite crear comandos personalizados activados mediante el **prefijo del servidor** (`<prefijo><nombre_comando> [argumentos]`) utilizando un editor visual por bloques en el Dashboard Web de Lyxios.
+
+---
+
+## Acceder al editor en el Dashboard
+
+A diferencia de los demás módulos configurados directamente en Discord, la creación y edición de las cadenas de bloques se realiza en la interfaz web dedicada:
+
+<Steps>
+1. Abre `/config` y selecciona **<Sparkles size={14} style={{ marginRight: '4px', verticalAlign: 'middle' }} /> Commandes Perso** en la parte superior del menú.
+2. Haz clic en el botón de enlace <span class="discord-element discord-btn-secondary"><LayoutDashboard size={14} style={{ marginRight: '4px' }} /> Dashboard - Commandes</span> para abrir el editor visual de tu servidor.
+3. Usa <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para volver al menú principal de `/config`.
+</Steps>
+
+---
+
+## Funcionamiento del motor por bloques
+
+### 1. Disparador y argumentos tipados (`trigger_prefix`)
+
+Cada comando se ejecuta cuando un miembro escribe `<prefijo><nombre_comando>` seguido de los argumentos correspondientes. Puedes definir argumentos **obligatorios** (`<arg>`) u **opcionales** (`[arg]`) entre 5 tipos:
+
+* **Texte**: Cadena de texto libre (si es el último argumento, captura todo el resto del mensaje).
+* **Nombre**: Valor numérico entero o decimal.
+* **Membre**: Mención (`@Miembro`), identificador o nombre de un miembro del servidor.
+* **Salon**: Mención (`#canal`), identificador o nombre de un canal visible para el bot.
+* **Rôle**: Mención (`@Rol`), identificador o nombre de un rol del servidor.
+
+### 2. Bloques de Condiciones (`cond_*`)
+
+Si no se cumple una condición, la ejecución se detiene de inmediato y se envía un mensaje personalizable (`else_msg`):
+
+* **`cond_role`**: Exige que el autor posea un rol específico.
+* **`cond_cooldown`**: Impone un tiempo de espera en segundos por miembro para ese comando.
+* **`cond_channel`**: Restringe el uso del comando a un canal específico.
+* **`cond_permission`**: Comprueba que el autor cuente con un permiso concreto de Discord.
+* **`cond_chance`**: Añade una probabilidad de éxito en porcentaje (`0` a `100` %).
+
+### 3. Bloques de Acciones (`act_*`)
+
+Encadena tantas acciones como necesites tras validar las condiciones:
+
+* **Mensajes y Reacciones**:
+  * **`act_send_msg`**: Envía un mensaje de texto (como respuesta o en un canal específico).
+  * **`act_send_embed`**: Envía un embed completo (título, descripción, color, autor, miniatura, imagen, pie de página).
+  * **`act_send_dm`**: Envía un mensaje privado al autor del comando.
+  * **`act_add_reaction`**: Añade una reacción emoji al mensaje que activó el comando.
+  * **`act_random_choice`**: Elige y envía una respuesta al azar de una lista de opciones.
+  * **`act_delete_trigger`**: Elimina el mensaje del usuario que activó el comando.
+  * **`act_wait`**: Pausa la ejecución durante un número de segundos antes de la siguiente acción.
+* **Roles y Perfil** *(objetivo: autor, miembro mencionado o variable)*:
+  * **`act_add_role`**: Asigna un rol.
+  * **`act_remove_role`**: Retira un rol.
+  * **`act_set_nickname`**: Cambia el apodo (limitado a 32 caracteres).
+* **Moderación** *(objetivo: autor, miembro mencionado o variable)*:
+  * **`act_purge`**: Elimina entre `1` y `100` mensajes en el canal actual.
+  * **`act_kick`**: Expulsa al objetivo con una razón personalizable.
+  * **`act_ban`**: Banea al objetivo con borrado opcional de mensajes recientes (`delete_days`).
+  * **`act_timeout`**: Aísla temporalmente al objetivo durante una duración en segundos (`duration`).
+
+<Aside type="caution" title="Permisos y jerarquía de Discord">
+Las acciones de gestión de roles, apodos o moderación requieren que Lyxios cuente con los permisos de Discord correspondientes y que su rol más alto esté situado **por encima** del rol o miembro objetivo.
+</Aside>
+
+---
+
+## Variables dinámicas disponibles
+
+Puedes insertar estas variables en textos, embeds y configuraciones de bloques:
+
+* <Badge text="{user}" variant="note" />: Mención del autor del comando.
+* <Badge text="{username}" variant="note" />: Nombre visible del autor.
+* <Badge text="{args}" variant="note" />: Todos los argumentos escritos tras el comando.
+* <Badge text="{arg.1}" variant="note" />, <Badge text="{arg.2}" variant="note" />…: Argumentos posicionales individuales.
+* <Badge text="{nom_arg}" variant="note" /> / <Badge text="{nom_arg.name}" variant="note" />: Valor (mención o texto) y nombre legible de un argumento tipado declarado en el disparador.
+* <Badge text="{random}" variant="note" />: Número aleatorio entre `1` y `100`.
+* <Badge text="{now}" variant="note" />: Marca de tiempo actual de Discord.
+* <Badge text="{server}" variant="note" />: Nombre del servidor.
+* <Badge text="{channel}" variant="note" />: Mención del canal donde se ejecuta.

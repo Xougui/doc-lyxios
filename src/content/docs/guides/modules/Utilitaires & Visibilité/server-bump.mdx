@@ -1,0 +1,50 @@
+---
+slug: guides/modules/server-bump
+title: Server Bump
+description: Documentation complète pour configurer votre fiche serveur sur le site de Lyxios et utiliser la commande /bump.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronLeft } from 'lucide-react';
+
+## Où trouver le module Server Bump ?
+
+Vous trouverez le module Server Bump dans la commande `/config` du bot :
+1. En utilisant la commande directe : `/config module:Server Bump`
+2. En effectuant la commande `/config`, puis en sélectionnant la catégorie **Utilitaires & Visibilité** et enfin le module **Server Bump** dans le menu déroulant.
+
+## À quoi sert le module Server Bump ?
+
+Le module **Server Bump** vous permet de référencer et de mettre en avant votre serveur sur le site web officiel de Lyxios (`lyxios.fr/bump`) toutes les **2 heures** grâce à la commande `/bump`.
+
+---
+
+## Configuration du module
+
+Dans le panneau de configuration de Server Bump, configurez la présentation de votre serveur :
+
+<Steps>
+1. **Définir la description** *(obligatoire)* : Cliquez sur <span class="discord-element discord-btn-primary">Description</span> pour rédiger la présentation de votre serveur (jusqu'à `2 000` caractères).
+2. **Configurer l'invitation** *(obligatoire)* : Cliquez sur <span class="discord-element discord-btn-primary">Invitation</span> pour consulter la commande requise, puis exécutez `/invite-bump [channel]` afin que Lyxios génère et enregistre un lien d'invitation permanent (`max_age=0`, `max_uses=0`).
+3. **Ajouter une bannière** *(optionnel)* : Cliquez sur <span class="discord-element discord-btn-secondary">Bannière</span> pour renseigner l'URL `http://` ou `https://` d'une image de bannière. Si aucune bannière personnalisée n'est définie, la bannière Discord du serveur est utilisée par défaut si elle existe.
+4. **Revenir au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir à la catégorie **Utilitaires & Visibilité**.
+</Steps>
+
+<Aside type="caution" title="Validation des bannières et permissions">
+* **Sécurité des bannières** : L'URL fournie doit pointer vers un domaine public (protection anti-SSRF), renvoyer un type MIME d'image valide (`image/*`), passer la vérification du fichier et ne pas dépasser **10 Mo**.
+* **Permission requise pour `/invite-bump`** : Seuls les administrateurs peuvent exécuter `/invite-bump`, et Lyxios doit posséder la permission **Créer une invitation** (`Create Instant Invite`) dans le salon ciblé.
+</Aside>
+
+---
+
+## Commandes slash disponibles
+
+* **`/bump`** : Publie ou actualise la mise en avant de votre serveur sur le site web de Lyxios. Soumis à un cooldown global serveur de **2 heures**. Ne fonctionne pas si la description ou le lien d'invitation manque, ou si le serveur est banni du système de bump.
+* **`/invite-bump [channel]`** : Génère automatiquement une invitation permanente dans le salon indiqué (ou le salon actuel par défaut) et l'enregistre pour le bump.
+
+---
+
+## Configuration via le Dashboard Web
+
+Vous pouvez également modifier la description et l'URL de la bannière de votre serveur depuis le **Dashboard Web** de Lyxios.

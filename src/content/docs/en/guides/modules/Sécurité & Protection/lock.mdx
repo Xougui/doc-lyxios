@@ -1,0 +1,57 @@
+---
+slug: en/guides/modules/lock
+title: Lock
+description: Learn how to quickly lock or unlock channels and manage additional locked roles with Lyxios Lock module.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Lock, LockOpen } from 'lucide-react';
+
+## Where to find the Lock module?
+
+The Lock module is directly accessible in Discord:
+1. Using the direct command: `/config module:Lock`
+2. Running `/config`, selecting the **Security & Protection** category, then choosing **Lock** in the dropdown menu.
+
+## What is the Lock module for?
+
+The **Lock** module complements the `/lock-channel` and `/unlock-channel` commands.
+
+By default, these commands lock or unlock the **Send Messages** permission for `@everyone`. If your server uses specific member roles (such as a *Verified* role) with explicit channel overrides, this module lets you configure up to **25 additional roles** to be locked and unlocked simultaneously.
+
+---
+
+## Module Configuration
+
+From the Lock configuration panel:
+
+<Steps>
+1. **Add roles to lock**: In the <span class="discord-element discord-select">Add a role <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> selector, choose between **1 and 25 additional roles** to include whenever channels are locked or unlocked (`@everyone` is handled automatically and excluded if selected).
+2. **Remove roles**: Once at least one role is configured, a <span class="discord-element discord-select">Remove a role <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> dropdown appears so you can remove one or more roles from the list.
+3. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Security & Protection** category menu.
+</Steps>
+
+---
+
+## Lock Commands & Smart Role Suggestion
+
+Moderators with the **Manage Permissions** permission can run at any time:
+
+* <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Lock size={14} /> `/lock-channel [salon]`</span>: Denies sending messages in the target channel (or current channel by default) for `@everyone` and all roles configured in the Lock module.
+* <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><LockOpen size={14} /> `/unlock-channel [salon]`</span>: Restores sending messages for `@everyone` and configured roles.
+
+### Smart Role Detection
+
+Whenever `/lock-channel` or `/unlock-channel` is used, Lyxios inspects the channel's role overwrites (up to **10 roles** detected, excluding `@everyone`, administrators, managed bot roles, and moderator/mute roles):
+* If it detects roles with an explicit conflicting `Send Messages` overwrite (`True` when locking, `False` when unlocking), it sends you an ephemeral suggestion prompt.
+* You can lock or unlock them right away using the prompt buttons (<span class="discord-element discord-btn-danger">Bloquer</span> / <span class="discord-element discord-btn-success">Débloquer</span>, or <span class="discord-element discord-btn-primary">Valider la sélection</span> / <span class="discord-element discord-btn-danger">Tout bloquer</span> / <span class="discord-element discord-btn-success">Tout débloquer</span> for multiple roles, or <span class="discord-element discord-btn-secondary">Ignorer</span>).
+* Afterward, administrators can click <span class="discord-element discord-btn-primary">Ajouter à la config</span> to permanently add those roles to the Lock module configuration.
+
+<Aside type="caution" title="Required Permissions">
+Lyxios requires the **Manage Permissions** Discord permission in the target channels to edit role overwrites.
+</Aside>
+
+<Aside type="tip" title="Web Dashboard">
+You can also manage the configured lock roles from the [Web Dashboard](https://lyxios.fr).
+</Aside>

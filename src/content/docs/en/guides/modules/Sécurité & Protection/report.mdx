@@ -1,0 +1,62 @@
+---
+slug: en/guides/modules/report
+title: Report
+description: Learn how to let members report messages to moderators with an interactive 30-message HTML context transcript on Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, ChevronLeft } from 'lucide-react';
+
+## Where to find the Report module?
+
+The Report module is directly accessible in Discord:
+1. Using the direct command: `/config module:Report`
+2. Running `/config`, selecting the **Security & Protection** category, then choosing **Report** in the dropdown menu.
+
+## What is the Report module for?
+
+The **Report** module allows your members to discreetly report inappropriate messages to your moderation team.
+
+Whenever a message is reported, Lyxios sends a detailed report embed to your staff channel along with an **interactive HTML transcript of the 30 messages surrounding the reported message** (14 before, the target message, and 15 after, in 24h `Europe/Paris` time).
+
+---
+
+## Module Configuration
+
+From the Report configuration panel:
+
+<Steps>
+1. **Select the report channel**: In <span class="discord-element discord-select">Select report channel... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, pick a text or announcement channel dedicated to your moderation team. Selecting a channel automatically enables the module.
+2. **Enable or disable the module**: Click <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable</span> or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span> to toggle message reporting at any time.
+3. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Security & Protection** category menu.
+</Steps>
+
+---
+
+## Member Usage
+
+Members can report a message in two ways:
+
+1. **Discord Context Menu (recommended)**: **Right-click a message → Apps → `Signaler ce message`** *(this context menu label is fixed in French by Discord app registration)*. A **Report a message** modal opens asking for the **Reason for report** (up to 1000 characters).
+2. **Slash command `/report`**: Run `/report message:<link or ID> raison:<reason>` by passing a Discord message link (or a message ID from the current channel) and the reason directly.
+
+### Report Contents & Safeguards
+
+Every report delivered to your staff channel includes:
+* The **reporter**, **message author**, and **channel** (with IDs).
+* The **reason** provided by the reporter.
+* A preview of the **message content** (up to 1000 characters), a **jump link** to the message, and any **attachments**.
+* An attached `transcript-report-<ID>.html` file containing the **30 surrounding context messages**.
+
+Built-in protections prevent spam:
+* **30-second cooldown** per user between reports on the server.
+* Users cannot report their own messages or messages sent by Lyxios.
+
+<Aside type="caution" title="Required Permissions">
+In the configured report channel, Lyxios must have **Send Messages**, **Embed Links**, and **Attach Files**. It also needs **View Channel** and **Read Message History** in reported channels to generate the HTML transcript.
+</Aside>
+
+<Aside type="tip" title="Web Dashboard">
+You can also toggle the Report module and select the report channel from the [Web Dashboard](https://lyxios.fr).
+</Aside>

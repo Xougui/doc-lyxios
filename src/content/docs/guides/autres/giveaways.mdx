@@ -1,0 +1,63 @@
+---
+slug: guides/autres/giveaways
+title: Giveaways
+description: Organisez et gérez des concours (giveaways) complets avec aperçu interactif, conditions, tirage automatique et reroll.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Globe } from 'lucide-react';
+
+## Présentation du système de Giveaways
+
+Lyxios intègre un gestionnaire complet de **Giveaways** accessible via le groupe de commandes `/giveaway`. Il permet de créer des concours personnalisés avec aperçu avant publication, suivi des participants en temps réel, tirage au sort automatique et relance (`reroll`).
+
+*(Permission requise pour gérer les giveaways : **Gérer le serveur** / `Manage Server`.)*
+
+---
+
+## Créer un Giveaway (`/giveaway create`)
+
+<Steps>
+1. **Lancer la création**
+   Exécutez `/giveaway create` dans le salon où le concours doit être publié. Une fenêtre s'ouvre avec trois champs :
+   * **Durée** : formats supportés `s` (secondes), `m` (minutes), `h` (heures), `d` ou `j` (jours), `w` (semaines), combinables (ex. `10m`, `2h`, `1j`, `1d12h`).
+   * **Nombre de gagnants** : entier supérieur ou égal à `1` (par défaut `1`).
+   * **Lot à gagner** : description du prix (256 caractères max).
+
+2. **Personnaliser dans l'aperçu interactif**
+   Lyxios affiche un aperçu privé du giveaway accompagné de boutons d'édition :
+   * <span class="discord-element discord-btn-primary">Modifier infos</span> : modifie la durée, le nombre de gagnants ou le lot.
+   * <span class="discord-element discord-btn-secondary">Détails</span> : ouvre un formulaire pour personnaliser le **Titre** (défaut `🎉 GIVEAWAY 🎉`), la **Description** et les **Conditions** de participation.
+   * <span class="discord-element discord-btn-success"><Globe size={14} style={{ marginRight: '4px' }} /> Site Web : Oui</span> / <span class="discord-element discord-btn-danger"><Globe size={14} style={{ marginRight: '4px' }} /> Site Web : Non</span> : active ou désactive la mise en avant publique du giveaway sur le site de Lyxios.
+
+3. **Publier ou annuler**
+   Cliquez sur <span class="discord-element discord-btn-success">Envoyer</span> pour publier le giveaway dans le salon, ou sur <span class="discord-element discord-btn-danger">Annuler</span> pour abandonner.
+</Steps>
+
+### Participation des membres
+
+Sous le message publié, les membres disposent de deux boutons :
+* <span class="discord-element discord-btn-primary">🎉 Participer</span> : permet de s'inscrire ou de se désinscrire d'un simple clic (le compteur de participants se met à jour en direct).
+* <span class="discord-element discord-btn-secondary"><Globe size={14} style={{ marginRight: '4px' }} /> Participants</span> : lien vers la liste des participants en ligne.
+
+---
+
+## Gérer les Giveaways en cours et terminés
+
+| Commande | Paramètres | Rôle |
+| :--- | :--- | :--- |
+| `/giveaway list` | — | Affiche tous les giveaways actifs du serveur (lot, salon, date de fin, nombre de participants et ID du message). |
+| `/giveaway end` | `message_id` | Termine immédiatement un giveaway actif et procède au tirage au sort des gagnants. |
+| `/giveaway cancel` | `message_id` | Annule un giveaway en cours sans tirer de gagnant et marque le message comme annulé. |
+| `/giveaway reroll` | `message_id`, `[winners]` | Relance un tirage au sort sur un giveaway déjà terminé (`1` gagnant par défaut). |
+
+<Aside type="caution" title="Reroll dans le même salon">
+La commande `/giveaway reroll` doit être exécutée **dans le même salon** que le message du giveaway d'origine afin que Lyxios puisse retrouver le message et les participants associés.
+</Aside>
+
+<Aside type="note" title="Tirage et nettoyage automatique">
+* Les giveaways arrivés à échéance sont clôturés automatiquement toutes les 10 secondes et les bots sont exclus du tirage.
+* Si un message de giveaway est supprimé manuellement sur Discord, il est automatiquement retiré des concours actifs.
+* Les giveaways terminés sont conservés en base de données pendant **30 jours** (permettant le `/giveaway reroll`) avant d'être purgés.
+</Aside>

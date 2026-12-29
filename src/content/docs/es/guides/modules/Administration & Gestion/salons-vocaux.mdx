@@ -1,0 +1,83 @@
+---
+slug: es/guides/modules/salons-vocaux
+title: Vocaux Temporaires
+description: Descubre cómo configurar y gestionar los canales de voz temporales automáticos en Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Zap, SquarePen, ChevronDown, ChevronLeft, Lock, LockOpen, Users, Crown, UserX } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Vocaux Temporaires?
+
+Puedes encontrar el módulo de canales de voz temporales dentro del comando `/config` del bot:
+1. Usando el comando directo: `/config module:Vocaux Temporaires`
+2. Ejecutando `/config`, seleccionando la categoría **Administration & Gestion** y luego el módulo **Vocaux Temporaires** en el menú desplegable.
+
+También puedes inicializar el sistema rápidamente desde cero mediante el comando slash dedicado `/temp-voc-setup`.
+
+## ¿Para qué sirve el módulo Vocaux Temporaires?
+
+El módulo **Vocaux Temporaires** permite a tus miembros generar al instante su propio canal de voz privado al unirse a un canal de voz principal (el **Hub**).
+En cuanto un miembro entra al Hub, Lyxios crea un nuevo canal de voz personalizado, mueve al miembro a él y le otorga permisos de gestión sobre su sala. Cuando todos los participantes abandonan el canal temporal, este se elimina automáticamente.
+
+---
+
+## Configuración del módulo
+
+En el panel de configuración (`/config module:Vocaux Temporaires`), dispones de los siguientes controles:
+
+<Steps>
+1. **Configuración rápida**: Haz clic en <span class="discord-element discord-btn-success"><Zap size={14} style={{ marginRight: '4px' }} /> Configuration rapide</span> para crear automáticamente una categoría (`Vocaux`) y un canal Hub (`➕ Créer un salon`, con límite de `1` usuario) con los 6 comandos habilitados.
+2. **Formato del nombre**: Haz clic en <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Définir le format du nom</span> para personalizar el nombre de los canales creados (máx. 32 caracteres, `{user}` por defecto).
+3. **Elegir el canal Hub**: En el menú desplegable <span class="discord-element discord-select">📍 Sélectionnez un salon vocal <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona el canal de voz que servirá como Hub. Lyxios ajusta automáticamente su límite de usuarios a `1` (y restablece a `0` el límite del Hub anterior).
+4. **Elegir la categoría de destino**: En el menú desplegable <span class="discord-element discord-select">📁 Sélectionnez une catégorie <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, indica la categoría donde se crearán los canales temporales.
+5. **Gestionar los comandos autorizados**: En el menú de selección múltiple <span class="discord-element discord-select">⚙️ Gérer les commandes <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, activa o desactiva libremente las 6 acciones disponibles para los miembros (`Renommer le salon`, `Verrouiller le salon`, `Déverrouiller le salon`, `Modifier la limite`, `Expulser un membre`, `Réclamer la propriété`).
+6. **Volver al menú**: Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar a la categoría **Administration & Gestion**.
+</Steps>
+
+<Aside type="note" title="Diferencia entre Configuration rapide y /temp-voc-setup">
+El botón **Configuration rapide** dentro de `/config` crea la categoría `Vocaux` y el canal `➕ Créer un salon` con un límite de `1` usuario y puede reutilizarse en cualquier momento.
+El comando `/temp-voc-setup` crea en cambio la categoría `Lyxios Temp Vocals` y el canal `➕ Créer un salon` (sin límite de `1` usuario) y rechaza ejecutarse si ya hay un Hub configurado en el servidor.
+</Aside>
+
+---
+
+## Variable de formato
+
+Al personalizar el formato del nombre de los canales, puedes usar:
+
+* <Badge text="{user}" variant="note" />: Se reemplaza automáticamente por el nombre visible del miembro creador del canal (ej. `Salon de {user}`).
+
+---
+
+## Gestión del canal por los miembros
+
+En cuanto se crea el canal temporal, Lyxios envía un panel de control interactivo al chat de texto del canal de voz y habilita los comandos slash `/vocal` (según los comandos permitidos en la configuración).
+
+### Panel de control interactivo (5 botones)
+
+* <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Renommer le salon</span>: Abre un formulario para renombrar el canal (máx. 32 caracteres).
+* <span class="discord-element discord-btn-secondary"><Lock size={14} style={{ marginRight: '4px' }} /> Verrouiller le salon</span>: Retira el permiso de conexión a `@everyone`.
+* <span class="discord-element discord-btn-secondary"><LockOpen size={14} style={{ marginRight: '4px' }} /> Déverrouiller le salon</span>: Restablece el permiso de conexión a `@everyone`.
+* <span class="discord-element discord-btn-secondary"><Users size={14} style={{ marginRight: '4px' }} /> Modifier la limite</span>: Fija el límite de usuarios entre `0` (ilimitado) y `99`.
+* <span class="discord-element discord-btn-primary"><Crown size={14} style={{ marginRight: '4px' }} /> Réclamer la propriété</span>: Permite a un participante del canal asumir la propiedad si el dueño original salió del canal de voz.
+
+<Aside type="tip" title="Expulsión de un miembro">
+La acción **Expulser un membre** no tiene un botón en el panel interactivo: se utiliza únicamente mediante el comando slash `/vocal kick`.
+</Aside>
+
+### Comandos slash `/vocal` (6 subcomandos)
+
+* **`/vocal rename <nom>`**: Renombra tu canal de voz temporal.
+* **`/vocal lock`**: Bloquea tu canal para otros miembros (`@everyone`).
+* **`/vocal unlock`**: Desbloquea tu canal.
+* **`/vocal limit <nombre>`**: Modifica el límite de plazas (`0` a `99`).
+* **`/vocal kick <membre>`**: <UserX size={14} style={{ marginRight: '4px', verticalAlign: 'middle' }} /> Desconecta a un miembro presente en tu canal de voz temporal.
+* **`/vocal claim`**: Reclama la propiedad del canal si el propietario actual lo ha abandonado.
+
+---
+
+## Configuración desde el Dashboard Web
+
+También puedes modificar el canal Hub, la categoría de destino, el formato del nombre y los comandos autorizados desde el **Dashboard Web** de Lyxios.

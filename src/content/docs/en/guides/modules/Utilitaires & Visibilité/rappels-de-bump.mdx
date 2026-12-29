@@ -2,33 +2,39 @@
 slug: en/guides/modules/rappels-de-bump
 title: Bump Reminders
 description: Documentation to configure and manage Disboard bump reminders.
-lastUpdated: 2026-07-22
+lastUpdated: 2026-12-29
 ---
 
-import { Aside, Badge, Steps } from '@astrojs/starlight/components';
-import { ChevronDown } from 'lucide-react';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, RefreshCw, ChevronDown, ChevronLeft } from 'lucide-react';
 
 ## Where to find the bump reminder module?
 
-Direct command: `/config module:Rappels de Bump`
+You will find the bump reminder module in the bot's `/config` command.
+You can access it in two ways:
+1. Direct command: `/config module:Rappels de bump`
+2. Run `/config`, select the **Utilities & Visibility** category, then choose **Bump Reminders** in the dropdown menu.
 
 ## What is it for?
 
-Monitors Disboard `/bump` commands, sends a thank-you message, and schedules a reminder 2 hours later.
+Monitors Disboard `/bump` commands, sends a thank-you message, and schedules a reminder 2 hours later to notify the server that it can bump again.
 
 ---
 
 ## Module Configuration
 
+In the bump reminder configuration panel, you can customize the following options:
+
 <Steps>
-1. **Enable or Disable**: Use <span class="discord-element discord-btn-success">✔️ Enable</span> or <span class="discord-element discord-btn-danger">✖️ Disable</span>.
-2. **Reminder message**: Click <span class="discord-element discord-btn-primary">Reminder Message</span>.
-3. **Thank you message**: Click <span class="discord-element discord-btn-primary">Thank You Message</span>.
-4. **Color**: Click <span class="discord-element discord-btn-primary">Color</span>.
-5. **Role mention**: Dropdown <span class="discord-element discord-select">Select a role to mention... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>.
-6. **Remove mention**: Click <span class="discord-element discord-btn-secondary">Remove mention</span>.
+1. **Enable or Disable**: Use <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable</span> or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span> to toggle the module.
+2. **Reminder message**: Click <span class="discord-element discord-btn-primary">Reminder Message</span> to customize the text sent 2 hours after a bump.
+3. **Thank you message**: Click <span class="discord-element discord-btn-primary">Thank You Message</span> to customize the immediate confirmation message.
+4. **Color**: Click <span class="discord-element discord-btn-primary">Color</span> to set the embed color in Hex format (e.g., `FF0000`).
+5. **Role mention**: Use the dropdown <span class="discord-element discord-select">Select a role to mention... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> to pick the role pinged on reminder.
+6. **Remove mention**: Click <span class="discord-element discord-btn-secondary">Remove mention</span> if you no longer want to ping any role.
+7. **Refresh or go back**: Click <span class="discord-element discord-btn-secondary"><RefreshCw size={14} /></span> to reload the saved configuration, or <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to **Utilities & Visibility**.
 </Steps>
 
 <Aside type="note" title="Disboard Compatibility">
-Works exclusively with Disboard.
+Works exclusively with the official **Disboard** bot.
 </Aside>

@@ -1,0 +1,60 @@
+---
+slug: en/guides/modules/messages-collants
+title: Sticky Message
+description: Learn how to configure sticky messages with text and rich embeds in Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Power, PowerOff, Save, SquarePen, Trash2 } from 'lucide-react';
+
+## Where to find the Sticky Message module?
+
+You can find the Sticky Message module in the `/config` command of the bot.
+You can access it in two ways:
+1. Using the direct command: `/config module:Messages collants`
+2. Running `/config`, selecting the **Welcome & Messaging** category, and picking **Sticky Message** from the dropdown.
+
+You can also manage this module from the Lyxios Web Dashboard.
+
+## What is the Sticky Message module for?
+
+The **Sticky Message** module automatically keeps a message (plain text and/or a full Discord Embed) pinned at the **very bottom of a text channel**.
+Whenever a non-bot member sends a message in a configured channel, Lyxios deletes the previous sticky message and reposts it below — ideal for channel rules, submission templates, or reminders. Multiple channels can be configured independently on the same server.
+
+---
+
+## Module Configuration
+
+<Steps>
+1. **Select a channel to configure**: In the dropdown menu <span class="discord-element discord-select">Select a channel to configure <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, pick the target text channel.
+2. **Create or edit the message**: Once a channel is selected, click <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Message</span> to open the visual Embed & text builder (`StickyEmbedBuilderView`).
+3. **Enable or disable for this channel**:
+   * If the sticky message is active in the channel, click <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span> to pause it: the currently posted sticky message is deleted from the channel, while your saved message configuration is preserved.
+   * If the channel is disabled and already has a saved message configured, the <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable</span> button appears so you can re-enable and repost it immediately. *(When no message has been set yet for the selected channel, `Enable` is hidden until you configure one via `Message`).*
+4. **Delete the channel configuration**: Click <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Delete</span> to delete the active sticky message from the channel and permanently remove its configuration.
+</Steps>
+
+Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Welcome & Messaging** category.
+
+---
+
+## Visual Sticky Message Editor
+
+Clicking <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Message</span> opens a live preview along with the following editor controls:
+
+* **Infos Principales**: Edit the embed title, description, message content outside the embed (up to 2000 characters), and hex color.
+* **Auteur/Footer**: Set an author name/icon and footer text/icon.
+* **Images**: Set thumbnail and main image URLs.
+* **Timestamp**: Toggle the embed timestamp on or off.
+* **Ajouter Champ** / **Retirer Champ**: Add up to 25 custom fields (with inline option) or remove an existing field.
+* <span class="discord-element discord-btn-success"><Save size={14} style={{ marginRight: '4px' }} /> Sauvegarder</span>: Saves your changes, **automatically enables** the sticky message for this channel, and posts it immediately.
+* <span class="discord-element discord-btn-secondary">Annuler</span>: Closes the editor without saving and returns to the module panel.
+
+<Aside type="note" title="French labels in the sticky embed editor">
+Because `StickyEmbedBuilderView` uses the default builder language, all eight editor buttons (**Infos Principales**, **Auteur/Footer**, **Images**, **Timestamp**, **Ajouter Champ**, **Retirer Champ**, **Sauvegarder**, and **Annuler**) currently display in French even when your server language is set to English.
+</Aside>
+
+<Aside type="caution" title="Required Permissions">
+In every channel using a sticky message, Lyxios requires **View Channel**, **Send Messages**, **Embed Links**, and **Manage Messages** (to delete the previous sticky message before reposting it).
+</Aside>

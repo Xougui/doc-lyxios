@@ -2,12 +2,12 @@
 slug: en/guides/modules/bienvenue
 title: Welcome
 description: All documentation related to the Welcome module.
-lastUpdated: 2026-10-11
+lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps, Badge } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
-import { ChevronDown } from 'lucide-react';
+import { Bell, ChevronDown, ChevronLeft, Image as ImageIcon, Power, PowerOff, Settings, TestTubeDiagonal, Trash2 } from 'lucide-react';
 import welcomeImage from '../../../../../../assets/exemples/welcome.png';
 
 ## Where to find the welcome module?
@@ -15,12 +15,14 @@ import welcomeImage from '../../../../../../assets/exemples/welcome.png';
 You will find the welcome module in the `/config` command of the bot.
 You can access it in two ways:
 1. Direct command: `/config module:Bienvenue`
-2. Run `/config`, select the **Reception & Messaging** category, and choose the **Welcome** module in the dropdown.
+2. Run `/config`, select the **Welcome & Messaging** category, and choose the **Welcome** module in the dropdown.
+
+You can also adjust the settings of this module from the Lyxios Web Dashboard.
 
 ## What is the welcome module for?
 
 The welcome module warmly greets new members by sending a customized message whenever a user joins your server.
-You can configure messages to post in a dedicated channel, format text using dynamic variables, and attach a generated banner card with a custom background image.
+You can configure messages to post in a dedicated channel, format text using dynamic variables, toggle whether the new member is pinged above the embed, and attach a generated banner card with a custom background image.
 
 ---
 
@@ -29,15 +31,18 @@ You can configure messages to post in a dedicated channel, format text using dyn
 Once in the welcome configuration panel, configure your settings using these steps:
 
 <Steps>
-1. **Enable or disable the module**: Use <span class="discord-element discord-btn-success">✔️ Enable</span> or <span class="discord-element discord-btn-danger">✖️ Disable</span> to toggle module state.
-2. **Welcome channel**: In the dropdown menu <span class="discord-element discord-select">Configure welcome channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select the text channel where greetings will be sent. *(Note: You must set a channel before editing the message).*
-3. **Welcome message**: Click <span class="discord-element discord-btn-success">🛠️ Message</span> to write your welcome text. You can include dynamic variables (see [the section below](#available-variables)).
-4. **Background image**: Click <span class="discord-element discord-btn-primary">🖼️ Image</span> to provide an image URL used as background for the welcome card. Use <span class="discord-element discord-btn-secondary">🗑️ Remove image</span> to remove it.
-5. **Ghost Ping (Optional)**: In <span class="discord-element discord-select">Configure ghost ping channels (5 max) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select up to 5 channels where the new member will be ghost-pinged (mentioned and instantly deleted). This brings immediate attention to rules or announcements without cluttering the chat.
+1. **Enable or disable the module**: Use <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Enable</span> or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span> to toggle the module state.
+2. **Welcome channel**: In the dropdown menu <span class="discord-element discord-select">Configure welcome channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select the text channel where greetings will be sent. *(Note: Selecting a channel automatically enables the module. If you click `Message` before setting a channel, Lyxios falls back to the server's system channel if configured, otherwise it asks you to configure a welcome channel first).*
+3. **Welcome message**: Click <span class="discord-element discord-btn-secondary"><Settings size={14} style={{ marginRight: '4px' }} /> Message</span> to write your welcome text (up to 1500 characters). You can include dynamic variables (see [the section below](#available-variables)).
+4. **Mention member**: Click <span class="discord-element discord-btn-success"><Bell size={14} style={{ marginRight: '4px' }} /> Mention</span> (green when enabled, red when disabled) to choose whether Lyxios pings the new member above the welcome embed upon joining (enabled by default).
+5. **Background image**: Click <span class="discord-element discord-btn-primary"><ImageIcon size={14} style={{ marginRight: '4px' }} /> Image</span> to provide an image URL used as background for the welcome card. Use <span class="discord-element discord-btn-secondary"><Trash2 size={14} style={{ marginRight: '4px' }} /> Remove image</span> to remove it.
+6. **Ghost Ping (Optional)**: In <span class="discord-element discord-select">Configure ghost ping channels (5 max) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, select up to 5 channels where the new member will be ghost-pinged (mentioned and automatically deleted after about 2 seconds). This brings immediate attention to rules or announcements without cluttering the chat.
 </Steps>
 
+Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Welcome & Messaging** category.
+
 <Aside type="tip" title="Test your setup!">
-Preview your layout with the <span class="discord-element discord-btn-primary">🧪 Test</span> button. The bot will simulate a join event and send a private preview of the message, banner, and ghost ping.
+You can verify your configuration with the <span class="discord-element discord-btn-primary"><TestTubeDiagonal size={14} style={{ marginRight: '4px' }} /> Test</span> button. The bot will simulate your join event and actually send the welcome message and ghost pings **into the configured channels**; only the confirmation message (`Test welcome message and ghost ping sent!`) is ephemeral (visible only to you).
 </Aside>
 
 ---
@@ -69,9 +74,9 @@ To guarantee crisp and legible results regardless of the uploaded background, th
 * **Readability Enhancements**: A subtle Gaussian blur and dark overlay are applied to highlight foreground text.
 * **Avatar Integration**: The member's profile picture is rendered inside a circular frame with a border matching the dominant color of your background.
 * **Intelligent Text Contrast**: The bot calculates background brightness to switch between white or black typography for maximum readability.
-* **Information Overlay**: Banners feature the "WELCOME" headline, member username, divider accent, and join rank (e.g., "You are the 150th member.").
+* **Information Overlay**: Banners feature the "WELCOME" headline (or "BIENVENUE" depending on server language), member username, divider accent, and join rank (e.g., "You are the 150ᵗʰ member.").
 
-If the image URL becomes unreachable, the bot falls back automatically to a standard Discord Embed using the bot's theme color without crashing.
+If the image URL becomes unreachable, the bot falls back automatically to a standard Discord Embed using the server's theme color without crashing.
 
 ### Example Welcome Card
 <Image src={welcomeImage} alt="Welcome module banner preview" />

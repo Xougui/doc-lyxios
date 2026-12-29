@@ -1,0 +1,58 @@
+---
+slug: es/guides/modules/anti-bot
+title: Anti-Bot
+description: Descubre cómo proteger tu servidor contra la adición de bots no autorizados con el módulo Anti-Bot de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, ChevronLeft, Lock, Shield, Crown } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Anti-Bot?
+
+El módulo Anti-Bot está disponible directamente desde Discord:
+1. Usando el comando directo: `/config module:Anti-Bot`
+2. Ejecutando `/config`, seleccionando la categoría **Sécurité & Protection** y eligiendo **Anti-Bot** en el menú desplegable.
+
+<Aside type="caution" title="Acceso exclusivo del propietario del servidor">
+Por motivos críticos de seguridad, **solo el propietario del servidor** (`Owner`) puede abrir y modificar la configuración de Anti-Bot. Ni siquiera los administradores tienen acceso.
+</Aside>
+
+## ¿Para qué sirve el módulo Anti-Bot?
+
+El módulo **Anti-Bot** protege tu servidor contra la entrada de bots maliciosos o no autorizados (por ejemplo, si la cuenta de un administrador resulta comprometida).
+
+Cuando un bot se une al servidor, Lyxios consulta los registros de auditoría de Discord para verificar quién lo invitó y lo expulsa de inmediato si no cumple con el modo de protección configurado.
+
+---
+
+## Configuración del módulo
+
+Desde el panel de configuración (exclusivo para el propietario):
+
+<Steps>
+1. **Elegir el modo de protección**: En el menú desplegable <span class="discord-element discord-select">Choisir le mode de protection <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona uno de los tres modos:
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Lock size={14} /> **Strict (Aucun bot)**</span>: Expulsa automáticamente a **todos** los bots añadidos al servidor, sin excepciones.
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Shield size={14} /> **Admin (Admins uniquement)**</span> *(por defecto)*: Solo permite bots añadidos por un miembro con permiso de **Administrador**.
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Crown size={14} /> **Owner (Propriétaire uniquement)**</span>: Solo permite bots añadidos por el **propietario del servidor**.
+2. **Activar o desactivar el módulo**: Haz clic en <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> para activar la protección, o en <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> para desactivarla.
+3. **Volver al menú**: Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar al menú de la categoría **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Funcionamiento y seguridad (Fail-Closed)
+
+En los modos **Admin** y **Owner**, los registros de auditoría de Discord pueden tardar un instante en actualizarse:
+* Lyxios realiza hasta **3 intentos separados por 1 segundo** para localizar la entrada `bot_add` correspondiente en el registro de auditoría.
+* **Seguridad Fail-Closed**: Si la entrada no se encuentra tras 3 intentos, el bot añadido es **expulsado por precaución**.
+
+<Aside type="caution" title="Permisos necesarios">
+Para que Anti-Bot funcione correctamente:
+- Lyxios debe contar con los permisos **Expulsar miembros** (`Kick Members`) y **Ver el registro de auditoría** (`View Audit Log`).
+- El rol de Lyxios debe estar situado **por encima** del rol integrado de los bots que deban ser expulsados.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+Como propietario del servidor, también puedes consultar esta configuración desde el [Dashboard Web](https://lyxios.fr).
+</Aside>

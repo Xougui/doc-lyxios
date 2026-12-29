@@ -1,55 +1,60 @@
-# Récapitulatif des Modules Lyxios à Documenter
+# Récapitulatif des Modules et Fonctionnalités Lyxios
 
-Ce document centralise l'état d'avancement de la documentation des modules du bot Lyxios (commande `/config` et Dashboard).
-
----
-
-## 1. Modules Déjà Documentés (8)
-
-- **Administration & Système**
-  - Compteur de membres : `guides/modules/Administration & Système/compteur-de-membres.mdx`
-  - Logs : `guides/modules/Administration & Système/logs.mdx`
-  - Tickets : `guides/modules/Administration & Système/tickets.mdx`
-- **Communauté & Fun**
-  - Auto-Role : `guides/modules/Communauté & Fun/auto-role.mdx`
-  - Bienvenue : `guides/modules/Communauté & Fun/bienvenue.mdx`
-- **Sécurité & Modération**
-  - Captcha : `guides/modules/Sécurité & Modération/captcha.mdx`
-- **Utilitaires & Boost**
-  - Rappels de bump : `guides/modules/Utilitaires & Boost/rappels-de-bump.mdx`
-  - Salons vocaux : `guides/modules/Utilitaires & Boost/salons-vocaux.mdx`
+Ce document centralise l'état de la documentation des modules `/config`, de la Configuration Générale et des fonctionnalités autonomes du bot Lyxios (synchronisé en **FR**, **EN** et **ES**).
 
 ---
 
-## 2. Modules Restants à Documenter (16)
+## 1. Modules `/config` Documentés (25 / 25)
 
-### 🛡️ Sécurité & Modération (`cat_security`)
-- [ ] **Anti-Bot**
-- [ ] **Anti-Liens**
-- [ ] **Anti-Scam**
-- [ ] **Anti-Spam**
-- [x] **Blacklist Kick**
-- [ ] **Lock**
-- [ ] **Raid Mode**
-- [ ] **Report / Signalements**
+### ✨ Racine `/config` (1)
+- [x] **Commandes Perso** *(accès racine `/config`)* : `guides/modules/commandes-perso.mdx`
 
-### 💬 Accueil & Messagerie (`cat_messaging`)
-- [ ] **Départ (Goodbye)**
-- [ ] **Confession**
-- [ ] **Messages collants (Sticky)**
-- [ ] **Phare de l'Entraide**
+### 🚨 Sécurité & Protection (`cat_security` — 8)
+- [x] **Anti-Bot** : `guides/modules/Sécurité & Protection/anti-bot.mdx`
+- [x] **Anti-Liens** : `guides/modules/Sécurité & Protection/anti-liens.mdx`
+- [x] **Anti-Scam** : `guides/modules/Sécurité & Protection/anti-scam.mdx`
+- [x] **Anti-Spam** : `guides/modules/Sécurité & Protection/anti-spam.mdx`
+- [x] **Blacklist Kick** : `guides/modules/Sécurité & Protection/blacklist-kick.mdx`
+- [x] **Captcha** : `guides/modules/Sécurité & Protection/captcha.mdx`
+- [x] **Lock** : `guides/modules/Sécurité & Protection/lock.mdx`
+- [x] **Report** : `guides/modules/Sécurité & Protection/report.mdx`
 
-### 🏆 Engagement & Récompenses (`cat_engagement`)
-- [ ] **Économie de serveur**
-- [ ] **Starboard**
+### 🌿 Accueil & Messagerie (`cat_messaging` — 5)
+- [x] **Bienvenue** : `guides/modules/Accueil & Messagerie/bienvenue.mdx`
+- [x] **Confession** : `guides/modules/Accueil & Messagerie/confession.mdx`
+- [x] **Départ** : `guides/modules/Accueil & Messagerie/depart.mdx`
+- [x] **Messages collants** : `guides/modules/Accueil & Messagerie/messages-collants.mdx`
+- [x] **Phare de l'Entraide** : `guides/modules/Accueil & Messagerie/phare-de-entraide.mdx`
 
-### ⚙️ Administration & Gestion (`cat_admin`)
-- [x] **Effectif (Staff)**
-- [ ] **Commandes Perso (Custom Commands)**
+### 🎁 Engagement & Récompenses (`cat_engagement` — 3)
+- [x] **Auto Role** : `guides/modules/Engagement & Récompenses/auto-role.mdx`
+- [x] **Économie** : `guides/modules/Engagement & Récompenses/economie.mdx`
+- [x] **Starboard** : `guides/modules/Engagement & Récompenses/starboard.mdx`
 
-### 🛠️ Utilitaires & Visibilité (`cat_utils`)
-- [ ] **Séparateurs**
-- [ ] **Server Bump**
+### 📊 Administration & Gestion (`cat_admin` — 5)
+- [x] **Compteur de membres** : `guides/modules/Administration & Gestion/compteur-de-membres.mdx`
+- [x] **Effectif** : `guides/modules/Administration & Gestion/effectif.mdx`
+- [x] **Logs** : `guides/modules/Administration & Gestion/logs.mdx`
+- [x] **Tickets** : `guides/modules/Administration & Gestion/tickets.mdx`
+- [x] **Vocaux Temporaires** : `guides/modules/Administration & Gestion/salons-vocaux.mdx`
+
+### 🚀 Utilitaires & Visibilité (`cat_utils` — 3)
+- [x] **Rappels de bump** : `guides/modules/Utilitaires & Visibilité/rappels-de-bump.mdx`
+- [x] **Séparateurs** : `guides/modules/Utilitaires & Visibilité/separateurs.mdx`
+- [x] **Server Bump** : `guides/modules/Utilitaires & Visibilité/server-bump.mdx`
+
+---
+
+## 2. Configuration Générale & Fonctionnalités Autonomes (`guides/autres/`)
+
+- [x] **Configuration Générale & Reset** (`/config` → `Configuration Générale`, `/config module:Général`, `/reset_data`) : `guides/autres/configuration-generale.mdx`
+- [x] **Raid Mode** (`/raidmode`) : `guides/autres/raid-mode.mdx`
+- [x] **Giveaways** (`/giveaway`) : `guides/autres/giveaways.mdx`
+- [x] **Audit de Sécurité** (`/check-security`) : `guides/autres/check-security.mdx`
+- [x] **Luckyblocks & Profil** (`/daily`, `/luckyblocks`, `/luckyblock`, `/profil`) : `guides/autres/luckyblocks.mdx`
+- [x] **Configuration Utilisateur** (`/config-user`) : `guides/autres/config-user.mdx`
+- [x] **Recrutement** : `guides/autres/recrutement.mdx`
+- [x] **Surveillance** : `guides/autres/surveillance.mdx`
 
 ---
 

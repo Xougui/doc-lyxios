@@ -1,0 +1,63 @@
+---
+slug: es/guides/modules/confession
+title: Confession
+description: Descubre cómo configurar y usar el sistema de confesiones anónimas en Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps, Badge } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Flag, Hourglass, PowerOff, Send, SquarePen } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Confession?
+
+Puedes encontrar el módulo Confession en el comando `/config` del bot.
+Puedes acceder de dos formas distintas:
+1. Usando el comando directo: `/config module:Confession`
+2. Ejecutando `/config`, seleccionando la categoría **Accueil & Messagerie** y eligiendo el módulo **Confession** en el menú desplegable.
+
+También puedes ajustar este módulo desde el Dashboard Web de Lyxios.
+
+## ¿Para qué sirve el módulo Confession?
+
+El módulo **Confession** permite a los miembros de tu servidor publicar mensajes y/o imágenes de forma **anónima** en un canal dedicado.
+Cada confesión publicada recibe un número secuencial (`Confession n°X`), un color aleatorio y crea automáticamente un hilo de conversación (`Discussion Confession n°X`) para que la comunidad pueda responder.
+
+---
+
+## Configuración del módulo
+
+Desde el panel de configuración del módulo, puedes gestionar el canal de publicación y las restricciones anti-abuso:
+
+<Steps>
+1. **Seleccionar el canal de confesión**: En el menú desplegable <span class="discord-element discord-select">Sélectionnez un salon pour activer <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (que pasa a ser <span class="discord-element discord-select">Changer le salon de confession <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> cuando está activo), elige el canal de texto donde se publicarán las confesiones. Seleccionar un canal activa inmediatamente el módulo.
+2. **Definir los caracteres mínimos**: Haz clic en <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Caractères minimum</span> para abrir el formulario `Configuration des caractères` y establecer un mínimo entre `0` y `100` caracteres (por defecto `5`). *(Nota: los caracteres Markdown `_*~|\`` se eliminan antes de contar para evitar eludir el límite, y este mínimo se ignora si se adjunta una imagen).*
+3. **Configurar el cooldown**: Haz clic en <span class="discord-element discord-btn-primary"><Hourglass size={14} style={{ marginRight: '4px' }} /> Cooldown (min)</span> para abrir el formulario `Configuration du cooldown` e indicar el tiempo de espera entre confesiones por usuario, de `0` a `1440` minutos (por defecto `10` min; `0` desactiva el cooldown).
+4. **Desactivar el módulo**: Si deseas suspender las confesiones, haz clic en <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span>.
+</Steps>
+
+Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para volver a la categoría **Accueil & Messagerie**.
+
+---
+
+## Publicar una confesión
+
+Una vez activado el módulo, los miembros tienen dos formas de enviar una confesión anónima (hasta **2000 caracteres** y/o una imagen adjunta):
+
+* **Mediante comando slash**: `/confession [confession] [image]` (debe proporcionarse al menos un texto o una imagen).
+* **Mediante el botón rápido**: Debajo de la última confesión publicada, haz clic en <span class="discord-element discord-btn-primary"><Send size={14} style={{ marginRight: '4px' }} /> Confesser</span>. Este botón comprueba el cooldown antes de abrir el formulario `Écrire une confession`, donde puedes escribir el texto y adjuntar una imagen opcional (`Ajouter une image (Optionnel)`). El botón `Confesser` se mantiene automáticamente solo en la confesión más reciente del canal.
+
+---
+
+## Moderación, Reportes y Privacidad
+
+<Aside type="note" title="Reportes y retención de 7 días">
+Para proteger el servidor en caso de abuso o contenido inapropiado, el identificador del autor de una confesión se guarda temporalmente en la base de datos durante **7 días** y se **elimina automáticamente** pasado ese plazo.
+
+Cualquier miembro puede reportar una confesión de dos maneras:
+1. Haciendo clic en el botón <span class="discord-element discord-btn-secondary"><Flag size={14} style={{ marginRight: '4px' }} /> Signaler</span> debajo de la confesión.
+2. Haciendo **clic derecho sobre el mensaje → Aplicaciones → `Signaler la confession`**.
+</Aside>
+
+<Aside type="caution" title="Permisos requeridos">
+Asegúrate de que Lyxios tenga los permisos **Ver canal**, **Enviar mensajes**, **Insertar enlaces** y **Crear hilos públicos** (`Create Public Threads`) en el canal de confesiones para publicar los embeds y abrir los hilos de discusión automáticamente.
+</Aside>

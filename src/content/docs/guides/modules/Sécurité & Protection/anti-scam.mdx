@@ -1,0 +1,59 @@
+---
+slug: guides/modules/anti-scam
+title: Anti-Scam
+description: Découvrez comment piéger et sanctionner instantanément les comptes compromis et spambots avec le salon piège Anti-Scam de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, Plus, Link, ChevronLeft, Shield, Gavel } from 'lucide-react';
+
+## Où trouver le module Anti-Scam ?
+
+Le module Anti-Scam est accessible directement dans l'interface Discord :
+1. En utilisant la commande directe : `/config module:Anti-Scam`
+2. En exécutant `/config`, en sélectionnant la catégorie **Sécurité & Protection**, puis en choisissant le module **Anti-Scam** dans le menu déroulant.
+
+## À quoi sert le module Anti-Scam ?
+
+Le module **Anti-Scam** protège votre serveur contre les bots de spam, les messages d'arnaque (liens de phishing, faux cadeaux Nitro, etc.) et les comptes piratés grâce à un **salon piège (honeypot)**.
+
+Les spambots et comptes compromis automatisés envoient généralement leurs messages aveuglément dans tous les salons où l'écriture est autorisée, sans lire le nom ni l'avertissement du salon. Dès qu'un membre écrit dans le salon piège, Lyxios supprime le message et applique immédiatement la sanction configurée.
+
+---
+
+## Configuration du module
+
+Depuis le panneau de configuration de l'Anti-Scam :
+
+<Steps>
+1. **Définir le salon piège** : Vous disposez de deux options :
+   * Sélectionner un salon textuel existant dans le menu <span class="discord-element discord-select">Sélectionner le salon Anti-Scam <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>.
+   * Ou cliquer sur <span class="discord-element discord-btn-secondary"><Plus size={14} style={{ marginRight: '4px' }} /> Créer un salon</span> pour que Lyxios crée automatiquement le salon `#⛔auto-ban⛔` avec les permissions adaptées (visible et accessible en écriture par `@everyone`).
+   Dans les deux cas, Lyxios publie automatiquement un **embed d'avertissement strict** adapté au mode de punition choisi.
+2. **Choisir le mode de punition** : Dans le sélecteur <span class="discord-element discord-select">Choisir le mode de punition <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choisissez entre :
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Shield size={14} /> **Soft (Mute + Suppr messages -30min)**</span> : Supprime le message, applique un **timeout de 24 heures** et purge tous les messages envoyés par le membre au cours des **30 dernières minutes** sur l'ensemble du serveur.
+   * <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Gavel size={14} style={{ marginRight: '2px' }} /> **Hard (Ban définitif + Suppr messages)**</span> *(par défaut)* : Supprime le message et **bannit définitivement** le membre tout en supprimant ses messages des dernières **24 heures**.
+3. **Définir un lien d'appel (optionnel)** : Cliquez sur <span class="discord-element discord-btn-primary"><Link size={14} style={{ marginRight: '4px' }} /> Définir le lien d'appel</span> pour renseigner une invitation Discord ou un formulaire externe. Ce lien s'affiche dans l'embed d'avertissement du salon piège afin qu'un utilisateur légitime piraté puisse vous contacter après avoir récupéré son compte.
+4. **Activer ou désactiver le module** : Cliquez sur <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer</span> pour activer la surveillance du salon piège, ou sur <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver</span> pour la suspendre.
+5. **Retourner au menu** : Cliquez sur <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> pour revenir à la catégorie **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Exemptions et bonnes pratiques
+
+* **Administrateurs et bots immunisés** : Les membres possédant la permission **Administrateur** ainsi que les bots ne déclenchent pas la sanction dans le salon piège.
+* **Visibilité et écriture indispensables** : Assurez-vous que les membres ordinaires disposent bien des permissions **Voir le salon** et **Envoyer des messages** dans ce salon, sinon le piège ne pourra pas intercepter les spambots.
+* **Mise à jour automatique de l'embed** : Chaque changement de salon, de mode de punition ou de lien d'appel met automatiquement à jour l'embed d'avertissement.
+
+<Aside type="caution" title="Permissions requises">
+Pour fonctionner pleinement, Lyxios doit disposer des permissions :
+- **Bannir des membres** (`Ban Members`) pour le mode **Hard**, ou **Exclure temporairement des membres** (`Moderate Members`) pour le mode **Soft**.
+- **Gérer les messages** (`Manage Messages`) et **Gérer les salons** (`Manage Channels` pour la création automatique du salon).
+- Un rôle positionné **au-dessus** des membres susceptibles d'être sanctionnés.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+Vous pouvez également configurer le salon Anti-Scam, le mode de punition et le lien d'appel depuis le [Dashboard Web](https://lyxios.fr).
+</Aside>

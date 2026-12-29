@@ -1,0 +1,63 @@
+---
+slug: es/guides/autres/giveaways
+title: Giveaways
+description: Organiza y gestiona sorteos (giveaways) completos con vista previa interactiva, condiciones, sorteo automático y reroll.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Globe } from 'lucide-react';
+
+## Descripción del sistema de Giveaways
+
+Lyxios incluye un gestor completo de **Giveaways** accesible mediante el grupo de comandos `/giveaway`. Permite crear sorteos personalizados con vista previa antes de publicarlos, seguimiento de participantes en tiempo real, sorteo automático y repetición de sorteo (`reroll`).
+
+*(Permiso requerido para gestionar los giveaways: **Gestionar servidor** / `Manage Guild`.)*
+
+---
+
+## Crear un Giveaway (`/giveaway create`)
+
+<Steps>
+1. **Iniciar la creación**
+   Ejecuta `/giveaway create` en el canal donde quieras publicar el sorteo. Se abrirá un formulario con tres campos:
+   * **Durée**: formatos admitidos `s` (segundos), `m` (minutos), `h` (horas), `d` o `j` (días), `w` (semanas), combinables entre sí (ej. `10m`, `2h`, `1j`, `1d12h`).
+   * **Nombre de gagnants**: número entero mayor o igual a `1` (por defecto `1`).
+   * **Lot à gagner**: descripción del premio (máx. 256 caracteres).
+
+2. **Personalizar en la vista previa interactiva**
+   Lyxios muestra una vista previa privada del sorteo junto con botones de edición:
+   * <span class="discord-element discord-btn-primary">Modifier infos</span>: modifica la duración, el número de ganadores o el premio.
+   * <span class="discord-element discord-btn-secondary">Détails</span>: abre un formulario para personalizar el **Titre** (por defecto `🎉 GIVEAWAY 🎉`), la **Description** y las **Conditions** de participación.
+   * <span class="discord-element discord-btn-success"><Globe size={14} style={{ marginRight: '4px' }} /> Site Web : Oui</span> / <span class="discord-element discord-btn-danger"><Globe size={14} style={{ marginRight: '4px' }} /> Site Web : Non</span>: activa o desactiva la publicación pública del sorteo en el sitio web de Lyxios.
+
+3. **Publicar o cancelar**
+   Haz clic en <span class="discord-element discord-btn-success">Envoyer</span> para publicar el sorteo en el canal, o en <span class="discord-element discord-btn-danger">Annuler</span> para descartarlo.
+</Steps>
+
+### Participación de los miembros
+
+Debajo del mensaje publicado, los miembros disponen de dos botones:
+* <span class="discord-element discord-btn-primary">🎉 Participer</span>: permite apuntarse o darse de baja con un clic (el contador de participantes se actualiza en vivo).
+* <span class="discord-element discord-btn-secondary"><Globe size={14} style={{ marginRight: '4px' }} /> Participants</span>: enlace a la página web con la lista de participantes.
+
+---
+
+## Gestionar Giveaways activos y finalizados
+
+| Comando | Parámetros | Función |
+| :--- | :--- | :--- |
+| `/giveaway list` | — | Muestra todos los sorteos activos del servidor (premio, canal, fecha de fin, participantes e ID del mensaje). |
+| `/giveaway end` | `message_id` | Finaliza inmediatamente un sorteo activo y elige a los ganadores. |
+| `/giveaway cancel` | `message_id` | Cancela un sorteo activo sin elegir ganador y marca el mensaje como cancelado. |
+| `/giveaway reroll` | `message_id`, `[winners]` | Repite el sorteo en un giveaway ya finalizado (`1` ganador por defecto). |
+
+<Aside type="caution" title="Reroll en el mismo canal">
+El comando `/giveaway reroll` debe ejecutarse **en el mismo canal** que el mensaje original del sorteo para que Lyxios pueda localizar el mensaje y sus participantes.
+</Aside>
+
+<Aside type="note" title="Sorteo y limpieza automática">
+* Los sorteos vencidos se cierran automáticamente cada 10 segundos y las cuentas de bots quedan excluidas del sorteo.
+* Si un mensaje de sorteo se borra manualmente en Discord, se elimina automáticamente de los sorteos activos.
+* Los sorteos finalizados se conservan en la base de datos durante **30 días** (lo que permite usar `/giveaway reroll`) antes de limpiarse automáticamente.
+</Aside>

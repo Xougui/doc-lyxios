@@ -1,0 +1,63 @@
+---
+slug: en/guides/modules/confession
+title: Confession
+description: Learn how to configure and use the anonymous confession system in Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps, Badge } from '@astrojs/starlight/components';
+import { ChevronDown, ChevronLeft, Flag, Hourglass, PowerOff, Send, SquarePen } from 'lucide-react';
+
+## Where to find the Confession module?
+
+You can find the Confession module in the `/config` command of the bot.
+You can access it in two ways:
+1. Using the direct command: `/config module:Confession`
+2. Running `/config`, selecting the **Welcome & Messaging** category, and picking the **Confession** module from the dropdown.
+
+You can also adjust this module from the Lyxios Web Dashboard.
+
+## What is the Confession module for?
+
+The **Confession** module allows your server members to post text messages and/or images **anonymously** in a dedicated channel.
+Each published confession receives a sequential number (`Confession n°X`), a random accent color, and automatically opens a discussion thread (`Discussion Confession n°X`) so members can react and discuss.
+
+---
+
+## Module Configuration
+
+From the Confession configuration panel, you can set the destination channel and anti-spam limits:
+
+<Steps>
+1. **Select the confession channel**: In the dropdown menu <span class="discord-element discord-select">Select a channel to enable <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (which changes to <span class="discord-element discord-select">Change confession channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> once enabled), select the text channel where confessions will be posted. Selecting a channel immediately enables the module.
+2. **Set minimum characters**: Click <span class="discord-element discord-btn-primary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Minimum characters</span> to open the `Characters configuration` modal and enter a value between `0` and `100` (default: `5`). *(Note: Markdown characters `_*~|\`` are stripped before counting to prevent bypassing, and this minimum is waived if an image is attached).*
+3. **Configure cooldown**: Click <span class="discord-element discord-btn-primary"><Hourglass size={14} style={{ marginRight: '4px' }} /> Cooldown (min)</span> to open the `Cooldown configuration` modal and set the wait time per member between `0` and `1440` minutes (default: `10` min; `0` disables the cooldown).
+4. **Disable the module**: To turn off confessions, click <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Disable</span>.
+</Steps>
+
+Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the **Welcome & Messaging** category.
+
+---
+
+## Sending a Confession
+
+Once the module is enabled, members can submit anonymous confessions (up to **2000 characters** and/or an image attachment) in two ways:
+
+* **Via slash command**: `/confession [confession] [image]` (at least text or an image must be provided).
+* **Via the quick button**: Below the most recent confession message, click <span class="discord-element discord-btn-primary"><Send size={14} style={{ marginRight: '4px' }} /> Confesser</span> *(label displayed in French)*. Clicking it checks the user's cooldown before opening the `Write a confession` modal with a text box and an optional image upload field (`Add an image (Optional)`). The write button is automatically kept only on the latest confession in the channel.
+
+---
+
+## Moderation, Reporting & Privacy
+
+<Aside type="note" title="Reporting and 7-day retention">
+To protect your community in case of abuse or harmful content, the author's Discord ID is stored temporarily in the database for **7 days**, after which it is **automatically purged**.
+
+Any member can report a confession in two ways:
+1. By clicking the <span class="discord-element discord-btn-secondary"><Flag size={14} style={{ marginRight: '4px' }} /> Signaler</span> button *(label displayed in French)* below the confession.
+2. Via **Right-click message → Apps → `Signaler la confession`**.
+</Aside>
+
+<Aside type="caution" title="Required Permissions">
+Make sure Lyxios has the **View Channel**, **Send Messages**, **Embed Links**, and **Create Public Threads** permissions in the confession channel so it can post embeds and automatically create discussion threads.
+</Aside>

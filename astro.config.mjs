@@ -131,6 +131,7 @@ export default defineConfig({
 					collapsed: false,
 					items: [
 						{ label: 'Sommaire', translations: { en: 'Overview', es: 'Resumen' }, link: 'guides/modules/' },
+						{ label: 'Commandes Perso', translations: { en: 'Custom Commands', es: 'Commandes Perso' }, link: 'guides/modules/commandes-perso/' },
 						{
 							label: 'Sécurité & Protection',
 							translations: { en: 'Security & Protection', es: 'Seguridad & Protección' },

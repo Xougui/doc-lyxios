@@ -1,0 +1,59 @@
+---
+slug: en/guides/autres/configuration-generale
+title: General Configuration
+description: Customize embed colors, change the bot language, view the status of all your modules, or reset server data.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Settings, Palette, Trash2, ChartNoAxesColumn, ChevronLeft } from 'lucide-react';
+
+## Where to find General Configuration?
+
+General Configuration is accessible directly from the main server configuration menu:
+1. Run `/config`, then click the green <span class="discord-element discord-btn-success"><Settings size={14} style={{ marginRight: '4px' }} /> General Configuration</span> button.
+2. Or use the direct command: `/config module:Général`.
+
+*(Required permission: **Administrator**.)*
+
+---
+
+## Available Options
+
+The `General Configuration` panel centralizes Lyxios' global settings for your server as well as an overview of your modules.
+
+<Steps>
+1. **Customize the embed color**
+   Click <span class="discord-element discord-btn-primary"><Palette size={14} style={{ marginRight: '4px' }} /> Change Color</span> to open a modal and enter a hexadecimal color code (e.g. `#3498db`). By default, Lyxios uses `#376A45`.
+   To revert to the default color at any time, click <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Reset</span>.
+
+2. **Change the server language**
+   By default, the bot language on every new server is **French** (`fr`). Click the <span class="discord-element discord-btn-secondary">🇬🇧 English</span> (or <span class="discord-element discord-btn-secondary">🇫🇷 Français</span>) button to instantly switch all bot menus, embeds, and responses on your server between French and English.
+
+3. **Check module status**
+   Click <span class="discord-element discord-btn-success"><ChartNoAxesColumn size={14} style={{ marginRight: '4px' }} /> Module Status</span> to display a complete summary of the current state (enabled / disabled) of every module grouped by category. Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to General Configuration.
+
+4. **Return to the `/config` menu**
+   Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to return to the main module category selector.
+</Steps>
+
+<Aside type="tip" title="Also available on the Dashboard">
+You can also review and adjust your server's language and main embed color from the Lyxios Web Dashboard.
+</Aside>
+
+---
+
+## Full Server Reset (`/reset_data`)
+
+If you want to start fresh on your server, the `/reset_data` command (restricted to **Administrators**) deletes all configurations stored for the server in Lyxios' database.
+
+To prevent accidental data loss, deletion requires a **two-step confirmation**:
+
+<Steps>
+1. **First step**: Run `/reset_data`, then click <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> Reset Server Data</span> (or click <span class="discord-element discord-btn-secondary">Cancel</span>).
+2. **Second step**: Read the final warning and click <span class="discord-element discord-btn-danger"><Trash2 size={14} style={{ marginRight: '4px' }} /> CONFIRM PERMANENT RESET</span> to execute the deletion.
+</Steps>
+
+<Aside type="danger" title="Irreversible action">
+No backup is kept after confirmation. All module settings (tickets, logs, economy, auto-roles, welcome, security, etc.) will be permanently erased for this server.
+</Aside>

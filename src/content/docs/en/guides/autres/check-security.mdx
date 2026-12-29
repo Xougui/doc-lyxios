@@ -1,0 +1,53 @@
+---
+slug: en/guides/autres/check-security
+title: Security Audit
+description: Audit risky permissions across roles, bots, and recent members on your server with /check-security.
+lastUpdated: 2026-12-29
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What is `/check-security`?
+
+The `/check-security` command runs a **comprehensive security audit** on your Discord server. It inspects global server protection settings and identifies roles, bot integrations, or members holding sensitive permissions.
+
+* **Command**: `/check-security [mode]`
+* **Required permission**: **Administrator**.
+
+<Aside type="caution" title="Report visibility">
+The output of `/check-security` is posted **publicly** in the channel where the command is executed. Run it inside a private staff/admin channel.
+</Aside>
+
+---
+
+## Available Audit Modes
+
+You can scope the audit with the `mode` option:
+
+| Mode | Audited target |
+| :--- | :--- |
+| **Rôles** *(default)* | Inspects all standard roles (excluding bot-managed roles). Inactive roles with 0 members are automatically downgraded to warnings. |
+| **Bots & Intégrations** | Inspects only bot integrations and bot-managed roles to detect excessive permissions. |
+| **Membres (Récents + Dangereux)** | Targets human members who joined **less than 14 days ago** and already hold critical or dangerous permissions. |
+
+---
+
+## Server Summary & Severity Levels
+
+Every audit starts with a summary of your server's global security settings:
+* **Verification Level** for incoming members.
+* **2FA (MFA) Moderation** requirement for moderators.
+* **Explicit Content Filter**.
+* **Total target administrators** detected during the scan.
+
+Findings are organized into three interactive tabs (<span class="discord-element discord-btn-danger">🚨 Dangerous</span>, <span class="discord-element discord-btn-danger">🔴 Critical</span>, <span class="discord-element discord-btn-primary">🟡 Warnings</span>):
+
+| Level | Monitored permissions |
+| :--- | :--- |
+| 🚨 **Dangerous** | `Administrator` |
+| 🔴 **Critical** | `Manage Server`, `Manage Roles`, `Manage Channels`, `Manage Webhooks`, `Ban Members`, `Kick Members`, `Timeout Members`, `Mention @everyone` |
+| 🟡 **Warnings** | `Manage Messages`, `Manage Emojis and Stickers`, `Manage Threads`, `Manage Events`, `Manage Nicknames`, `View Audit Log`, `View Server Insights`, `Mute / Deafen / Move Members (Voice)`, `Create Private / Public Threads` |
+
+<Aside type="tip" title="Best practice">
+Run `/check-security` regularly in **Rôles** mode and **Bots & Intégrations** mode to verify that `@everyone` or third-party bots do not retain unnecessary critical permissions.
+</Aside>

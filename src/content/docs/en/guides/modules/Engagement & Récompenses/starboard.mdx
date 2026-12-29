@@ -1,0 +1,55 @@
+---
+slug: en/guides/modules/starboard
+title: Starboard
+description: Complete guide to configure your server's Starboard and highlight top community messages.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Power, PowerOff, Info, SquarePen, Palette, ChevronDown, ChevronLeft } from 'lucide-react';
+
+## Where to find the Starboard module?
+
+You will find the Starboard module in the bot's `/config` command.
+You can access it in two ways:
+1. Direct command: `/config module:Starboard`
+2. Run `/config`, select the **Engagement & Rewards** category, then choose **Starboard** in the dropdown menu.
+
+## What is the Starboard module for?
+
+The **Starboard** module creates a hall of fame on your server: whenever a message receives enough reactions with the configured emoji, Lyxios automatically reposts it in a dedicated channel along with the star counter and a direct link back to the original message.
+
+---
+
+## Module Configuration
+
+In the Starboard configuration panel, you have access to the following settings:
+
+<Steps>
+1. **Enable or disable the module**: Click <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Module: ON</span> or <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Module: OFF</span> to toggle the Starboard.
+2. **Allow or forbid Self-Star**: Click <span class="discord-element discord-btn-primary"><Info size={14} style={{ marginRight: '4px' }} /> Self-Star: ON</span> or <span class="discord-element discord-btn-secondary"><Info size={14} style={{ marginRight: '4px' }} /> Self-Star: OFF</span> to choose whether message authors can star their own messages (`OFF` by default).
+3. **Edit star threshold**: Click <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Edit Threshold</span> to set the required reaction count between `1` and `50` (default `3`).
+4. **Choose reaction emoji**: Click <span class="discord-element discord-btn-secondary"><Palette size={14} style={{ marginRight: '4px' }} /> Edit Emoji</span> to set a standard emoji (e.g. `⭐`) or a custom emoji accessible by the bot.
+5. **Select the Starboard channel**: In the dropdown <span class="discord-element discord-select">Select Starboard Channel <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, choose the text or announcement channel where highlighted messages will be sent.
+6. **Exclude channels**: In the dropdown <span class="discord-element discord-select">Select Ignored Channels <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, pick up to 15 channels (text, announcement, or voice) to ignore.
+7. **Return to menu**: Click <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Back</span> to go back to **Engagement & Rewards**.
+</Steps>
+
+---
+
+## Automatic Updates & Behavior
+
+* **Live star count**: Whenever a reaction is added or removed, the counter in the Starboard channel updates automatically.
+* **Built-in filters**: Bot reactions, reactions inside the Starboard channel itself, and messages in ignored channels are ignored.
+* **Deletion sync**: If the star count drops back to `0` or if the original message is deleted, the corresponding Starboard post is automatically removed.
+* **Media & jump link**: Lyxios attaches the first image (from attachments or embeds) of the original message and includes a **Jump to message** link.
+
+<Aside type="caution" title="Required Permissions">
+In the configured Starboard channel, the bot must have **Send Messages** and **Embed Links** permissions, as well as permission to view channels and read message history in monitored channels.
+</Aside>
+
+---
+
+## Web Dashboard Configuration
+
+You can also configure the Starboard channel, star threshold, emoji, Self-Star option, and ignored channels from the Lyxios **Web Dashboard**.

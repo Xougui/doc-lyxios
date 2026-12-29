@@ -1,0 +1,54 @@
+---
+slug: es/guides/modules/anti-spam
+title: Anti-Spam
+description: Descubre cómo detectar y eliminar automáticamente las oleadas de mensajes repetitivos con el módulo Anti-Spam de Lyxios.
+lastUpdated: 2026-12-29
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Power, PowerOff, SquarePen, Scale, ChevronLeft } from 'lucide-react';
+
+## ¿Dónde encontrar el módulo Anti-Spam?
+
+El módulo Anti-Spam está disponible directamente desde Discord:
+1. Usando el comando directo: `/config module:Anti-Spam`
+2. Ejecutando `/config`, seleccionando la categoría **Sécurité & Protection** y eligiendo **Anti-Spam** en el menú desplegable.
+
+## ¿Para qué sirve el módulo Anti-Spam?
+
+El módulo **Anti-Spam** protege tus canales contra el envío masivo y rápido de mensajes (flood) supervisando la frecuencia de mensajes de cada miembro.
+
+En cuanto un usuario supera el umbral de tolerancia configurado dentro de la ventana de tiempo indicada, Lyxios elimina en lote los mensajes implicados y envía una advertencia temporal.
+
+---
+
+## Configuración del módulo
+
+Desde el panel de configuración de Anti-Spam:
+
+<Steps>
+1. **Activar o desactivar el módulo**: Haz clic en <span class="discord-element discord-btn-success"><Power size={14} style={{ marginRight: '4px' }} /> Activer le module</span> para iniciar la detección, o en <span class="discord-element discord-btn-danger"><PowerOff size={14} style={{ marginRight: '4px' }} /> Désactiver le module</span> para pausarla.
+2. **Ajustar la tolerancia**: Haz clic en <span class="discord-element discord-btn-secondary"><Scale size={14} style={{ marginRight: '4px' }} /> Tolérance</span> para abrir la ventana **Modifier la tolérance** y definir dos números enteros positivos:
+   * **Nombre de messages** *(por defecto: `5`)*: cantidad máxima de mensajes permitidos antes de actuar.
+   * **Temps (en secondes)** *(por defecto: `5`)*: duración de la ventana de análisis.
+3. **Personalizar el mensaje de advertencia**: Haz clic en <span class="discord-element discord-btn-secondary"><SquarePen size={14} style={{ marginRight: '4px' }} /> Modifier le message</span> para definir un aviso personalizado (admite `{user}` para mencionar al autor). Déjalo vacío para usar el mensaje por defecto.
+4. **Ignorar roles**: En <span class="discord-element discord-select">Gérer les rôles ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona hasta **25 roles** exentos del control Anti-Spam.
+5. **Ignorar canales o categorías**: En <span class="discord-element discord-select">Gérer les salons/catégories ignorés <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span>, selecciona hasta **25 canales** (texto, anuncios, foros) o **categorías** excluidos del filtro.
+6. **Volver al menú**: Haz clic en <span class="discord-element discord-btn-secondary"><ChevronLeft size={14} style={{ marginRight: '4px' }} /> Retour</span> para regresar al menú de la categoría **Sécurité & Protection**.
+</Steps>
+
+---
+
+## Funcionamiento y exenciones
+
+* **Borrado en lote**: Cuando un miembro supera el límite de mensajes dentro de la ventana temporal, Lyxios elimina en lote (`bulk delete`) todos los mensajes enviados durante ese intervalo.
+* **Aviso sin saturación**: La advertencia pública se borra automáticamente tras **5 segundos**, aplicando un enfriamiento interno (`max(10, segundos × 2)` segundos) para evitar que el propio bot genere spam.
+* **Inmunidad de administradores**: Los miembros con permiso de **Administrador** (así como los bots) son siempre ignorados por Anti-Spam.
+
+<Aside type="caution" title="Permisos necesarios">
+Lyxios debe contar con el permiso **Gestionar mensajes** (`Manage Messages`) en los canales supervisados para eliminar los mensajes de spam en lote.
+</Aside>
+
+<Aside type="tip" title="Dashboard Web">
+También puedes configurar la tolerancia y las exenciones de Anti-Spam desde el [Dashboard Web](https://lyxios.fr).
+</Aside>
