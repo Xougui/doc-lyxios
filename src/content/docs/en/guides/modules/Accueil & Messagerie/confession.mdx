@@ -6,7 +6,9 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps, Badge } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { ChevronDown, ChevronLeft, Flag, Hourglass, PowerOff, Send, SquarePen } from 'lucide-react';
+import confessionEmbed from '../../../../../../assets/exemples/confession_embed.jpg';
 
 ## Where to find the Confession module?
 
@@ -21,6 +23,8 @@ You can also adjust this module from the Lyxios Web Dashboard.
 
 The **Confession** module allows your server members to post text messages and/or images **anonymously** in a dedicated channel.
 Each published confession receives a sequential number (`Confession n°X`), a random accent color, and automatically opens a discussion thread (`Discussion Confession n°X`) so members can react and discuss.
+
+<Image src={confessionEmbed} alt="Example of an anonymous confession posted by Lyxios with Confess and Report buttons" />
 
 ---
 

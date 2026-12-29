@@ -6,7 +6,9 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { Power, PowerOff, ShoppingCart, Trash2, ChevronLeft } from 'lucide-react';
+import economieDaily from '../../../../../assets/exemples/economie_daily.png';
 
 ## Où trouver le module Économie ?
 
@@ -18,6 +20,8 @@ Vous pouvez y accéder de deux façons :
 ## À quoi sert le module Économie ?
 
 Le module **Économie** permet d'activer une économie locale propre à votre serveur, totalement indépendante de l'économie globale du bot. Vous pouvez définir votre propre monnaie, récompenser l'activité des membres (travail, récompense journalière, messages) et proposer une boutique personnalisée permettant d'acheter des rôles, des objets d'inventaire ou des tickets.
+
+<Image src={economieDaily} alt="Exemple de récompense journalière (/daily) affichée par Lyxios" />
 
 ---
 

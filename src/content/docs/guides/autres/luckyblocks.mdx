@@ -6,7 +6,9 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { RefreshCw, Globe, ChevronDown } from 'lucide-react';
+import luckyblocksDaily from '../../../../assets/exemples/luckyblocks_daily.png';
 
 ## Qu'est-ce que le système de Luckyblocks ?
 
@@ -19,6 +21,8 @@ Vous pouvez activer ou désactiver les notifications éphémères lorsque vous t
 ---
 
 ## Obtenir des Luckyblocks
+
+<Image src={luckyblocksDaily} alt="Exemple de récompense journalière (/daily) des Luckyblocks" />
 
 Plusieurs moyens permettent d'accumuler des luckyblocks et des pièces globales :
 

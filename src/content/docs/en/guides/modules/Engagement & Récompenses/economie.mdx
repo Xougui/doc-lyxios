@@ -6,7 +6,9 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { Power, PowerOff, ShoppingCart, Trash2, ChevronLeft } from 'lucide-react';
+import economieDaily from '../../../../../../assets/exemples/economie_daily.png';
 
 ## Where to find the Economy module?
 
@@ -18,6 +20,8 @@ You can access it in two ways:
 ## What is the Economy module for?
 
 The **Economy** module enables a local economy dedicated to your server, completely separate from the bot's global economy. You can customize your currency, reward member activity (work, daily rewards, messages), and run a custom shop selling roles, inventory items, or support tickets.
+
+<Image src={economieDaily} alt="Example of a daily reward (/daily) displayed by Lyxios" />
 
 ---
 

@@ -6,7 +6,9 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps, Badge } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { ChevronDown, ChevronLeft, Flag, Hourglass, PowerOff, Send, SquarePen } from 'lucide-react';
+import confessionEmbed from '../../../../../assets/exemples/confession_embed.jpg';
 
 ## Où trouver le module Confession ?
 
@@ -21,6 +23,8 @@ Vous pouvez également ajuster ce module depuis le Dashboard Web de Lyxios.
 
 Le module **Confession** permet aux membres de votre serveur de publier des messages et/ou des images de manière **anonyme** dans un salon dédié.
 Chaque confession publiée reçoit un numéro incrémental (`Confession n°X`), une couleur aléatoire et crée automatiquement un fil de discussion (`Discussion Confession n°X`) pour permettre à la communauté d'y réagir.
+
+<Image src={confessionEmbed} alt="Exemple de confession anonyme publiée par Lyxios avec les boutons Confesser et Signaler" />
 
 ---
 

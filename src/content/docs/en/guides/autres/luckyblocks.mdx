@@ -6,7 +6,9 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { RefreshCw, Globe, ChevronDown } from 'lucide-react';
+import luckyblocksDaily from '../../../../../assets/exemples/luckyblocks_daily.png';
 
 ## What is the Luckyblocks System?
 
@@ -19,6 +21,8 @@ You can enable or disable ephemeral drop notifications when discovering a Luckyb
 ---
 
 ## Getting Luckyblocks
+
+<Image src={luckyblocksDaily} alt="Example of a Luckyblocks daily reward (/daily)" />
 
 You can earn luckyblocks and global coins in several ways:
 
