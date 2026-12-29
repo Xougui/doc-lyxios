@@ -331,7 +331,7 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 						: coverExt === 'webp'
 							? 'image/webp'
 							: 'image/svg+xml';
-			const fullHtml = markdownToHtml(post.body ?? post.data.excerpt).replace(/]]>/g, ']]]]><![CDATA[>');
+			const fullHtml = markdownToHtml(post.body ?? post.data.excerpt);
 			return `
 		<item>
 			<title>${escapeXml(post.data.title)}</title>
@@ -341,7 +341,7 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 			<description>${escapeXml(post.data.excerpt)}</description>
 			<enclosure url="${escapeXml(coverUrl)}" type="${coverMime}" length="0" />
 			<media:content url="${escapeXml(coverUrl)}" type="${coverMime}" medium="image" />
-			<content:encoded><![CDATA[${fullHtml}]]></content:encoded>
+			<content:encoded>${escapeXml(fullHtml)}</content:encoded>
 			${categories}
 		</item>`;
 		})
