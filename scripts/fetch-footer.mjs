@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { parseFragment, serialize } from 'parse5';
 
 const FOOTER_URL = 'https://lyxios.fr/footer';
 const OUTPUT_PATH = resolve('src/generated/lyxios-footer.html');
@@ -7,16 +8,95 @@ const ORIGIN = 'https://lyxios.fr';
 const CHEVRON_SVG =
 	'<svg class="lyx-footer-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
 
-function sanitizeFooterHtml(raw) {
-	return raw
-		.replace(/<script\b[\s\S]*?<\/script>/gi, '')
-		.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-		.replace(/\b(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '')
-		.replace(/\b(href|src)="\/(?!\/)([^"]*)"/g, (_, attr, path) => `${attr}="${ORIGIN}/${path}"`)
-		.replace(/\b(href|src)='\/(?!\/)([^']*)'/g, (_, attr, path) => `${attr}="${ORIGIN}/${path}"`)
-		.replace(/<i\s+data-lucide="chevron-right"[^>]*><\/i>/g, CHEVRON_SVG)
-		.replace(/<span id="year"><\/span>/g, String(new Date().getFullYear()))
-		.trim();
+const FORBIDDEN_TAGS = new Set(['script', 'style', 'iframe', 'object', 'embed', 'link', 'meta']);
+const SAFE_URL_PROTOCOLS = new Set(['http:', 'https:', 'mailto:']);
+
+function sanitizeUrl(value) {
+	const trimmed = value.trim();
+	if (!trimmed) return null;
+	if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+		return `${ORIGIN}${trimmed}`;
+	}
+	if (trimmed.startsWith('#')) {
+		return trimmed;
+	}
+	try {
+		const parsed = new URL(trimmed, ORIGIN);
+		if (SAFE_URL_PROTOCOLS.has(parsed.protocol)) {
+			return trimmed.startsWith('http') || trimmed.startsWith('mailto:')
+				? trimmed
+				: parsed.toString();
+		}
+		return null;
+	} catch {
+		return null;
+	}
+}
+
+function getAttr(node, name) {
+	return node.attrs?.find((a) => a.name.toLowerCase() === name)?.value;
+}
+
+function sanitizeNode(node) {
+	if (!node) return null;
+
+	if (node.nodeName === '#text' || node.nodeName === '#comment') {
+		return node;
+	}
+
+	if (node.tagName) {
+		const tag = node.tagName.toLowerCase();
+		if (FORBIDDEN_TAGS.has(tag)) {
+			return null;
+		}
+
+		if (tag === 'i' && getAttr(node, 'data-lucide') === 'chevron-right') {
+			const parsed = parseFragment(CHEVRON_SVG);
+			return parsed.childNodes[0] ?? null;
+		}
+
+		const safeAttrs = [];
+		for (const attr of node.attrs ?? []) {
+			const name = attr.name.toLowerCase();
+			if (name.startsWith('on') || name === 'srcdoc') {
+				continue;
+			}
+			if (name === 'href' || name === 'src') {
+				const safeUrl = sanitizeUrl(attr.value);
+				if (safeUrl === null) {
+					continue;
+				}
+				safeAttrs.push({ ...attr, value: safeUrl });
+				continue;
+			}
+			safeAttrs.push(attr);
+		}
+		node.attrs = safeAttrs;
+
+		if (tag === 'span' && getAttr(node, 'id') === 'year') {
+			node.childNodes = [{ nodeName: '#text', value: String(new Date().getFullYear()), parentNode: node }];
+			return node;
+		}
+	}
+
+	if (Array.isArray(node.childNodes)) {
+		const nextChildren = [];
+		for (const child of node.childNodes) {
+			const sanitized = sanitizeNode(child);
+			if (sanitized) {
+				nextChildren.push(sanitized);
+			}
+		}
+		node.childNodes = nextChildren;
+	}
+
+	return node;
+}
+
+export function sanitizeFooterHtml(raw) {
+	const fragment = parseFragment(raw);
+	sanitizeNode(fragment);
+	return serialize(fragment).trim();
 }
 
 async function run() {
