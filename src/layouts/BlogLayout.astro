@@ -1,6 +1,7 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import footerHtml from '../generated/lyxios-footer.html?raw';
 import {
 	BLOG_STRINGS,
 	getBlogBasePath,
@@ -8,8 +9,6 @@ import {
 	getHomePath,
 	type BlogLocale,
 } from '../lib/blog';
-import logoDark from '../assets/logo_dark.svg';
-import logoLight from '../assets/logo_light.svg';
 
 interface Props {
 	locale: BlogLocale;
@@ -41,6 +40,7 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta name="theme-color" content="#105666" />
 		<link rel="canonical" href={canonical} />
 		<link rel="alternate" type="application/rss+xml" title={strings.title} href={`${site}${rssUrl}`} />
 		<meta property="og:title" content={title} />
@@ -51,8 +51,8 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap"
 		/>
 		<script is:inline>
 			(function () {
@@ -62,8 +62,10 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 					const theme =
 						stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
 					document.documentElement.dataset.theme = theme;
+					document.documentElement.classList.toggle('dark', theme === 'dark');
 				} catch {
 					document.documentElement.dataset.theme = 'dark';
+					document.documentElement.classList.add('dark');
 				}
 			})();
 		</script>
@@ -71,59 +73,89 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 		<SpeedInsights />
 	</head>
 	<body>
-		<div class="lyx-bg" aria-hidden="true"></div>
-
-		<header class="lyx-header">
-			<div class="lyx-container lyx-header-inner">
-				<a class="lyx-brand" href={homePath}>
-					<img class="lyx-logo lyx-logo--dark" src={logoDark.src} alt="Lyxios" width="28" height="28" />
-					<img class="lyx-logo lyx-logo--light" src={logoLight.src} alt="Lyxios" width="28" height="28" />
-					<span class="lyx-brand-name">Lyxios</span>
-					<span class="lyx-brand-pill">{strings.blog}</span>
-				</a>
-
-				<nav class="lyx-nav" aria-label="Navigation principale">
-					<a href={homePath}>{strings.home}</a>
-					<a href={docsPath}>{strings.docs}</a>
-					<a href={`${blogPath}/`} class="is-active">{strings.blog}</a>
-					<a href="https://discord.gg/RZHrtzwUC2" target="_blank" rel="noopener noreferrer">Discord</a>
-				</nav>
-
-				<div class="lyx-header-actions">
-					<a class="lyx-icon-btn" href={rssUrl} title={strings.rss} aria-label={strings.rss}>
-						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<path d="M4 11a9 9 0 0 1 9 9"></path>
-							<path d="M4 4a16 16 0 0 1 16 16"></path>
-							<circle cx="5" cy="19" r="1"></circle>
-						</svg>
-					</a>
-
-					<div class="lyx-lang-switch" role="group" aria-label="Langue">
-						{locales.map((item) => (
-							<a
-								href={item.href}
-								class={item.code === locale ? 'is-active' : undefined}
-								aria-current={item.code === locale ? 'true' : undefined}
-							>
-								{item.label}
-							</a>
-						))}
+		<header>
+			<nav class="navbar">
+				<div class="lyx-nav-container">
+					<div class="lyx-nav-left">
+						<a href="https://lyxios.fr/" class="lyx-nav-brand">
+							Lyxios <span class="lyx-nav-brand-sub">{strings.blog}</span>
+						</a>
 					</div>
 
-					<button
-						type="button"
-						class="lyx-icon-btn lyx-theme-toggle"
-						aria-label={strings.toggleTheme}
-						title={strings.toggleTheme}
-					>
-						<svg class="lyx-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<circle cx="12" cy="12" r="4"></circle>
-							<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-						</svg>
-						<svg class="lyx-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-						</svg>
-					</button>
+					<div class="desktop-nav">
+						<a href={`${blogPath}/`} class="nav-link active">{strings.blog}</a>
+						<a href={docsPath} class="nav-link">{strings.docs}</a>
+						<a href="https://lyxios.fr/" target="_blank" rel="noopener noreferrer" class="nav-link">
+							Site principal
+						</a>
+						<a href="https://discord.gg/RZHrtzwUC2" target="_blank" rel="noopener noreferrer" class="nav-link">
+							Discord
+						</a>
+					</div>
+
+					<div class="lyx-nav-right">
+						<a class="lyx-icon-btn" href={rssUrl} title={strings.rss} aria-label={strings.rss}>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M4 11a9 9 0 0 1 9 9"></path>
+								<path d="M4 4a16 16 0 0 1 16 16"></path>
+								<circle cx="5" cy="19" r="1"></circle>
+							</svg>
+						</a>
+
+						<div class="lyx-lang-switch" role="group" aria-label="Langue">
+							{locales.map((item) => (
+								<a
+									href={item.href}
+									class={item.code === locale ? 'is-active' : undefined}
+									aria-current={item.code === locale ? 'true' : undefined}
+								>
+									{item.label}
+								</a>
+							))}
+						</div>
+
+						<button
+							type="button"
+							class="lyx-icon-btn lyx-theme-toggle"
+							aria-label={strings.toggleTheme}
+							title={strings.toggleTheme}
+						>
+							<svg class="lyx-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="12" cy="12" r="4"></circle>
+								<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+							</svg>
+							<svg class="lyx-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+							</svg>
+						</button>
+
+						<button
+							id="mobile-nav-toggle"
+							type="button"
+							class="hamburger"
+							aria-label="Ouvrir le menu de navigation"
+							aria-controls="mobile-nav"
+							aria-expanded="false"
+						>
+							<span></span>
+							<span></span>
+							<span></span>
+						</button>
+					</div>
+				</div>
+			</nav>
+
+			<div id="mobile-nav" class="mobile-nav">
+				<div class="mobile-nav-content">
+					<a href={`${blogPath}/`} class="nav-link active">{strings.blog}</a>
+					<a href={docsPath} class="nav-link">{strings.docs}</a>
+					<a href={homePath} class="nav-link">{strings.home}</a>
+					<a href="https://lyxios.fr/" target="_blank" rel="noopener noreferrer" class="nav-link">
+						Site principal
+					</a>
+					<a href="https://discord.gg/RZHrtzwUC2" target="_blank" rel="noopener noreferrer" class="nav-link">
+						Discord
+					</a>
 				</div>
 			</div>
 		</header>
@@ -132,30 +164,40 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 			<slot />
 		</main>
 
-		<footer class="lyx-footer">
-			<div class="lyx-container lyx-footer-inner">
-				<p class="lyx-footer-copy">© {new Date().getFullYear()} Lyxios</p>
-				<div class="lyx-footer-links">
-					<a href={docsPath}>{strings.docs}</a>
-					<a href={rssUrl}>{strings.rss}</a>
-					<a href="https://status.lyxios.fr/" target="_blank" rel="noopener noreferrer">Status</a>
-					<a href="https://discord.gg/RZHrtzwUC2" target="_blank" rel="noopener noreferrer">Discord</a>
+		{footerHtml ? (
+			<Fragment set:html={footerHtml} />
+		) : (
+			<footer class="site-footer">
+				<div class="container">
+					<p class="text-secondary">© 2025-{new Date().getFullYear()} Lyxios. Tous droits réservés.</p>
 				</div>
-			</div>
-		</footer>
+			</footer>
+		)}
 
 		<script is:inline>
 			(function () {
 				const btn = document.querySelector('.lyx-theme-toggle');
-				if (!btn) return;
-				btn.addEventListener('click', () => {
-					const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-					const next = current === 'light' ? 'dark' : 'light';
-					document.documentElement.dataset.theme = next;
-					try {
-						localStorage.setItem('starlight-theme', next);
-					} catch {}
-				});
+				if (btn) {
+					btn.addEventListener('click', () => {
+						const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+						const next = current === 'light' ? 'dark' : 'light';
+						document.documentElement.dataset.theme = next;
+						document.documentElement.classList.toggle('dark', next === 'dark');
+						try {
+							localStorage.setItem('starlight-theme', next);
+						} catch {}
+					});
+				}
+
+				const toggle = document.getElementById('mobile-nav-toggle');
+				const drawer = document.getElementById('mobile-nav');
+				if (toggle && drawer) {
+					toggle.addEventListener('click', () => {
+						const open = drawer.classList.toggle('is-open');
+						toggle.classList.toggle('is-open', open);
+						toggle.setAttribute('aria-expanded', String(open));
+					});
+				}
 			})();
 		</script>
 	</body>
@@ -163,40 +205,74 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 
 <style is:global>
 	:root {
-		--lyx-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-		--lyx-bg: #0c0f0e;
-		--lyx-surface: #131816;
-		--lyx-surface-hover: #18201d;
-		--lyx-border: rgba(255, 255, 255, 0.08);
-		--lyx-border-strong: rgba(80, 132, 95, 0.45);
-		--lyx-text: #f3f5f4;
-		--lyx-text-muted: #9aa5a0;
-		--lyx-text-subtle: #75807b;
-		--lyx-accent: #68b07b;
-		--lyx-accent-hover: #82c894;
-		--lyx-accent-soft: rgba(104, 176, 123, 0.14);
-		--lyx-accent-border: rgba(104, 176, 123, 0.34);
-		--lyx-header-bg: rgba(12, 15, 14, 0.8);
-		--lyx-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.65);
+		--color-lyxios-green-50: #eff6f2;
+		--color-lyxios-green-100: #dceae0;
+		--color-lyxios-green-200: #bad8c3;
+		--color-lyxios-green-300: #98c3a5;
+		--color-lyxios-green-400: #79a682;
+		--color-lyxios-green-500: #50845f;
+		--color-lyxios-green-600: #437651;
+		--color-lyxios-green-700: #376a45;
+		--color-lyxios-green-800: #254a30;
+		--color-lyxios-green-900: #202024;
+		--color-lyxios-green-950: #121214;
+		--color-lyxios-teal-500: #105666;
+
+		--font-sans: 'Roboto', sans-serif;
+		--font-display: 'Outfit', sans-serif;
+		--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+		--bg-primary: var(--color-lyxios-green-950);
+		--bg-secondary: var(--color-lyxios-green-900);
+		--bg-tertiary: var(--color-lyxios-green-800);
+		--accent-primary: var(--color-lyxios-green-500);
+		--accent-secondary: var(--color-lyxios-green-400);
+		--text-primary: var(--color-lyxios-green-50);
+		--text-secondary: var(--color-lyxios-green-300);
+		--glass-bg: rgba(12, 24, 16, 0.6);
+		--glass-border: rgba(255, 255, 255, 0.08);
+		--nav-underline: #ffffff;
+
+		--lyx-font: var(--font-sans);
+		--lyx-bg: var(--bg-primary);
+		--lyx-surface: var(--bg-secondary);
+		--lyx-surface-hover: #27272c;
+		--lyx-border: var(--glass-border);
+		--lyx-border-strong: rgba(121, 166, 130, 0.5);
+		--lyx-text: var(--text-primary);
+		--lyx-text-muted: var(--color-lyxios-green-200);
+		--lyx-text-subtle: var(--color-lyxios-green-300);
+		--lyx-accent: var(--accent-secondary);
+		--lyx-accent-hover: var(--color-lyxios-green-300);
+		--lyx-accent-soft: rgba(80, 132, 95, 0.16);
+		--lyx-accent-border: rgba(121, 166, 130, 0.35);
+		--lyx-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7);
 		--lyx-radius: 14px;
 		--lyx-radius-lg: 20px;
 	}
 
-	:root[data-theme='light'] {
-		--lyx-bg: #f6f8f7;
-		--lyx-surface: #ffffff;
-		--lyx-surface-hover: #f2f7f4;
-		--lyx-border: rgba(15, 25, 20, 0.09);
-		--lyx-border-strong: rgba(45, 102, 62, 0.45);
-		--lyx-text: #111815;
-		--lyx-text-muted: #4b5852;
-		--lyx-text-subtle: #6a7670;
-		--lyx-accent: #2d6a3e;
-		--lyx-accent-hover: #1f4f2c;
-		--lyx-accent-soft: rgba(45, 106, 62, 0.1);
-		--lyx-accent-border: rgba(45, 106, 62, 0.25);
-		--lyx-header-bg: rgba(246, 248, 247, 0.84);
-		--lyx-shadow: 0 18px 40px -24px rgba(17, 24, 21, 0.2);
+	[data-theme='light'] {
+		color-scheme: light;
+		--bg-primary: var(--color-lyxios-green-50);
+		--bg-secondary: #ffffff;
+		--bg-tertiary: var(--color-lyxios-green-100);
+		--accent-primary: var(--color-lyxios-green-700);
+		--accent-secondary: var(--color-lyxios-green-500);
+		--text-primary: var(--color-lyxios-green-950);
+		--text-secondary: var(--color-lyxios-green-800);
+		--glass-bg: rgba(255, 255, 255, 0.75);
+		--glass-border: rgba(0, 0, 0, 0.05);
+		--nav-underline: var(--accent-primary);
+
+		--lyx-surface-hover: var(--color-lyxios-green-50);
+		--lyx-border-strong: rgba(55, 106, 69, 0.45);
+		--lyx-text-muted: var(--color-lyxios-green-800);
+		--lyx-text-subtle: #5a6d62;
+		--lyx-accent: var(--color-lyxios-green-700);
+		--lyx-accent-hover: var(--color-lyxios-green-800);
+		--lyx-accent-soft: rgba(55, 106, 69, 0.1);
+		--lyx-accent-border: rgba(55, 106, 69, 0.25);
+		--lyx-shadow: 0 18px 40px -24px rgba(18, 18, 20, 0.18);
 	}
 
 	*,
@@ -206,133 +282,143 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 	}
 
 	html {
-		font-family: var(--lyx-font);
-		background: var(--lyx-bg);
-		color: var(--lyx-text);
-		-webkit-font-smoothing: antialiased;
+		background-color: var(--bg-primary);
+		overflow-x: hidden;
+		width: 100%;
 		scroll-behavior: smooth;
 	}
 
 	body {
 		margin: 0;
 		min-height: 100vh;
+		width: 100%;
 		display: flex;
 		flex-direction: column;
-		background: var(--lyx-bg);
-		color: var(--lyx-text);
 		overflow-x: hidden;
+		background-color: var(--bg-primary);
+		background-image:
+			radial-gradient(circle at 15% 50%, rgba(16, 86, 102, 0.12), transparent 25%),
+			radial-gradient(circle at 85% 30%, rgba(90, 170, 112, 0.08), transparent 25%);
+		background-attachment: scroll;
+		color: var(--text-primary);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
 	}
 
-	.lyx-bg {
-		position: fixed;
-		inset: 0;
-		pointer-events: none;
-		z-index: -1;
-		background:
-			radial-gradient(ellipse 65% 45% at 50% -10%, rgba(80, 132, 95, 0.18), transparent 70%),
-			radial-gradient(ellipse 40% 30% at 85% 20%, rgba(104, 176, 123, 0.08), transparent 65%);
-	}
-
-	:root[data-theme='light'] .lyx-bg {
-		background:
-			radial-gradient(ellipse 65% 45% at 50% -10%, rgba(45, 106, 62, 0.1), transparent 70%),
-			radial-gradient(ellipse 40% 30% at 85% 20%, rgba(45, 106, 62, 0.05), transparent 65%);
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-display);
 	}
 
 	.lyx-container {
 		width: 100%;
-		max-width: 1120px;
+		max-width: 1152px;
 		margin: 0 auto;
 		padding: 0 1.5rem;
 	}
 
-	.lyx-header {
-		position: sticky;
+	.navbar {
+		position: fixed;
 		top: 0;
+		left: 0;
+		width: 100%;
 		z-index: 50;
-		background: var(--lyx-header-bg);
-		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
-		border-bottom: 1px solid var(--lyx-border);
+		height: 65px;
+		padding: 0 1.5rem;
+		background: var(--glass-bg);
+		-webkit-backdrop-filter: blur(16px);
+		backdrop-filter: blur(16px);
+		transform: translateZ(0);
+		will-change: transform, backdrop-filter;
+		border-bottom: 1px solid var(--glass-border);
+		transition: all 0.3s ease;
+		display: flex;
+		align-items: center;
+		-webkit-user-select: none;
+		user-select: none;
 	}
 
-	.lyx-header-inner {
+	.lyx-nav-container {
+		width: 100%;
+		max-width: 1280px;
+		margin: 0 auto;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1.5rem;
-		height: 4.25rem;
+		height: 100%;
+		gap: 1rem;
 	}
 
-	.lyx-brand {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.65rem;
-		text-decoration: none;
-		color: var(--lyx-text);
+	.lyx-nav-left {
+		flex: 1;
+		display: flex;
+		justify-content: flex-start;
+	}
+
+	.lyx-nav-brand {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		line-height: 2rem;
 		font-weight: 700;
-		font-size: 1.05rem;
-		letter-spacing: -0.02em;
+		color: var(--text-primary);
+		text-decoration: none;
+		transition: color 0.2s ease;
+		white-space: nowrap;
 	}
 
-	.lyx-logo {
-		display: block;
-		width: 28px;
-		height: 28px;
-		object-fit: contain;
+	.lyx-nav-brand:hover {
+		color: var(--color-lyxios-green-300);
 	}
 
-	.lyx-logo--light {
-		display: none;
+	.lyx-nav-brand-sub {
+		color: var(--text-secondary);
+		font-weight: 500;
 	}
 
-	:root[data-theme='light'] .lyx-logo--dark {
-		display: none;
-	}
-
-	:root[data-theme='light'] .lyx-logo--light {
-		display: block;
-	}
-
-	.lyx-brand-pill {
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.02em;
-		padding: 0.16rem 0.55rem;
-		border-radius: 999px;
-		background: var(--lyx-accent-soft);
-		color: var(--lyx-accent);
-		border: 1px solid var(--lyx-accent-border);
-	}
-
-	.lyx-nav {
+	.desktop-nav {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
+		gap: 1.5rem;
 	}
 
-	.lyx-nav a {
-		padding: 0.45rem 0.85rem;
-		border-radius: 8px;
+	.nav-link {
+		position: relative;
+		color: var(--text-secondary);
 		text-decoration: none;
-		font-size: 0.9rem;
+		font-size: 0.96rem;
 		font-weight: 500;
-		color: var(--lyx-text-muted);
-		transition: color 0.15s ease, background-color 0.15s ease;
+		transition: color 0.3s ease;
+		white-space: nowrap;
 	}
 
-	.lyx-nav a:hover {
-		color: var(--lyx-text);
-		background: var(--lyx-surface-hover);
+	.nav-link:hover,
+	.nav-link.active {
+		color: var(--text-primary);
 	}
 
-	.lyx-nav a.is-active {
-		color: var(--lyx-accent);
-		background: var(--lyx-accent-soft);
+	.nav-link::after {
+		content: '';
+		position: absolute;
+		width: 0;
+		height: 2px;
+		bottom: -4px;
+		left: 50%;
+		transform: translateX(-50%);
+		background-color: var(--nav-underline);
+		transition: width 0.3s ease;
 	}
 
-	.lyx-header-actions {
+	.nav-link:hover::after,
+	.nav-link.active::after {
+		width: 100%;
+	}
+
+	.lyx-nav-right {
+		flex: 1;
 		display: flex;
+		justify-content: flex-end;
 		align-items: center;
 		gap: 0.5rem;
 	}
@@ -343,19 +429,19 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 		justify-content: center;
 		width: 2.1rem;
 		height: 2.1rem;
-		border-radius: 9px;
-		border: 1px solid var(--lyx-border);
-		background: var(--lyx-surface);
-		color: var(--lyx-text-muted);
+		border-radius: 0.5rem;
+		border: 1px solid var(--glass-border);
+		background: var(--bg-secondary);
+		color: var(--text-secondary);
 		cursor: pointer;
 		text-decoration: none;
-		transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+		transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 	}
 
 	.lyx-icon-btn:hover {
-		border-color: var(--lyx-border-strong);
-		color: var(--lyx-accent);
-		background: var(--lyx-surface-hover);
+		border-color: var(--accent-primary);
+		color: var(--text-primary);
+		background: var(--bg-tertiary);
 	}
 
 	.lyx-icon-sun {
@@ -366,11 +452,11 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 		display: none;
 	}
 
-	:root[data-theme='light'] .lyx-icon-sun {
+	[data-theme='light'] .lyx-icon-sun {
 		display: none;
 	}
 
-	:root[data-theme='light'] .lyx-icon-moon {
+	[data-theme='light'] .lyx-icon-moon {
 		display: block;
 	}
 
@@ -378,79 +464,389 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 		display: inline-flex;
 		align-items: center;
 		padding: 0.18rem;
-		border-radius: 9px;
-		border: 1px solid var(--lyx-border);
-		background: var(--lyx-surface);
+		border-radius: 0.5rem;
+		border: 1px solid var(--glass-border);
+		background: var(--bg-secondary);
 	}
 
 	.lyx-lang-switch a {
 		padding: 0.24rem 0.5rem;
-		border-radius: 6px;
+		border-radius: 0.375rem;
 		font-size: 0.72rem;
 		font-weight: 600;
 		text-decoration: none;
-		color: var(--lyx-text-muted);
+		color: var(--text-secondary);
 		transition: color 0.15s ease, background-color 0.15s ease;
 	}
 
 	.lyx-lang-switch a:hover {
-		color: var(--lyx-text);
+		color: var(--text-primary);
 	}
 
 	.lyx-lang-switch a.is-active {
-		background: var(--lyx-accent-soft);
-		color: var(--lyx-accent);
+		background: var(--bg-tertiary);
+		color: var(--text-primary);
+	}
+
+	.hamburger {
+		display: none;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0.4rem;
+		background: transparent;
+		border: 1px solid var(--glass-border);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
+	.hamburger span {
+		display: block;
+		width: 100%;
+		height: 2px;
+		background: var(--text-primary);
+		border-radius: 2px;
+		transition: transform 0.25s ease, opacity 0.2s ease;
+	}
+
+	.hamburger.is-open span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+
+	.hamburger.is-open span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.hamburger.is-open span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	.mobile-nav {
+		position: fixed;
+		top: 65px;
+		left: 0;
+		right: 0;
+		z-index: 49;
+		background: var(--bg-secondary);
+		border-bottom: 1px solid var(--glass-border);
+		transform: translateY(-110%);
+		opacity: 0;
+		visibility: hidden;
+		transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+	}
+
+	.mobile-nav.is-open {
+		transform: translateY(0);
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.mobile-nav-content {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		padding: 1.5rem;
+	}
+
+	.mobile-nav .nav-link::after {
+		display: none;
 	}
 
 	.lyx-main {
 		flex: 1;
-		padding: 3.5rem 0 5rem;
+		padding: calc(65px + 3.5rem) 0 5rem;
 	}
 
-	.lyx-footer {
-		border-top: 1px solid var(--lyx-border);
-		padding: 1.75rem 0;
+	.site-footer {
+		padding: 4rem 0 5rem;
+		border-top: 1px solid var(--glass-border);
+		background: var(--bg-secondary);
+		color: var(--text-secondary);
+		text-align: left;
 		margin-top: auto;
 	}
 
-	.lyx-footer-inner {
+	.site-footer .container {
+		width: 100%;
+		max-width: 1152px;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+	}
+
+	.site-footer .grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 2.5rem;
+		margin-bottom: 3rem;
+	}
+
+	.site-footer .flex {
 		display: flex;
+	}
+
+	.site-footer .flex-col {
+		flex-direction: column;
+	}
+
+	.site-footer .flex-wrap {
+		flex-wrap: wrap;
+	}
+
+	.site-footer .items-center {
+		align-items: center;
+	}
+
+	.site-footer .justify-center {
+		justify-content: center;
+	}
+
+	.site-footer .space-x-2 > :not(:first-child) {
+		margin-left: 0.5rem;
+	}
+
+	.site-footer .space-x-3 > :not(:first-child) {
+		margin-left: 0.75rem;
+	}
+
+	.site-footer .space-y-2 > :not(:first-child) {
+		margin-top: 0.55rem;
+	}
+
+	.site-footer .space-y-4 > :not(:first-child) {
+		margin-top: 1rem;
+	}
+
+	.site-footer .gap-2 {
+		gap: 0.5rem;
+	}
+
+	.site-footer .gap-x-6 {
+		column-gap: 1.5rem;
+	}
+
+	.site-footer .gap-y-2 {
+		row-gap: 0.5rem;
+	}
+
+	.site-footer .gap-y-4 {
+		row-gap: 1rem;
+	}
+
+	.site-footer .pt-2 {
+		padding-top: 0.5rem;
+	}
+
+	.site-footer .pt-6 {
+		padding-top: 1.5rem;
+	}
+
+	.site-footer .pb-2 {
+		padding-bottom: 0.5rem;
+	}
+
+	.site-footer .mb-4 {
+		margin-bottom: 1rem;
+	}
+
+	.site-footer .w-10 {
+		width: 2.5rem;
+	}
+
+	.site-footer .h-10 {
+		height: 2.5rem;
+	}
+
+	.site-footer .text-2xl {
+		font-size: 1.5rem;
+		line-height: 1.2;
+	}
+
+	.site-footer .text-lg {
+		font-size: 1.125rem;
+		line-height: 1.4;
+	}
+
+	.site-footer .text-sm {
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.site-footer .font-bold {
+		font-weight: 700;
+	}
+
+	.site-footer .font-semibold {
+		font-weight: 600;
+	}
+
+	.site-footer .tracking-wide {
+		letter-spacing: 0.025em;
+	}
+
+	.site-footer .leading-relaxed {
+		line-height: 1.625;
+	}
+
+	.site-footer .text-primary {
+		color: var(--text-primary);
+	}
+
+	.site-footer .text-secondary {
+		color: var(--color-lyxios-green-200);
+	}
+
+	[data-theme='light'] .site-footer .text-secondary {
+		color: var(--text-secondary);
+	}
+
+	.site-footer p,
+	.site-footer h4,
+	.site-footer ul {
+		margin: 0;
+	}
+
+	.site-footer ul {
+		list-style: none;
+		padding: 0;
+	}
+
+	.site-footer h4 {
+		font-family: var(--font-display);
+		margin-bottom: 1rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid rgba(55, 106, 69, 0.55);
+	}
+
+	.site-footer .social-link {
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 9999px;
+		background: var(--color-lyxios-green-800);
+		border: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--color-lyxios-green-200);
+		text-decoration: none;
+		transition: transform 0.25s ease, color 0.2s ease, background-color 0.2s ease;
+	}
+
+	[data-theme='light'] .site-footer .social-link {
+		background: var(--color-lyxios-green-100);
+		color: var(--color-lyxios-green-800);
+	}
+
+	.site-footer .social-link svg {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+
+	.site-footer .social-link:hover {
+		color: #ffffff;
+		transform: scale(1.08);
+		background: var(--accent-primary);
+	}
+
+	.site-footer .social-link[title='Discord']:hover {
+		background: #5865f2;
+	}
+
+	.site-footer .social-link[title='Top.gg']:hover {
+		background: #ff3366;
+	}
+
+	.site-footer .social-link[title='Botillon']:hover {
+		background: #7c3aed;
+	}
+
+	.site-footer .social-link[title='Pingers']:hover {
+		background: #0891b2;
+	}
+
+	.site-footer .social-link[title='X (Twitter)']:hover {
+		background: #000000;
+	}
+
+	.site-footer .footer-link {
+		display: inline-flex;
+		align-items: center;
+		color: var(--color-lyxios-green-200);
+		text-decoration: none;
+		font-size: 0.92rem;
+		transition: color 0.2s ease;
+	}
+
+	[data-theme='light'] .site-footer .footer-link {
+		color: var(--text-secondary);
+	}
+
+	.site-footer .footer-link:hover {
+		color: var(--accent-secondary);
+	}
+
+	.site-footer .lyx-footer-chevron {
+		opacity: 0.55;
+		flex-shrink: 0;
+	}
+
+	.site-footer .footer-divider {
+		border-top: 1px solid rgba(55, 106, 69, 0.55);
+		padding-top: 1.5rem;
+	}
+
+	.site-footer .footer-divider > div {
+		display: flex;
+		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
 	}
 
-	.lyx-footer-copy {
-		margin: 0;
-		font-size: 0.86rem;
-		color: var(--lyx-text-subtle);
+	.site-footer .status-indicator {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 9999px;
+		background: #22c55e;
+		box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
 	}
 
-	.lyx-footer-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem;
-	}
-
-	.lyx-footer-links a {
-		font-size: 0.86rem;
-		color: var(--lyx-text-muted);
-		text-decoration: none;
-		transition: color 0.15s ease;
-	}
-
-	.lyx-footer-links a:hover {
-		color: var(--lyx-accent);
+	@media (max-width: 1024px) {
+		.site-footer .grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	@media (max-width: 768px) {
-		.lyx-nav {
+		.desktop-nav {
 			display: none;
 		}
 
+		.hamburger {
+			display: flex;
+		}
+
 		.lyx-main {
-			padding: 2.25rem 0 3.5rem;
+			padding: calc(65px + 2.25rem) 0 3.5rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.site-footer {
+			padding: 3rem 0 3.5rem;
+		}
+
+		.site-footer .grid {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.site-footer .footer-divider > div {
+			flex-direction: column;
+			text-align: center;
 		}
 	}
 </style>
