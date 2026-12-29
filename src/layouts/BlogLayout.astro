@@ -118,26 +118,6 @@ const canonical = canonicalPath ? `${site}${canonicalPath}` : `${site}${Astro.ur
 							</svg>
 						</button>
 
-						<div class="lyx-lang-dropdown" id="lang-dropdown">
-							<button
-								type="button"
-								class="lyx-lang-trigger"
-								aria-haspopup="menu"
-								aria-expanded="false"
-								aria-controls="lang-dropdown-menu"
-							>
-								<span>{locale.toUpperCase()}</span>
-								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-									<path d="m6 9 6 6 6-6"></path>
-								</svg>
-							</button>
-							<div class="lyx-lang-menu" id="lang-dropdown-menu" role="menu">
-								<a href="/blog/" role="menuitem" class={locale === 'fr' ? 'is-active' : undefined}>Français</a>
-								<a href="/en/blog/" role="menuitem" class={locale === 'en' ? 'is-active' : undefined}>English</a>
-								<a href="/es/blog/" role="menuitem" class={locale === 'es' ? 'is-active' : undefined}>Español</a>
-							</div>
-						</div>
-
 						<a class="lyx-icon-btn" href={rssUrl} title={strings.rss} aria-label={strings.rss}>
 							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 								<path d="M4 11a9 9 0 0 1 9 9"></path>

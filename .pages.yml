@@ -3,8 +3,8 @@ media:
   output: /blog
 
 content:
-  - name: blog-fr
-    label: Blog (FR)
+  - name: blog
+    label: Blog
     type: collection
     path: src/content/blog/fr
     format: yaml-frontmatter
@@ -49,100 +49,4 @@ content:
         required: true
       - name: body
         label: Contenu
-        type: rich-text
-
-  - name: blog-en
-    label: Blog (EN)
-    type: collection
-    path: src/content/blog/en
-    format: yaml-frontmatter
-    filename: "{fields.date}-{primary}.mdx"
-    view:
-      fields: [title, date, featured, draft, tags]
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: date
-        label: Publish date
-        type: date
-        required: true
-      - name: lastUpdated
-        label: Last updated
-        type: date
-      - name: featured
-        label: Featured
-        type: boolean
-        default: false
-      - name: draft
-        label: Draft
-        type: boolean
-        default: false
-      - name: authors
-        label: Authors
-        type: string
-        list: true
-        default: ["xougui"]
-      - name: tags
-        label: Tags
-        type: string
-        list: true
-      - name: cover
-        label: Cover image
-        type: image
-      - name: excerpt
-        label: Excerpt
-        type: text
-        required: true
-      - name: body
-        label: Content
-        type: rich-text
-
-  - name: blog-es
-    label: Blog (ES)
-    type: collection
-    path: src/content/blog/es
-    format: yaml-frontmatter
-    filename: "{fields.date}-{primary}.mdx"
-    view:
-      fields: [title, date, featured, draft, tags]
-    fields:
-      - name: title
-        label: Título
-        type: string
-        required: true
-      - name: date
-        label: Fecha de publicación
-        type: date
-        required: true
-      - name: lastUpdated
-        label: Última actualización
-        type: date
-      - name: featured
-        label: Destacado
-        type: boolean
-        default: false
-      - name: draft
-        label: Borrador
-        type: boolean
-        default: false
-      - name: authors
-        label: Autores
-        type: string
-        list: true
-        default: ["xougui"]
-      - name: tags
-        label: Etiquetas
-        type: string
-        list: true
-      - name: cover
-        label: Imagen de portada
-        type: image
-      - name: excerpt
-        label: Resumen
-        type: text
-        required: true
-      - name: body
-        label: Contenido
         type: rich-text
