@@ -6,13 +6,17 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { Globe } from 'lucide-react';
+import giveawayEmbed from '../../../../assets/exemples/giveaway_embed.png';
 
 ## Présentation du système de Giveaways
 
 Lyxios intègre un gestionnaire complet de **Giveaways** accessible via le groupe de commandes `/giveaway`. Il permet de créer des concours personnalisés avec aperçu avant publication, suivi des participants en temps réel, tirage au sort automatique et relance (`reroll`).
 
 *(Permission requise pour gérer les giveaways : **Gérer le serveur** / `Manage Server`.)*
+
+<Image src={giveawayEmbed} alt="Exemple de giveaway actif publié par Lyxios dans Discord" />
 
 ---
 

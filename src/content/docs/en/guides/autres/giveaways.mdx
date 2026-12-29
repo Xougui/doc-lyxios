@@ -6,13 +6,17 @@ lastUpdated: 2026-12-29
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
 import { Globe } from 'lucide-react';
+import giveawayEmbed from '../../../../../assets/exemples/giveaway_embed.png';
 
 ## Overview
 
 Lyxios includes a full-featured **Giveaways** system accessible via the `/giveaway` command group. It lets you build custom giveaways with an interactive preview before publishing, live participant tracking, automatic winner draws, and rerolls.
 
 *(Required permission to manage giveaways: **Manage Server** / `Manage Guild`.)*
+
+<Image src={giveawayEmbed} alt="Example of an active giveaway posted by Lyxios on Discord" />
 
 ---
 
