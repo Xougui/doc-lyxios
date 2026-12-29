@@ -198,13 +198,20 @@ export function escapeXml(value: string): string {
 		.replace(/'/g, '&apos;');
 }
 
+function escapeHtml(value: string): string {
+	return value
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;');
+}
+
 function markdownToHtml(markdown: string): string {
 	const lines = markdown.replace(/\r\n/g, '\n').split('\n');
 	const out: string[] = [];
 	let inList = false;
 
 	const inline = (text: string) =>
-		escapeXml(text)
+		escapeHtml(text)
 			.replace(/`([^`]+)`/g, '<code>$1</code>')
 			.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
 			.replace(/\*([^*]+)\*/g, '<em>$1</em>')
