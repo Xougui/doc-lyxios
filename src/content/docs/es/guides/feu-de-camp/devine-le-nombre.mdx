@@ -1,0 +1,40 @@
+---
+slug: es/guides/feu-de-camp/devine-le-nombre
+title: Devine le nombre
+description: Cómo jugar a Devine le nombre alrededor de la hoguera en Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 8
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat } from 'lucide-react';
+
+**Devine le nombre** desafía a **todos los participantes** alrededor del fuego a encontrar un número secreto entre **1 y 100**.
+
+## Ficha rápida
+
+| Parámetro | Valor |
+| :--- | :--- |
+| **Jugadores** | Todos los participantes |
+| **Tiempo límite** | 45 segundos |
+| **Más cercano** | +2 pts |
+| **Número exacto** | +3 pts |
+
+## Cómo jugar
+
+<Steps>
+1. **Abrir el formulario**: Pulsa <span class="discord-element discord-btn-primary">Proposer un nombre</span>.
+2. **Enviar tu apuesta**: Introduce un entero entre **1** y **100** en la ventana modal y confirma. Tu número permanece secreto.
+3. **Revelación**: Cuando todos hayan enviado su número (o tras **45 segundos**), Lyxios revela el número secreto, la diferencia de cada jugador y los ganadores.
+</Steps>
+
+## Puntuación
+
+- **Número exacto**: quien acierte exactamente gana **+3 pts**.
+- **Más cercano**: en caso contrario, el o los jugadores más cercanos (misma diferencia) ganan **+2 pts**.
+- Si nadie envía una propuesta a tiempo, no se otorgan puntos.
+
+<Aside type="tip" title="Final de ronda">
+Repite con <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, cambia de juego con <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (anfitrión) o pulsa <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.
+</Aside>

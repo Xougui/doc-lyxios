@@ -1,0 +1,40 @@
+---
+slug: guides/feu-de-camp/mini-imposteur
+title: Mini-Imposteur
+description: Comment jouer au Mini-Imposteur autour du feu de camp sur Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Dices, Repeat, Vote } from 'lucide-react';
+
+Le **Mini-Imposteur** est un jeu de déduction sociale qui nécessite au moins **3 joueurs** autour du feu. Un joueur reçoit un mot légèrement différent des autres et doit passer inaperçu.
+
+## Fiche rapide
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| **Joueurs** | 3 joueurs minimum (tous les participants) |
+| **Temps de vote** | 60 secondes |
+| **Récompense** | +1 pt aux innocents si démasqué / +2 pts à l'imposteur s'il s'échappe |
+
+## Comment jouer
+
+<Steps>
+1. **Découvrir son mot** : Cliquez sur <span class="discord-element discord-btn-secondary">Voir mon mot secret</span>. Les campeurs innocents reçoivent le mot commun ; l'imposteur reçoit un mot différent.
+2. **Discuter** : Échangez dans le salon en donnant des indices subtils sans révéler directement votre mot.
+3. **Lancer le vote** : Quand la discussion est terminée, l'hôte clique sur <span class="discord-element discord-btn-primary"><Vote size={14} style={{ marginRight: '4px' }} /> Lancer la phase de vote</span>.
+4. **Voter contre le suspect** : Chaque joueur sélectionne un suspect dans <span class="discord-element discord-select">Sélectionne le suspect... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (impossible de voter pour soi-même).
+</Steps>
+
+## Résultat de la manche
+
+- **Imposteur démasqué** : chaque campeur innocent gagne **+1 pt**.
+- **Imposteur échappé** : l'imposteur remporte **+2 pts**.
+- À la fin de la révélation, utilisez <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (hôte) ou <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.
+
+<Aside type="note" title="Condition de déblocage">
+Si le lobby compte moins de 3 joueurs, l'option **Mini-Imposteur** affiche le nombre de joueurs manquants et ne peut pas être lancée.
+</Aside>

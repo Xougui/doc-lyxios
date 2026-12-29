@@ -1,0 +1,117 @@
+---
+slug: es/guides/feu-de-camp/index
+title: Hoguera
+description: Guía completa para iniciar una hoguera interactiva con /feudecamp, gestionar el lobby y descubrir los 8 mini-juegos de Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 0
+  badge:
+    text: Nuevo
+    variant: tip
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import { Candy, ChevronDown, Dices, FlameKindling, Repeat } from 'lucide-react';
+
+El comando `/feudecamp` enciende una **hoguera interactiva** en el canal donde se ejecuta. Hasta **10 participantes** pueden reunirse alrededor del fuego, avivar las llamas, asar malvaviscos y encadenar **8 mini-juegos** (duelos y juegos de grupo) con clasificación en vivo y resumen final.
+
+<Aside type="note" title="Idioma de la interfaz del bot">
+El bot aún no dispone de traducción al español para `/feudecamp`, por lo que los botones y menús desplegables mostrados en Discord conservan sus etiquetas originales en francés.
+</Aside>
+
+---
+
+## Iniciar una hoguera
+
+<Steps>
+1. **Ejecutar el comando**: Escribe `/feudecamp` en un canal de texto del servidor.
+2. **Unirse al círculo**: Haz clic en <span class="discord-element discord-btn-success">Rejoindre</span>. El autor del comando queda asignado automáticamente como **Hôte**.
+3. **Esperar participantes**: Se necesitan al menos **2 jugadores** para iniciar mini-juegos (**3+ jugadores** para Mini-Imposteur).
+4. **Elegir una actividad**: El anfitrión selecciona un juego en <span class="discord-element discord-select">Choisir un mini-jeu (Hôte) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> o pulsa <span class="discord-element discord-btn-primary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span>.
+</Steps>
+
+<Aside type="note" title="Límites y tiempos de espera">
+- `/feudecamp` solo funciona en servidores (cooldown de **30 segundos** por usuario).
+- Un usuario solo puede ser anfitrión de una hoguera activa por servidor, y solo puede haber una hoguera por canal.
+- Tras **15 minutos** de inactividad, el fuego se apaga automáticamente y el resumen se guarda.
+</Aside>
+
+---
+
+## Controles del lobby
+
+El lobby muestra la intensidad del fuego (**10 %** a **100 %**, inicializada en **70 %**), las partidas jugadas, el último evento y la clasificación en directo (puntos y malvaviscos).
+
+| Control | Interfaz Discord | Funcionamiento |
+| :--- | :--- | :--- |
+| **Unirse** | <span class="discord-element discord-btn-success">Rejoindre</span> | Añade al miembro al círculo (cambia a **Complet (10/10)** con 10 jugadores). |
+| **Salir** | <span class="discord-element discord-btn-secondary">Quitter</span> | Retira al miembro. Si el anfitrión sale y quedan jugadores, el rol pasa al siguiente participante. Si estaba solo, la hoguera se cierra. |
+| **Leña** | <span class="discord-element discord-btn-secondary"><FlameKindling size={14} style={{ marginRight: '4px' }} /> Bois</span> | Cooldown de **10 s**. Añade un tronco (**+15 %** de intensidad) con una pequeña historia. Eventos aleatorios: **bûche dorée** (+1 pt, 12 %) o **ráfaga de viento** (anula la ganancia, 10 %). |
+| **Malvavisco** | <span class="discord-element discord-btn-secondary"><Candy size={14} style={{ marginRight: '4px' }} /> Marshmallow</span> | Cooldown de **10 s**. Asa un malvavisco con un resultado aleatorio contabilizado en el resumen. |
+| **Selector de juego** | <span class="discord-element discord-select">Choisir un mini-jeu (Hôte) <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> | Solo para el anfitrión. Desactivado con menos de 2 jugadores. Cada partida reduce la intensidad del fuego un **10 %**. |
+| **Juego aleatorio** | <span class="discord-element discord-btn-primary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> | Solo para el anfitrión. Sortea un mini-juego elegible y selecciona a los jugadores. |
+| **Apagar el fuego** | <span class="discord-element discord-btn-danger">Éteindre le feu</span> | Solo para el anfitrión. Cierra el lobby y muestra el resumen final. |
+
+Durante una partida, el anfitrión puede usar <span class="discord-element discord-btn-secondary">Interrompre (Hôte)</span> para volver al lobby. Al final de una ronda de grupo, <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> y <span class="discord-element discord-btn-primary">Retourner autour du feu</span> permiten continuar.
+
+---
+
+## Mini-juegos de duelo (2 jugadores sorteados)
+
+<CardGrid>
+  <LinkCard
+    title="Puissance 4"
+    description="Conecta 4 fichas antes que tu rival (+2 pts, apuestas +1 pt)."
+    href="/es/guides/feu-de-camp/puissance-4/"
+  />
+  <LinkCard
+    title="Morpion"
+    description="Alinea 3 símbolos antes que tu rival (+2 pts, apuestas +1 pt)."
+    href="/es/guides/feu-de-camp/morpion/"
+  />
+  <LinkCard
+    title="Jeu des Bâtonnets (Nim)"
+    description="Retira 1, 2 o 3 troncos en tu turno sin tomar el último (+2 pts, apuestas +1 pt)."
+    href="/es/guides/feu-de-camp/jeu-des-batonnets/"
+  />
+  <LinkCard
+    title="Réflexe Étincelle"
+    description="No dispares en rojo, pulsa en cuanto cambie a verde (+2 pts, apuestas +1 pt)."
+    href="/es/guides/feu-de-camp/reflexe-etincelle/"
+  />
+</CardGrid>
+
+---
+
+## Mini-juegos de grupo
+
+<CardGrid>
+  <LinkCard
+    title="Pierre-Feuille-Ciseaux"
+    description="De 2 a 5 jugadores sorteados votan en secreto (+1 pt)."
+    href="/es/guides/feu-de-camp/pierre-feuille-ciseaux/"
+  />
+  <LinkCard
+    title="Mini-Imposteur"
+    description="3+ jugadores: debate y descubre la palabra intrusa (+1 pt inocentes / +2 pts impostor)."
+    href="/es/guides/feu-de-camp/mini-imposteur/"
+  />
+  <LinkCard
+    title="Vrai ou Faux"
+    description="Cuestionario rápido de 182 preguntas sin repetir por sesión (+1 a +4 pts)."
+    href="/es/guides/feu-de-camp/vrai-ou-faux/"
+  />
+  <LinkCard
+    title="Devine le nombre"
+    description="Encuentra el número secreto entre 1 y 100 (+2 pts más cercano / +3 pts exacto)."
+    href="/es/guides/feu-de-camp/devine-le-nombre/"
+  />
+</CardGrid>
+
+---
+
+## Persistencia de puntuaciones y estabilidad
+
+- **Persistencia SQLite**: al cerrar o expirar la hoguera, los puntos, malvaviscos asados y partidas jugadas se guardan para cada participante.
+- **Sesiones activas**: si el bot se reinicia, las hogueras huérfanas se cierran automáticamente con un aviso.
+- **Salida del servidor**: si un miembro abandona el servidor durante la sesión, el lobby o la partida en curso se actualiza automáticamente.

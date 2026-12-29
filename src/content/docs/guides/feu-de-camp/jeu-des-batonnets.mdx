@@ -1,0 +1,38 @@
+---
+slug: guides/feu-de-camp/jeu-des-batonnets
+title: Jeu des Bâtonnets
+description: Comment jouer au duel Jeu des Bâtonnets (Nim) autour du feu de camp sur Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 4
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Le **Jeu des Bâtonnets** (variante du **Nim**) est un duel de stratégie où l'objectif est d'éviter de retirer la toute dernière bûche du foyer.
+
+## Fiche rapide
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| **Joueurs** | 2 duellistes tirés au sort |
+| **Temps par tour** | 45 secondes |
+| **Récompense** | +2 pts au vainqueur |
+| **Paris spectateurs** | +1 pt par bon pronostic |
+
+## Comment jouer
+
+<Steps>
+1. **Mise en place** : 2 joueurs sont tirés au sort devant un tas de bûches.
+2. **Retirer des bûches** : À chaque tour, le joueur actif choisit <span class="discord-element discord-btn-secondary">Prendre 1</span>, <span class="discord-element discord-btn-secondary">Prendre 2</span> ou <span class="discord-element discord-btn-secondary">Prendre 3</span> avant la fin des **45 secondes**.
+3. **Condition de défaite** : **Celui qui prend la dernière bûche a perdu.** Son adversaire remporte **+2 pts**.
+</Steps>
+
+## Paris et revanche
+
+- Les spectateurs peuvent parier via <span class="discord-element discord-btn-secondary">Parier sur ...</span> (**+1 pt** en cas de bon pronostic).
+- À l'issue du duel, les duellistes ou l'hôte peuvent lancer une <span class="discord-element discord-btn-success">Revanche</span>.
+
+<Aside type="tip" title="Astuce de jeu">
+Pour forcer votre adversaire à prendre la dernière bûche, essayez de toujours lui laisser **5**, **9** ou **13** bûches à la fin de votre tour.
+</Aside>

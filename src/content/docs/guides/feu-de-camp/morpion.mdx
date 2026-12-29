@@ -1,0 +1,38 @@
+---
+slug: guides/feu-de-camp/morpion
+title: Morpion
+description: Comment jouer au duel Morpion autour du feu de camp sur Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Le **Morpion** oppose **2 joueurs tirés au sort** sur une grille rapide au coin du feu.
+
+## Fiche rapide
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| **Joueurs** | 2 duellistes tirés au sort |
+| **Temps par tour** | 45 secondes |
+| **Récompense** | +2 pts au vainqueur |
+| **Paris spectateurs** | +1 pt par bon pronostic |
+
+## Comment jouer
+
+<Steps>
+1. **Tirage des duellistes** : Lyxios désigne 2 joueurs au hasard (symbole bois vs symbole flamme).
+2. **Placer un symbole** : À votre tour, cliquez sur une case libre de la grille en moins de **45 secondes**.
+3. **Fin de partie** : Le premier à aligner **3 symboles** gagne **+2 pts**. En cas de grille complète sans alignement, c'est un match nul. Un dépassement de temps entraîne une défaite par forfait.
+</Steps>
+
+## Paris et revanche
+
+- Les spectateurs peuvent miser sur un joueur avec <span class="discord-element discord-btn-secondary">Parier sur ...</span> pour tenter de gagner **+1 pt**.
+- En fin de partie, les duellistes ou l'hôte peuvent cliquer sur <span class="discord-element discord-btn-success">Revanche</span> ou revenir au lobby.
+
+<Aside type="note" title="Interruption">
+Seul l'hôte peut interrompre un duel en cours avec <span class="discord-element discord-btn-secondary">Interrompre (Hôte)</span>.
+</Aside>

@@ -167,7 +167,15 @@ export default defineConfig({
 					label: 'Autres fonctionnalités',
 					translations: { en: 'Other Features', es: 'Otras Funciones' },
 					collapsed: true,
-					items: [{ autogenerate: { directory: 'guides/autres' } }]
+					items: [
+						{ autogenerate: { directory: 'guides/autres' } },
+						{
+							label: 'Feu de camp',
+							translations: { en: 'Campfire', es: 'Hoguera' },
+							collapsed: true,
+							items: [{ autogenerate: { directory: 'guides/feu-de-camp' } }]
+						}
+					]
 				},
 				{
 					label: 'Légal & Informations',

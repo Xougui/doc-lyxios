@@ -1,0 +1,40 @@
+---
+slug: guides/feu-de-camp/devine-le-nombre
+title: Devine le nombre
+description: Comment jouer au mini-jeu Devine le nombre autour du feu de camp sur Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 8
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat } from 'lucide-react';
+
+**Devine le nombre** défie **tous les participants** autour du feu de trouver un nombre secret compris entre **1 et 100**.
+
+## Fiche rapide
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| **Joueurs** | Tous les participants |
+| **Temps limite** | 45 secondes |
+| **Plus proche** | +2 pts |
+| **Nombre exact** | +3 pts |
+
+## Comment jouer
+
+<Steps>
+1. **Ouvrir le formulaire** : Cliquez sur <span class="discord-element discord-btn-primary">Proposer un nombre</span>.
+2. **Saisir votre proposition** : Dans la fenêtre modale, entrez un nombre entier entre **1** et **100** et validez. Votre proposition reste secrète.
+3. **Révélation** : Une fois tous les joueurs inscrits (ou à la fin des **45 secondes**), Lyxios dévoile le nombre secret, l'écart de chaque participant et les gagnants.
+</Steps>
+
+## Attribution des points
+
+- **Pile poil** : toute personne ayant trouvé le nombre exact remporte **+3 pts**.
+- **Plus proche** : à défaut, le ou les joueurs les plus proches (même écart) remportent **+2 pts**.
+- Si personne n'envoie de proposition dans les temps, la manche se termine sans point.
+
+<Aside type="tip" title="Fin de manche">
+Relancez une manche avec <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, changez de jeu avec <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (hôte) ou cliquez sur <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.
+</Aside>

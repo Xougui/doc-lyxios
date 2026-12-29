@@ -1,0 +1,40 @@
+---
+slug: guides/feu-de-camp/reflexe-etincelle
+title: Réflexe Étincelle
+description: Comment jouer au duel Réflexe Étincelle (rouge/vert) autour du feu de camp sur Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 6
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Le **Réflexe Étincelle** met à l'épreuve la rapidité et le sang-froid de **2 duellistes tirés au sort** autour d'un signal **rouge / vert**.
+
+## Fiche rapide
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| **Joueurs** | 2 duellistes tirés au sort |
+| **Préparation** | 60 secondes |
+| **Phase de tir** | 30 secondes max après le vert |
+| **Récompense** | +2 pts au vainqueur |
+| **Paris spectateurs** | +1 pt par bon pronostic (ouverts pendant la préparation) |
+
+## Comment jouer
+
+<Steps>
+1. **Préparation (60 s)** : Les deux duellistes doivent cliquer sur <span class="discord-element discord-btn-success">Je suis prêt !</span>. Pendant cette phase, les spectateurs peuvent parier via <span class="discord-element discord-btn-secondary">Parier sur ...</span>. Les paris se ferment dès le début du duel.
+2. **Signal rouge** : Une image **rouge** s'affiche. **Ne cliquez surtout pas** sur le bouton de tir ! Un faux départ entraîne une élimination immédiate et la victoire de l'adversaire.
+3. **Signal vert** : Dès que l'image passe au **vert**, le premier duelliste qui appuie sur le bouton de tir remporte le duel (**+2 pts**).
+</Steps>
+
+## Cas particuliers
+
+- Si un seul duelliste clique sur **Je suis prêt !** avant la fin des **60 secondes**, il gagne par forfait.
+- Si aucun duelliste n'est prêt, le duel est annulé.
+- Si personne ne tire dans les **30 secondes** suivant le signal vert, la manche se termine sur un match nul.
+
+<Aside type="caution" title="Attention au faux départ">
+Appuyer sur le bouton de tir pendant que l'image est encore rouge donne immédiatement la victoire (+2 pts) à votre adversaire.
+</Aside>

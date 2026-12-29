@@ -1,0 +1,38 @@
+---
+slug: en/guides/feu-de-camp/puissance-4
+title: Connect 4
+description: How to play Connect 4 Duel around the campfire on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Connect 4** pits **2 randomly drawn players** against each other in a duel. Other participants can bet on the winner.
+
+## Quick reference
+
+| Setting | Value |
+| :--- | :--- |
+| **Players** | 2 drawn duelists |
+| **Turn timer** | 45 seconds |
+| **Reward** | +2 pts to the winner |
+| **Spectator bets** | +1 pt per correct bet |
+
+## How to play
+
+<Steps>
+1. **Duel starts**: Lyxios draws 2 players (red discs vs yellow discs).
+2. **Take turns**: On each turn, the active player drops a disc into a non-full column within **45 seconds**.
+3. **Win or draw**: The first to connect **4 discs** (horizontally, vertically, or diagonally) wins. Running out of time forfeits the duel.
+</Steps>
+
+## Betting and rematch
+
+- Spectators around the fire can click <span class="discord-element discord-btn-secondary">Bet on ...</span> during the duel (duelists cannot bet).
+- After the match, either duelist or the host can start a <span class="discord-element discord-btn-success">Rematch</span> or click <span class="discord-element discord-btn-primary">Back to campfire</span>.
+
+<Aside type="note" title="Stopping a duel">
+During a duel, only the host can cancel it using <span class="discord-element discord-btn-secondary">Stop (Host)</span>.
+</Aside>

@@ -1,0 +1,40 @@
+---
+slug: en/guides/feu-de-camp/devine-le-nombre
+title: Guess the Number
+description: How to play Guess the Number around the campfire on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 8
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat } from 'lucide-react';
+
+**Guess the Number** challenges **all participants** around the fire to find a secret integer between **1 and 100**.
+
+## Quick reference
+
+| Setting | Value |
+| :--- | :--- |
+| **Players** | All participants |
+| **Time limit** | 45 seconds |
+| **Closest guess** | +2 pts |
+| **Exact hit** | +3 pts |
+
+## How to play
+
+<Steps>
+1. **Open the form**: Click <span class="discord-element discord-btn-primary">Submit a number</span>.
+2. **Enter your guess**: Type an integer from **1** to **100** in the modal and submit. Your guess remains secret.
+3. **Reveal**: Once everyone submits (or after **45 seconds**), Lyxios reveals the secret number, each player's distance, and the winners.
+</Steps>
+
+## Scoring
+
+- **Exact hit**: anyone who hits the exact number wins **+3 pts**.
+- **Closest**: otherwise, the closest player(s) (tied for smallest distance) win **+2 pts**.
+- If no guesses are received in time, no points are awarded.
+
+<Aside type="tip" title="End of round">
+Play again with <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Play again</span>, switch games with <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Random game</span> (host), or click <span class="discord-element discord-btn-primary">Back to campfire</span>.
+</Aside>

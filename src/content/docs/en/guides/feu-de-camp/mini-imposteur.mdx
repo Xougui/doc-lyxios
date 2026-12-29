@@ -1,0 +1,40 @@
+---
+slug: en/guides/feu-de-camp/mini-imposteur
+title: Mini-Impostor
+description: How to play Campfire Mini-Impostor on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { ChevronDown, Dices, Repeat, Vote } from 'lucide-react';
+
+**Mini-Impostor** is a social deduction game requiring at least **3 players** around the fire. One player receives a slightly different word and must blend in.
+
+## Quick reference
+
+| Setting | Value |
+| :--- | :--- |
+| **Players** | 3+ players (all participants) |
+| **Voting timer** | 60 seconds |
+| **Reward** | +1 pt to innocents if caught / +2 pts to the impostor if escaped |
+
+## How to play
+
+<Steps>
+1. **Check your secret word**: Click <span class="discord-element discord-btn-secondary">View my secret word</span>. Innocent campers get the common word; the impostor gets a different word.
+2. **Discuss**: Chat in the channel using subtle clues without giving away your word directly.
+3. **Start voting**: Once ready, the host clicks <span class="discord-element discord-btn-primary"><Vote size={14} style={{ marginRight: '4px' }} /> Start voting phase</span>.
+4. **Vote for a suspect**: Each player picks someone from <span class="discord-element discord-select">Select a suspect... <ChevronDown size={14} style={{ marginLeft: '4px' }} /></span> (you cannot vote for yourself).
+</Steps>
+
+## Round outcome
+
+- **Impostor caught**: each innocent camper earns **+1 pt**.
+- **Impostor escaped**: the impostor earns **+2 pts**.
+- After the reveal, click <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Play again</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Random game</span> (host), or <span class="discord-element discord-btn-primary">Back to campfire</span>.
+
+<Aside type="note" title="Unlock requirement">
+If the lobby has fewer than 3 players, the **Mini-Impostor** option shows how many players are missing and cannot be launched.
+</Aside>

@@ -1,0 +1,39 @@
+---
+slug: guides/feu-de-camp/pierre-feuille-ciseaux
+title: Pierre-Feuille-Ciseaux
+description: Comment jouer au mini-jeu Pierre-Feuille-Ciseaux autour du feu de camp sur Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat, Scissors } from 'lucide-react';
+
+Le **Pierre-Feuille-Ciseaux** sélectionne entre **2 et 5 joueurs au hasard** parmi les participants du feu de camp pour un vote secret et simultané.
+
+## Fiche rapide
+
+| Paramètre | Valeur |
+| :--- | :--- |
+| **Joueurs** | 2 à 5 joueurs tirés au sort |
+| **Temps limite** | 60 secondes |
+| **Récompense** | +1 pt par gagnant |
+
+## Comment jouer
+
+<Steps>
+1. **Tirage au sort** : Dès le lancement, Lyxios désigne 2 à 5 participants. Seuls ces joueurs peuvent voter.
+2. **Choix secret** : Chaque joueur clique sur <span class="discord-element discord-btn-secondary">Pierre</span>, <span class="discord-element discord-btn-secondary">Feuille</span> ou <span class="discord-element discord-btn-secondary"><Scissors size={14} style={{ marginRight: '4px' }} /> Ciseaux</span>. Le choix est enregistré en secret et confirmé par un message éphémère.
+3. **Révélation** : Une fois que tous les joueurs ont voté (ou à la fin des **60 secondes**), les coups sont dévoilés en même temps.
+</Steps>
+
+## Règles de victoire
+
+- La **Pierre** bat les **Ciseaux**, la **Feuille** bat la **Pierre**, les **Ciseaux** battent la **Feuille**.
+- **Égalité générale** : aucun point n'est distribué si tous les joueurs ayant voté ont choisi le même signe ou si les 3 signes ont été joués.
+- Si personne ne joue avant la fin du minuteur, la manche se termine sans gagnant.
+
+<Aside type="tip" title="Fin de manche">
+Enchaînez facilement avec <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Rejouer</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Jeu au sort</span> (hôte) ou <span class="discord-element discord-btn-primary">Retourner autour du feu</span>.
+</Aside>

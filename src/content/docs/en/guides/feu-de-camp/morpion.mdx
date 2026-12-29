@@ -1,0 +1,38 @@
+---
+slug: en/guides/feu-de-camp/morpion
+title: Tic-Tac-Toe
+description: How to play Campfire Tic-Tac-Toe on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Tic-Tac-Toe** pits **2 randomly drawn players** against each other on a fast grid by the campfire.
+
+## Quick reference
+
+| Setting | Value |
+| :--- | :--- |
+| **Players** | 2 drawn duelists |
+| **Turn timer** | 45 seconds |
+| **Reward** | +2 pts to the winner |
+| **Spectator bets** | +1 pt per correct bet |
+
+## How to play
+
+<Steps>
+1. **Duelist draw**: Lyxios picks 2 players at random (wood symbol vs flame symbol).
+2. **Place a symbol**: On your turn, click an empty cell within **45 seconds**.
+3. **End of duel**: The first to align **3 symbols** earns **+2 pts**. A full board with no alignment is a draw. Timing out results in a forfeit loss.
+</Steps>
+
+## Betting and rematch
+
+- Spectators can bet on either player with <span class="discord-element discord-btn-secondary">Bet on ...</span> to earn **+1 pt**.
+- At the end of the duel, either duelist or the host can click <span class="discord-element discord-btn-success">Rematch</span> or return to the lobby.
+
+<Aside type="note" title="Stopping a duel">
+Only the host can stop a duel in progress with <span class="discord-element discord-btn-secondary">Stop (Host)</span>.
+</Aside>

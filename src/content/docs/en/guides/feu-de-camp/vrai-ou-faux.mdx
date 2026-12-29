@@ -1,0 +1,44 @@
+---
+slug: en/guides/feu-de-camp/vrai-ou-faux
+title: True or False
+description: How to play the True or False quiz around the campfire on Lyxios.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import { Dices, Repeat } from 'lucide-react';
+
+**True or False** is a fast quiz open to **all players** around the fire, drawing from **182 questions** with random difficulty levels and duplicate protection per session.
+
+## Quick reference
+
+| Setting | Value |
+| :--- | :--- |
+| **Players** | All participants |
+| **Time limit** | 30 seconds |
+| **Base points** | +1 (Easy), +2 (Medium), +3 (Hard) |
+| **Speed bonus** | +1 pt for the fastest correct answer (up to +4 pts) |
+
+## How to play
+
+<Steps>
+1. **Read the statement**: Lyxios displays a question along with its difficulty and optional category.
+2. **Answer secretly**: Each player clicks <span class="discord-element discord-btn-success">TRUE</span> or <span class="discord-element discord-btn-danger">FALSE</span> within **30 seconds**.
+3. **Explanation & points**: Once everyone answers (or time expires), the correct answer, explanation, and awarded points appear.
+</Steps>
+
+## Difficulty and scoring
+
+| Difficulty | Base points | With speed bonus |
+| :--- | :--- | :--- |
+| **Easy** | +1 pt | +2 pts |
+| **Medium** | +2 pts | +3 pts |
+| **Hard** | +3 pts | +4 pts |
+
+<Aside type="tip" title="No duplicates">
+The same question will never repeat during the same campfire session.
+</Aside>
+
+At the end of the round, use <span class="discord-element discord-btn-success"><Repeat size={14} style={{ marginRight: '4px' }} /> Play again</span>, <span class="discord-element discord-btn-secondary"><Dices size={14} style={{ marginRight: '4px' }} /> Random game</span> (host), or <span class="discord-element discord-btn-primary">Back to campfire</span>.
