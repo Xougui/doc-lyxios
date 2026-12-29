@@ -1435,3 +1435,7 @@ html[data-theme="light"][data-has-hero]:not([data-has-sidebar]) .hero .sl-link-b
 :root[data-theme="light"] .sidebar-new-pill:hover {
   background: #ffffff;
 }
+
+a[href$="/rss.xml"] {
+    display: none !important;
+}
