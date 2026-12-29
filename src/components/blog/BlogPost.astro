@@ -29,6 +29,10 @@ const readingTime = getReadingTime(post.body);
 const wordCount = getWordCount(post.body);
 const authorId = post.data.authors[0];
 const author = (authorId ? BLOG_AUTHORS[authorId] : undefined) ?? BLOG_AUTHORS.xougui;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://doc.lyxios.fr';
+const postUrl = `${site}${getPostUrl(post, locale)}`;
+const translateEnUrl = `https://translate.google.com/translate?sl=fr&tl=en&u=${encodeURIComponent(postUrl)}`;
+const translateEsUrl = `https://translate.google.com/translate?sl=fr&tl=es&u=${encodeURIComponent(postUrl)}`;
 const showUpdated =
 	post.data.lastUpdated &&
 	post.data.lastUpdated.toISOString().slice(0, 10) !== post.data.date.toISOString().slice(0, 10);
@@ -42,13 +46,25 @@ const showUpdated =
 >
 	<article class="post-shell">
 		<div class="lyx-container post-container">
-			<a class="post-back" href={`${blogPath}/`}>
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<path d="M19 12H5"></path>
-					<path d="m12 19-7-7 7-7"></path>
-				</svg>
-				<span>{strings.backToBlog}</span>
-			</a>
+			<div class="post-top-bar">
+				<a class="post-back" href={`${blogPath}/`}>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M19 12H5"></path>
+						<path d="m12 19-7-7 7-7"></path>
+					</svg>
+					<span>{strings.backToBlog}</span>
+				</a>
+
+				<div class="post-translate">
+					<a href={translateEnUrl} target="_blank" rel="noopener noreferrer" class="post-translate-link">
+						Translate (EN)
+					</a>
+					<span class="post-dot" aria-hidden="true">·</span>
+					<a href={translateEsUrl} target="_blank" rel="noopener noreferrer" class="post-translate-link">
+						Traducir (ES)
+					</a>
+				</div>
+			</div>
 
 			<header class="post-header">
 				<div class="post-meta-top">
@@ -137,6 +153,15 @@ const showUpdated =
 		max-width: 780px;
 	}
 
+	.post-top-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		margin-bottom: 2rem;
+	}
+
 	.post-back {
 		display: inline-flex;
 		align-items: center;
@@ -145,8 +170,26 @@ const showUpdated =
 		font-weight: 600;
 		color: var(--lyx-text-muted);
 		text-decoration: none;
-		margin-bottom: 2rem;
 		transition: color 0.16s ease, transform 0.16s ease;
+	}
+
+	.post-translate {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.84rem;
+		color: var(--lyx-text-muted);
+	}
+
+	.post-translate-link {
+		color: var(--lyx-text-muted);
+		text-decoration: none;
+		font-weight: 500;
+		transition: color 0.15s ease;
+	}
+
+	.post-translate-link:hover {
+		color: var(--lyx-accent);
 	}
 
 	.post-back:hover {
