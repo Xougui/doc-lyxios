@@ -33,17 +33,13 @@ content:
         default: false
       - name: authors
         label: Auteurs
-        type: list
+        type: string
+        list: true
         default: ["xougui"]
-        field:
-          name: author
-          type: string
       - name: tags
         label: Étiquettes
-        type: list
-        field:
-          name: tag
-          type: string
+        type: string
+        list: true
       - name: cover
         label: Image de couverture
         type: image
@@ -85,17 +81,13 @@ content:
         default: false
       - name: authors
         label: Authors
-        type: list
+        type: string
+        list: true
         default: ["xougui"]
-        field:
-          name: author
-          type: string
       - name: tags
         label: Tags
-        type: list
-        field:
-          name: tag
-          type: string
+        type: string
+        list: true
       - name: cover
         label: Cover image
         type: image
@@ -137,17 +129,13 @@ content:
         default: false
       - name: authors
         label: Autores
-        type: list
+        type: string
+        list: true
         default: ["xougui"]
-        field:
-          name: author
-          type: string
       - name: tags
         label: Etiquetas
-        type: list
-        field:
-          name: tag
-          type: string
+        type: string
+        list: true
       - name: cover
         label: Imagen de portada
         type: image
