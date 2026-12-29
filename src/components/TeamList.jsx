@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Heart } from 'lucide-react';
 
 export default function TeamList() {
     const [staffData, setStaffData] = useState([]);
@@ -49,7 +50,8 @@ export default function TeamList() {
         },
         '1259142127875657759': {
             roles: ["Gérant Blacklist"],
-            desc: "Il aime un peu trop le fromage... Mais vous inquiétez pas, il gère la Blacklist avec sérieux !",
+            desc: "Il aime un peu trop le fromage... Mais vous inquiétez pas, il gère la Blacklist avec sérieux ! Plus actif sur Discord, il reste tout de même dans notre équipe.",
+            heart: true,
             social: []
         },
         '1402631368806109255': {
@@ -58,8 +60,13 @@ export default function TeamList() {
             social: []
         },
         '1421504705535803463': {
-            roles: ["Community Manager Test"],
+            roles: ["Community Manager"],
             desc: "Il aide également à la visibilité et à la gestion de la communauté Lyxios.",
+            social: []
+        },
+        '1525205870416494622': {
+            roles: ["Gérant Blacklist"],
+            desc: "Chargé de la gestion de la Blacklist, il veille à la sécurité de la communauté.",
             social: []
         }
     };
@@ -191,7 +198,17 @@ export default function TeamList() {
                                 {member.avatar_decoration_url && <img src={member.avatar_decoration_url} alt="Decoration" className="staff-decoration" />}
                             </div>
                             <div className="staff-identity">
-                                <div className="staff-name" title={member.display_name || member.name}>{member.display_name || member.name}</div>
+                                <div className="staff-name" title={member.display_name || member.name}>
+                                    {member.display_name || member.name}
+                                    {info.heart && (
+                                        <Heart
+                                            size={16}
+                                            color="#e74c3c"
+                                            aria-label="Membre de l'équipe (inactif sur Discord)"
+                                            style={{ display: 'inline', marginLeft: '0.45rem', verticalAlign: 'middle' }}
+                                        />
+                                    )}
+                                </div>
                                 {info.social && info.social.length > 0 && (
                                     <div className="staff-social">
                                         {info.social.map((s, i) => (
