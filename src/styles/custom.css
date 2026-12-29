@@ -123,13 +123,59 @@ a[aria-current="page"]:hover,
     opacity: 1 !important;
 }
 
+:root {
+    --lyxios-overlay-r: 68;
+    --lyxios-overlay-g: 128;
+    --lyxios-overlay-b: 92;
+    --lyxios-overlay-a: 0.18;
+    --bg-primary-transparent: rgba(18, 18, 20, 0);
+}
+
+:root[data-theme="light"] {
+    --lyxios-overlay-r: 68;
+    --lyxios-overlay-g: 128;
+    --lyxios-overlay-b: 92;
+    --lyxios-overlay-a: 0.12;
+    --bg-primary-transparent: rgba(239, 246, 242, 0);
+}
+
 body {
     background-color: var(--bg-primary);
     background-image:
-        radial-gradient(circle at 15% 50%, rgba(16, 86, 102, 0.12), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(90, 170, 112, 0.08), transparent 25%);
-    background-attachment: fixed;
+        linear-gradient(
+            to bottom,
+            var(--bg-primary-transparent) 45%,
+            var(--bg-primary) 100%
+        ),
+        linear-gradient(
+            215deg,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), var(--lyxios-overlay-a)) 0%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), calc(var(--lyxios-overlay-a) * 0.55)) 18%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), calc(var(--lyxios-overlay-a) * 0.22)) 36%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), calc(var(--lyxios-overlay-a) * 0.06)) 54%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), 0) 72%
+        ),
+        radial-gradient(
+            ellipse at 12% 0%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), var(--lyxios-overlay-a)) 0%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), calc(var(--lyxios-overlay-a) * 0.45)) 26%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), calc(var(--lyxios-overlay-a) * 0.12)) 52%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), 0) 74%
+        );
+    background-position: 0 0, 0 0, 0 0;
+    background-size: 100% 68rem, 100% 68rem, 100% 68rem;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
     transition: background-color 0.3s ease;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .page:not(:has(img[src*="404_svg"])):not(:has(img[src*="500_svg"])) {
+    background:
+        radial-gradient(
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), var(--lyxios-overlay-a)) 0%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), calc(var(--lyxios-overlay-a) * 0.3)) 38%,
+            rgba(var(--lyxios-overlay-r), var(--lyxios-overlay-g), var(--lyxios-overlay-b), 0) 70%
+        ) no-repeat 50% calc(100% + 20rem) / 60rem 30rem;
 }
 
 ::-webkit-scrollbar {
@@ -1077,6 +1123,109 @@ starlight-theme-select .icon {
 site-search button[data-open-modal] {
     position: relative;
     z-index: 1;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) header.header {
+    transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+html[data-has-hero]:not([data-has-sidebar]):not([data-scrolled="true"]) header.header {
+    background-color: transparent !important;
+    border-bottom-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html[data-has-hero]:not([data-has-sidebar])[data-scrolled="true"] header.header {
+    background-color: rgba(18, 18, 20, 0.8) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html[data-theme="light"][data-has-hero]:not([data-has-sidebar])[data-scrolled="true"] header.header {
+    background-color: rgba(239, 246, 242, 0.82) !important;
+    border-bottom: 1px solid rgba(55, 106, 69, 0.14) !important;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .content-panel:first-of-type:not(:has(img[src*="404_svg"])):not(:has(img[src*="500_svg"])) {
+    background: transparent;
+    border: none;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .hero:not(:has(img[src*="404_svg"])):not(:has(img[src*="500_svg"])) {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    position: relative;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .hero:not(:has(img[src*="404_svg"])):not(:has(img[src*="500_svg"])) img {
+    filter: drop-shadow(0 0 48px rgba(80, 132, 95, 0.35));
+}
+
+html[data-theme="light"][data-has-hero]:not([data-has-sidebar]) .hero:not(:has(img[src*="404_svg"])):not(:has(img[src*="500_svg"])) img {
+    filter: drop-shadow(0 14px 28px rgba(55, 106, 69, 0.16));
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .sl-markdown-content h2::before,
+html[data-has-hero]:not([data-has-sidebar]) .sl-markdown-content h3::before,
+html[data-has-hero]:not([data-has-sidebar]) .sl-markdown-content h4::before {
+    content: none;
+    margin-right: 0;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .sl-markdown-content h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 1.6rem;
+    letter-spacing: 0.02em;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .sl-link-card {
+    background-color: var(--sl-color-bg-nav);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.35rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="light"][data-has-hero]:not([data-has-sidebar]) .sl-link-card {
+    border-color: rgba(55, 106, 69, 0.14);
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .sl-link-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-lyxios-green-400);
+    background-color: rgba(80, 132, 95, 0.1);
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="light"][data-has-hero]:not([data-has-sidebar]) .sl-link-card:hover {
+    border-color: var(--color-lyxios-green-600);
+    background-color: rgba(55, 106, 69, 0.06);
+    box-shadow: 0 10px 24px -12px rgba(55, 106, 69, 0.22);
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .sl-link-card:hover .icon {
+    color: var(--color-lyxios-green-300);
+    transform: translateX(2px);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+html[data-theme="light"][data-has-hero]:not([data-has-sidebar]) .sl-link-card:hover .icon {
+    color: var(--color-lyxios-green-700);
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .hero .sl-link-button.minimal {
+    color: var(--sl-color-text);
+    transition: color 0.2s ease;
+}
+
+html[data-has-hero]:not([data-has-sidebar]) .hero .sl-link-button.minimal:hover {
+    color: var(--color-lyxios-green-300);
+}
+
+html[data-theme="light"][data-has-hero]:not([data-has-sidebar]) .hero .sl-link-button.minimal:hover {
+    color: var(--color-lyxios-green-700);
 }
 
 

@@ -11,24 +11,71 @@ hero:
     - text: Comenzar
       link: /es/guides/demarrage/introduction/
       icon: right-arrow
-lastUpdated: 2026-07-22
+    - text: Explorar módulos
+      link: /es/guides/modules/
+      icon: open-book
+      variant: minimal
+lastUpdated: 2026-12-29
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-## Próximos pasos
+## Inicio rápido
 
-<CardGrid stagger>
-	<Card title="Primeros pasos" icon="rocket">
-		Consulta la guía de inicio para añadir el bot a tu servidor.
-	</Card>
-	<Card title="Funcionalidades" icon="star">
-		Descubre la lista completa de comandos y módulos disponibles.
-	</Card>
-	<Card title="Configuración" icon="setting">
-		Aprende a configurar el bot para adaptarlo a tus necesidades.
-	</Card>
-	<Card title="Soporte" icon="discord">
-		¿Necesitas ayuda? Únete a nuestra comunidad para resolver tus dudas.
-	</Card>
+<CardGrid>
+	<LinkCard
+		title="Invitar al bot"
+		description="Añade Lyxios a tu servidor y revisa los permisos necesarios."
+		href="/es/guides/demarrage/invite/"
+	/>
+	<LinkCard
+		title="Comandos"
+		description="Consulta la lista completa de comandos y sus parámetros."
+		href="/es/commandes/"
+	/>
+	<LinkCard
+		title="Módulos"
+		description="Configura cada módulo desde el comando /config en Discord."
+		href="/es/guides/modules/"
+	/>
+	<LinkCard
+		title="Soporte"
+		description="¿Necesitas ayuda? Únete a nuestro servidor de Discord para resolver tus dudas."
+		href="https://discord.gg/RZHrtzwUC2"
+	/>
+</CardGrid>
+
+## Explorar por categoría
+
+<CardGrid>
+	<LinkCard
+		title="Seguridad & Protección"
+		description="Captcha matemático y expulsión automática mediante la lista negra global."
+		href="/es/guides/modules/captcha/"
+	/>
+	<LinkCard
+		title="Bienvenida & Mensajería"
+		description="Mensajes y banners de bienvenida dinámicos para los nuevos miembros."
+		href="/es/guides/modules/bienvenue/"
+	/>
+	<LinkCard
+		title="Participación & Recompensas"
+		description="Asignación automática de roles al entrar, por estado o al impulsar el servidor."
+		href="/es/guides/modules/auto-role/"
+	/>
+	<LinkCard
+		title="Administración & Gestión"
+		description="Tickets con transcripciones, registros detallados, contadores y organigrama del equipo."
+		href="/es/guides/modules/tickets/"
+	/>
+	<LinkCard
+		title="Utilidades & Visibilidad"
+		description="Recordatorios de bump en Disboard y canales de voz temporales automáticos."
+		href="/es/guides/modules/rappels-de-bump/"
+	/>
+	<LinkCard
+		title="Hoguera"
+		description="Minijuegos interactivos para animar tu comunidad directamente en Discord."
+		href="/es/guides/feu-de-camp/"
+	/>
 </CardGrid>

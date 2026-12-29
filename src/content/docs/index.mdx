@@ -2,7 +2,7 @@
 slug: index
 title: Documentation de Lyxios
 description: Le guide complet pour configurer et utiliser Lyxios.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+template: splash
 hero:
   tagline: Tout ce dont vous avez besoin pour installer, configurer et utiliser le bot sur votre serveur.
   image:
@@ -11,24 +11,71 @@ hero:
     - text: Commencer
       link: /guides/demarrage/introduction/
       icon: right-arrow
-lastUpdated: 2026-07-16
+    - text: Explorer les modules
+      link: /guides/modules/
+      icon: open-book
+      variant: minimal
+lastUpdated: 2026-12-29
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-## Prochaines étapes
+## Démarrage rapide
 
-<CardGrid stagger>
-	<Card title="Premiers pas" icon="rocket">
-		Consultez le guide de démarrage pour ajouter le bot à votre serveur.
-	</Card>
-	<Card title="Fonctionnalités" icon="star">
-		Découvrez la liste complète des commandes et des modules disponibles.
-	</Card>
-	<Card title="Configuration" icon="setting">
-		Apprenez à configurer le bot pour qu'il corresponde parfaitement à vos besoins.
-	</Card>
-	<Card title="Support" icon="discord">
-		Besoin d'aide ? Rejoignez notre communauté pour poser vos questions.
-	</Card>
+<CardGrid>
+	<LinkCard
+		title="Inviter le bot"
+		description="Ajoutez Lyxios à votre serveur et vérifiez les permissions nécessaires."
+		href="/guides/demarrage/invite/"
+	/>
+	<LinkCard
+		title="Commandes"
+		description="Consultez la liste complète des commandes et de leurs paramètres."
+		href="/commandes/"
+	/>
+	<LinkCard
+		title="Modules"
+		description="Configurez chaque module depuis la commande /config sur Discord."
+		href="/guides/modules/"
+	/>
+	<LinkCard
+		title="Support"
+		description="Besoin d'aide ? Rejoignez notre serveur Discord pour poser vos questions."
+		href="https://discord.gg/RZHrtzwUC2"
+	/>
+</CardGrid>
+
+## Explorer par catégorie
+
+<CardGrid>
+	<LinkCard
+		title="Sécurité & Protection"
+		description="Captcha mathématique et expulsion automatique via la blacklist globale."
+		href="/guides/modules/captcha/"
+	/>
+	<LinkCard
+		title="Accueil & Messagerie"
+		description="Messages et bannières de bienvenue dynamiques pour les nouveaux membres."
+		href="/guides/modules/bienvenue/"
+	/>
+	<LinkCard
+		title="Engagement & Récompenses"
+		description="Attribution automatique de rôles à l'arrivée, sur statut ou lors d'un boost."
+		href="/guides/modules/auto-role/"
+	/>
+	<LinkCard
+		title="Administration & Gestion"
+		description="Tickets avec transcripts, logs détaillés, compteurs et organigramme staff."
+		href="/guides/modules/tickets/"
+	/>
+	<LinkCard
+		title="Utilitaires & Visibilité"
+		description="Rappels de bump Disboard et salons vocaux temporaires automatiques."
+		href="/guides/modules/rappels-de-bump/"
+	/>
+	<LinkCard
+		title="Feu de camp"
+		description="Mini-jeux interactifs pour animer votre communauté directement sur Discord."
+		href="/guides/feu-de-camp/"
+	/>
 </CardGrid>

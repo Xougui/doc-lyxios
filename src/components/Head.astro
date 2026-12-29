@@ -17,5 +17,16 @@ const { head } = Astro.locals.starlightRoute;
         details.open = true;
       }
     });
+
+    const updateHeaderScroll = () => {
+      if (window.scrollY > 10) {
+        document.documentElement.dataset.scrolled = 'true';
+      } else {
+        delete document.documentElement.dataset.scrolled;
+      }
+    };
+
+    updateHeaderScroll();
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
   });
 </script>
