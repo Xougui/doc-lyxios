@@ -116,6 +116,7 @@ export default defineConfig({
 			],
 			sidebar: [
 				{ label: 'Accueil', translations: { en: 'Home', es: 'Inicio' }, link: '/' },
+				{ label: 'Blog', translations: { en: 'Blog', es: 'Blog' }, link: '/blog/' },
 				{
 					label: 'Démarrage',
 					translations: { en: 'Getting Started', es: 'Inicio Rápido' },

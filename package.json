@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "npm run limit-badges && astro build",
+    "build": "npm run limit-badges && npm run fetch-footer && astro build",
+    "fetch-footer": "node scripts/fetch-footer.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "node scripts/limit-badges.mjs --check && astro check",

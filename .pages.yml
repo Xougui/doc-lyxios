@@ -1,0 +1,160 @@
+media:
+  input: public/blog
+  output: /blog
+
+content:
+  - name: blog-fr
+    label: Blog (FR)
+    type: collection
+    path: src/content/blog/fr
+    format: yaml-frontmatter
+    filename: "{fields.date}-{primary}.mdx"
+    view:
+      fields: [title, date, featured, draft, tags]
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date de publication
+        type: date
+        required: true
+      - name: lastUpdated
+        label: Dernière mise à jour
+        type: date
+      - name: featured
+        label: À la une
+        type: boolean
+        default: false
+      - name: draft
+        label: Brouillon
+        type: boolean
+        default: false
+      - name: authors
+        label: Auteurs
+        type: list
+        default: ["xougui"]
+        field:
+          name: author
+          type: string
+      - name: tags
+        label: Étiquettes
+        type: list
+        field:
+          name: tag
+          type: string
+      - name: cover
+        label: Image de couverture
+        type: image
+      - name: excerpt
+        label: Résumé
+        type: text
+        required: true
+      - name: body
+        label: Contenu
+        type: rich-text
+
+  - name: blog-en
+    label: Blog (EN)
+    type: collection
+    path: src/content/blog/en
+    format: yaml-frontmatter
+    filename: "{fields.date}-{primary}.mdx"
+    view:
+      fields: [title, date, featured, draft, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+      - name: lastUpdated
+        label: Last updated
+        type: date
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: authors
+        label: Authors
+        type: list
+        default: ["xougui"]
+        field:
+          name: author
+          type: string
+      - name: tags
+        label: Tags
+        type: list
+        field:
+          name: tag
+          type: string
+      - name: cover
+        label: Cover image
+        type: image
+      - name: excerpt
+        label: Excerpt
+        type: text
+        required: true
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: blog-es
+    label: Blog (ES)
+    type: collection
+    path: src/content/blog/es
+    format: yaml-frontmatter
+    filename: "{fields.date}-{primary}.mdx"
+    view:
+      fields: [title, date, featured, draft, tags]
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: lastUpdated
+        label: Última actualización
+        type: date
+      - name: featured
+        label: Destacado
+        type: boolean
+        default: false
+      - name: draft
+        label: Borrador
+        type: boolean
+        default: false
+      - name: authors
+        label: Autores
+        type: list
+        default: ["xougui"]
+        field:
+          name: author
+          type: string
+      - name: tags
+        label: Etiquetas
+        type: list
+        field:
+          name: tag
+          type: string
+      - name: cover
+        label: Imagen de portada
+        type: image
+      - name: excerpt
+        label: Resumen
+        type: text
+        required: true
+      - name: body
+        label: Contenido
+        type: rich-text

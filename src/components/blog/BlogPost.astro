@@ -1,0 +1,433 @@
+---
+import { render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import {
+	BLOG_AUTHORS,
+	BLOG_STRINGS,
+	formatBlogDate,
+	getBlogBasePath,
+	getPostUrl,
+	getReadingTime,
+	getWordCount,
+	type BlogEntry,
+	type BlogLocale,
+} from '../../lib/blog';
+
+interface Props {
+	locale: BlogLocale;
+	post: BlogEntry;
+	prevPost?: BlogEntry;
+	nextPost?: BlogEntry;
+}
+
+const { locale, post, prevPost, nextPost } = Astro.props;
+const strings = BLOG_STRINGS[locale];
+const blogPath = getBlogBasePath(locale);
+const { Content } = await render(post);
+
+const readingTime = getReadingTime(post.body);
+const wordCount = getWordCount(post.body);
+const authorId = post.data.authors[0];
+const author = (authorId ? BLOG_AUTHORS[authorId] : undefined) ?? BLOG_AUTHORS.xougui;
+const showUpdated =
+	post.data.lastUpdated &&
+	post.data.lastUpdated.toISOString().slice(0, 10) !== post.data.date.toISOString().slice(0, 10);
+---
+
+<BlogLayout
+	locale={locale}
+	title={`${post.data.title} — ${strings.title}`}
+	description={post.data.excerpt}
+	canonicalPath={getPostUrl(post, locale)}
+>
+	<article class="post-shell">
+		<div class="lyx-container post-container">
+			<a class="post-back" href={`${blogPath}/`}>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M19 12H5"></path>
+					<path d="m12 19-7-7 7-7"></path>
+				</svg>
+				<span>{strings.backToBlog}</span>
+			</a>
+
+			<header class="post-header">
+				<div class="post-meta-top">
+					{post.data.featured && <span class="post-featured-badge">{strings.featured}</span>}
+					<time datetime={post.data.date.toISOString()}>{formatBlogDate(post.data.date, locale)}</time>
+					<span class="post-dot" aria-hidden="true">·</span>
+					<span>{readingTime} {strings.minRead}</span>
+					{wordCount > 0 && (
+						<>
+							<span class="post-dot" aria-hidden="true">·</span>
+							<span>{wordCount} {strings.words}</span>
+						</>
+					)}
+				</div>
+
+				<h1 class="post-title">{post.data.title}</h1>
+				<p class="post-excerpt">{post.data.excerpt}</p>
+
+				<div class="post-header-bottom">
+					<div class="post-author">
+						<span class="post-author-avatar" aria-hidden="true">
+							{author.name.charAt(0).toUpperCase()}
+						</span>
+						<div class="post-author-info">
+							{author.url ? (
+								<a href={author.url} target="_blank" rel="noopener noreferrer" class="post-author-name">
+									{author.name}
+								</a>
+							) : (
+								<span class="post-author-name">{author.name}</span>
+							)}
+							<span class="post-author-role">{author.title[locale]}</span>
+						</div>
+					</div>
+
+					{post.data.tags.length > 0 && (
+						<div class="post-tags">
+							{post.data.tags.map((tag) => (
+								<span class="post-tag">{tag}</span>
+							))}
+						</div>
+					)}
+				</div>
+
+				{showUpdated && post.data.lastUpdated && (
+					<p class="post-updated">
+						{strings.updatedOn} {formatBlogDate(post.data.lastUpdated, locale)}
+					</p>
+				)}
+			</header>
+
+			{post.data.cover && (
+				<div class="post-cover">
+					<img src={post.data.cover} alt={post.data.title} />
+				</div>
+			)}
+
+			<div class="post-prose">
+				<Content />
+			</div>
+
+			{(prevPost || nextPost) && (
+				<nav class="post-pagination" aria-label="Navigation entre articles">
+					{prevPost ? (
+						<a class="post-nav-card" href={getPostUrl(prevPost, locale)}>
+							<span class="post-nav-label">← {strings.previous}</span>
+							<span class="post-nav-title">{prevPost.data.title}</span>
+						</a>
+					) : (
+						<div />
+					)}
+					{nextPost && (
+						<a class="post-nav-card post-nav-card--next" href={getPostUrl(nextPost, locale)}>
+							<span class="post-nav-label">{strings.next} →</span>
+							<span class="post-nav-title">{nextPost.data.title}</span>
+						</a>
+					)}
+				</nav>
+			)}
+		</div>
+	</article>
+</BlogLayout>
+
+<style>
+	.post-container {
+		max-width: 780px;
+	}
+
+	.post-back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--lyx-text-muted);
+		text-decoration: none;
+		margin-bottom: 2rem;
+		transition: color 0.16s ease, transform 0.16s ease;
+	}
+
+	.post-back:hover {
+		color: var(--lyx-accent);
+		transform: translateX(-2px);
+	}
+
+	.post-header {
+		padding-bottom: 2rem;
+		margin-bottom: 2.25rem;
+		border-bottom: 1px solid var(--lyx-border);
+	}
+
+	.post-meta-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.86rem;
+		color: var(--lyx-text-muted);
+		margin-bottom: 1rem;
+	}
+
+	.post-dot {
+		opacity: 0.45;
+	}
+
+	.post-featured-badge {
+		padding: 0.18rem 0.65rem;
+		border-radius: 999px;
+		background: var(--lyx-accent-soft);
+		border: 1px solid var(--lyx-accent-border);
+		color: var(--lyx-accent);
+		font-size: 0.74rem;
+		font-weight: 700;
+	}
+
+	.post-title {
+		margin: 0;
+		font-size: clamp(2rem, 4.5vw, 2.85rem);
+		font-weight: 800;
+		letter-spacing: -0.035em;
+		line-height: 1.14;
+	}
+
+	.post-excerpt {
+		margin: 1rem 0 0;
+		font-size: 1.12rem;
+		line-height: 1.6;
+		color: var(--lyx-text-muted);
+	}
+
+	.post-header-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+
+	.post-author {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+	}
+
+	.post-author-avatar {
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 999px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.95rem;
+		font-weight: 700;
+		background: var(--lyx-accent-soft);
+		color: var(--lyx-accent);
+		border: 1px solid var(--lyx-accent-border);
+	}
+
+	.post-author-info {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.25;
+	}
+
+	.post-author-name {
+		font-size: 0.92rem;
+		font-weight: 700;
+		color: var(--lyx-text);
+		text-decoration: none;
+	}
+
+	.post-author-name:hover {
+		color: var(--lyx-accent);
+	}
+
+	.post-author-role {
+		font-size: 0.8rem;
+		color: var(--lyx-text-muted);
+	}
+
+	.post-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+
+	.post-tag {
+		padding: 0.22rem 0.68rem;
+		border-radius: 999px;
+		font-size: 0.76rem;
+		font-weight: 600;
+		background: var(--lyx-accent-soft);
+		color: var(--lyx-accent);
+		border: 1px solid var(--lyx-accent-border);
+	}
+
+	.post-updated {
+		margin: 1rem 0 0;
+		font-size: 0.8rem;
+		color: var(--lyx-text-subtle);
+	}
+
+	.post-cover {
+		margin-bottom: 2.25rem;
+		border-radius: var(--lyx-radius-lg);
+		overflow: hidden;
+		border: 1px solid var(--lyx-border);
+	}
+
+	.post-cover img {
+		width: 100%;
+		display: block;
+	}
+
+	.post-prose {
+		font-size: 1.04rem;
+		line-height: 1.78;
+		color: var(--lyx-text);
+	}
+
+	.post-prose :global(h2) {
+		margin: 2.5rem 0 0.85rem;
+		font-size: 1.55rem;
+		font-weight: 750;
+		letter-spacing: -0.025em;
+		line-height: 1.25;
+	}
+
+	.post-prose :global(h3) {
+		margin: 1.9rem 0 0.65rem;
+		font-size: 1.22rem;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+	}
+
+	.post-prose :global(p) {
+		margin: 0 0 1.25rem;
+	}
+
+	.post-prose :global(ul),
+	.post-prose :global(ol) {
+		margin: 0 0 1.35rem;
+		padding-left: 1.4rem;
+	}
+
+	.post-prose :global(li) {
+		margin-bottom: 0.5rem;
+	}
+
+	.post-prose :global(a) {
+		color: var(--lyx-accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.post-prose :global(a:hover) {
+		color: var(--lyx-accent-hover);
+	}
+
+	.post-prose :global(strong) {
+		font-weight: 700;
+		color: var(--lyx-text);
+	}
+
+	.post-prose :global(blockquote) {
+		margin: 1.5rem 0;
+		padding: 0.85rem 1.25rem;
+		border-left: 3px solid var(--lyx-accent);
+		background: var(--lyx-accent-soft);
+		border-radius: 0 10px 10px 0;
+		color: var(--lyx-text);
+	}
+
+	.post-prose :global(code) {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.88em;
+		padding: 0.16rem 0.42rem;
+		border-radius: 6px;
+		background: var(--lyx-surface);
+		border: 1px solid var(--lyx-border);
+	}
+
+	.post-prose :global(pre) {
+		margin: 1.5rem 0;
+		padding: 1.15rem 1.3rem;
+		border-radius: var(--lyx-radius);
+		border: 1px solid var(--lyx-border);
+		overflow-x: auto;
+	}
+
+	.post-prose :global(pre code) {
+		padding: 0;
+		border: none;
+		background: transparent;
+	}
+
+	.post-prose :global(img) {
+		max-width: 100%;
+		border-radius: var(--lyx-radius);
+		border: 1px solid var(--lyx-border);
+	}
+
+	.post-prose :global(hr) {
+		border: none;
+		border-top: 1px solid var(--lyx-border);
+		margin: 2.25rem 0;
+	}
+
+	.post-pagination {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 3.5rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--lyx-border);
+	}
+
+	.post-nav-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1.1rem 1.25rem;
+		border-radius: var(--lyx-radius);
+		border: 1px solid var(--lyx-border);
+		background: var(--lyx-surface);
+		text-decoration: none;
+		color: inherit;
+		transition: border-color 0.18s ease, transform 0.18s ease;
+	}
+
+	.post-nav-card:hover {
+		border-color: var(--lyx-border-strong);
+		transform: translateY(-2px);
+	}
+
+	.post-nav-card--next {
+		text-align: right;
+	}
+
+	.post-nav-label {
+		font-size: 0.78rem;
+		font-weight: 600;
+		color: var(--lyx-text-muted);
+	}
+
+	.post-nav-title {
+		font-size: 0.98rem;
+		font-weight: 700;
+		color: var(--lyx-text);
+	}
+
+	@media (max-width: 640px) {
+		.post-pagination {
+			grid-template-columns: 1fr;
+		}
+
+		.post-nav-card--next {
+			text-align: left;
+		}
+	}
+</style>
