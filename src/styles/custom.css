@@ -39,38 +39,36 @@
   --sl-hue: 138; /* Définit la teinte par défaut de Starlight sur le vert Lyxios */
 }
 
-/* Fix styles for active links in sidebar (remove neon blur & fix text color) */
 a[aria-current="page"],
 .sidebar a[aria-current="page"] {
     text-shadow: none !important;
-    color: #ffffff !important;
-    background-color: var(--color-lyxios-green-700) !important;
+    color: var(--color-lyxios-green-100) !important;
+    background-color: rgba(80, 132, 95, 0.18) !important;
+    box-shadow: inset 3px 0 0 var(--color-lyxios-green-400) !important;
+    font-weight: 500 !important;
 }
 
-/* Light mode override for active page */
 :root[data-theme="light"] a[aria-current="page"],
 :root[data-theme="light"] .sidebar a[aria-current="page"] {
-    color: var(--color-lyxios-green-850) !important;
-    background-color: var(--color-lyxios-green-200) !important;
+    color: var(--color-lyxios-green-800) !important;
+    background-color: rgba(55, 106, 69, 0.12) !important;
+    box-shadow: inset 3px 0 0 var(--color-lyxios-green-600) !important;
 }
 
-/* Amélioration du hover sur un lien déjà actif pour garder une bonne lisibilité */
 a[aria-current="page"]:hover,
 .sidebar a[aria-current="page"]:hover,
 .sidebar-pane a[aria-current="page"]:hover,
 .sidebar-content a[aria-current="page"]:hover {
     color: #ffffff !important;
-    opacity: 0.85;
+    background-color: rgba(80, 132, 95, 0.28) !important;
 }
 
-/* Light mode hover override for active page */
 :root[data-theme="light"] a[aria-current="page"]:hover,
 :root[data-theme="light"] .sidebar a[aria-current="page"]:hover,
 :root[data-theme="light"] .sidebar-pane a[aria-current="page"]:hover,
 :root[data-theme="light"] .sidebar-content a[aria-current="page"]:hover {
     color: var(--color-lyxios-green-950) !important;
-    background-color: var(--color-lyxios-green-300) !important;
-    opacity: 1 !important;
+    background-color: rgba(55, 106, 69, 0.18) !important;
 }
 
 /* Thème Sombre (Dark Mode) */
@@ -611,34 +609,119 @@ h3 {
     color: #ffffff !important;
 }
 
-/* --- Améliorations de la Sidebar (Typographie) --- */
-/* Titres des catégories de premier niveau (Démarrage, Modules, Autres) */
+.sidebar-pane {
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.06) !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(152, 195, 165, 0.22) transparent;
+}
+
+:root[data-theme="light"] .sidebar-pane {
+    border-inline-end: 1px solid rgba(55, 106, 69, 0.12) !important;
+    scrollbar-color: rgba(55, 106, 69, 0.22) transparent;
+}
+
+.sidebar-pane::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-pane::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-pane::-webkit-scrollbar-thumb {
+    background: rgba(152, 195, 165, 0.22);
+    border-radius: 9999px;
+    border: none;
+}
+
+.sidebar-pane::-webkit-scrollbar-thumb:hover {
+    background: rgba(152, 195, 165, 0.42);
+}
+
+:root[data-theme="light"] .sidebar-pane::-webkit-scrollbar-thumb {
+    background: rgba(55, 106, 69, 0.2);
+}
+
+:root[data-theme="light"] .sidebar-pane::-webkit-scrollbar-thumb:hover {
+    background: rgba(55, 106, 69, 0.38);
+}
+
+.sidebar-pane .sidebar-content,
+.sidebar-content {
+    padding: 0.75rem 0.75rem 2rem !important;
+}
+
+.sidebar-pane .top-level > li,
+.sidebar-content .top-level > li {
+    margin-bottom: 0.15rem !important;
+}
+
+.sidebar-pane .top-level > li:has(> details),
+.sidebar-content .top-level > li:has(> details) {
+    margin-top: 0.85rem !important;
+}
+
+.sidebar-pane .top-level > li > a,
+.sidebar-content .top-level > li > a {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 500 !important;
+    padding: 0.45rem 0.65rem !important;
+    border-radius: 0.45rem !important;
+    color: var(--sl-color-text) !important;
+}
+
 .sidebar-pane .top-level > li > details > summary,
 .sidebar-content .top-level > li > details > summary,
 .sidebar-pane .top-level > li > details > summary .large,
 .sidebar-content .top-level > li > details > summary .large {
-    font-size: 1.05rem !important;
+    font-size: 0.82rem !important;
     font-weight: 600 !important;
     font-family: 'Outfit', sans-serif !important;
-    letter-spacing: 0.2px;
-    padding-top: 0.3rem;
-    padding-bottom: 0.3rem;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: var(--color-lyxios-green-200) !important;
+    padding: 0.38rem 0.5rem !important;
+    border-radius: 0.45rem !important;
 }
 
-/* Titres des sous-catégories (Sécurité & Protection, etc.) */
+:root[data-theme="light"] .sidebar-pane .top-level > li > details > summary,
+:root[data-theme="light"] .sidebar-content .top-level > li > details > summary,
+:root[data-theme="light"] .sidebar-pane .top-level > li > details > summary .large,
+:root[data-theme="light"] .sidebar-content .top-level > li > details > summary .large {
+    color: var(--color-lyxios-green-800) !important;
+}
+
+.sidebar-pane ul ul,
+.sidebar-content ul ul {
+    margin-top: 0.2rem !important;
+    margin-inline-start: 0.7rem !important;
+    padding-inline-start: 0.55rem !important;
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+:root[data-theme="light"] .sidebar-pane ul ul,
+:root[data-theme="light"] .sidebar-content ul ul {
+    border-inline-start-color: rgba(55, 106, 69, 0.14) !important;
+}
+
 .sidebar-pane ul ul li,
 .sidebar-content ul ul li {
-    margin-top: 0.15rem !important;
+    margin-top: 0.12rem !important;
+    border-inline-start: none !important;
+    padding-inline-start: 0 !important;
+    margin-inline-start: 0 !important;
 }
 
-/* Troncature propre sur une seule ligne (ellipsis) pour éviter les retours à la ligne */
 .sidebar-pane summary,
 .sidebar-content summary {
     display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-end !important;
     align-items: center !important;
-    justify-content: space-between !important;
-    gap: 0.5rem !important;
+    gap: 0.45rem !important;
     min-width: 0 !important;
+    border-radius: 0.45rem !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
 .sidebar-pane summary .group-label,
@@ -661,79 +744,107 @@ h3 {
 
 .sidebar-pane ul ul summary,
 .sidebar-content ul ul summary {
-    font-size: 0.93rem !important;
+    font-size: 0.88rem !important;
     font-weight: 500 !important;
     font-family: 'Outfit', sans-serif !important;
-    letter-spacing: 0.1px !important;
-    padding-top: 0.12rem !important;
-    padding-bottom: 0.12rem !important;
+    letter-spacing: 0.01em !important;
+    padding: 0.34rem 0.5rem !important;
     line-height: 1.35 !important;
-    color: #e2e8f0 !important; /* Entre gris doux (var(--sl-color-gray-2): #c4c9d4) et blanc (#ffffff) */
+    color: #d6dce4 !important;
+}
+
+:root[data-theme="light"] .sidebar-pane ul ul summary,
+:root[data-theme="light"] .sidebar-content ul ul summary {
+    color: var(--color-lyxios-green-900) !important;
 }
 
 .sidebar-pane ul ul summary *,
 .sidebar-content ul ul summary * {
-    font-size: 0.93rem !important;
+    font-size: 0.88rem !important;
     font-weight: 500 !important;
     font-family: 'Outfit', sans-serif !important;
     color: inherit !important;
+}
+
+.sidebar-pane summary:hover,
+.sidebar-content summary:hover {
+    background-color: rgba(255, 255, 255, 0.045) !important;
+    color: var(--sl-color-white) !important;
+}
+
+:root[data-theme="light"] .sidebar-pane summary:hover,
+:root[data-theme="light"] .sidebar-content summary:hover {
+    background-color: rgba(55, 106, 69, 0.06) !important;
+    color: var(--color-lyxios-green-950) !important;
 }
 
 .sidebar-pane ul ul summary:hover,
 .sidebar-content ul ul summary:hover,
 .sidebar-pane ul ul summary:hover *,
 .sidebar-content ul ul summary:hover * {
-    color: var(--sl-color-white) !important;
+    color: var(--color-lyxios-green-200) !important;
 }
 
-/* Positionnement de la flèche à GAUCHE avant le texte pour identifier les catégories au 1er coup d'œil */
-.sidebar-pane summary,
-.sidebar-content summary {
-    display: flex !important;
-    flex-direction: row-reverse !important;
-    justify-content: flex-end !important;
-    align-items: center !important;
-    gap: 0.45rem !important;
-    min-width: 0 !important;
+:root[data-theme="light"] .sidebar-pane ul ul summary:hover,
+:root[data-theme="light"] .sidebar-content ul ul summary:hover,
+:root[data-theme="light"] .sidebar-pane ul ul summary:hover *,
+:root[data-theme="light"] .sidebar-content ul ul summary:hover * {
+    color: var(--color-lyxios-green-700) !important;
 }
 
 .sidebar-pane summary .caret,
 .sidebar-content summary .caret {
-    width: 1.05rem !important;
-    height: 1.05rem !important;
-    min-width: 1.05rem !important;
-    min-height: 1.05rem !important;
+    width: 0.95rem !important;
+    height: 0.95rem !important;
+    min-width: 0.95rem !important;
+    min-height: 0.95rem !important;
     flex-shrink: 0 !important;
-    opacity: 0.8 !important;
-    color: var(--sl-color-gray-3) !important;
+    opacity: 0.65 !important;
+    color: var(--color-lyxios-green-300) !important;
     transition: transform 0.2s ease, color 0.2s ease, opacity 0.2s ease !important;
+}
+
+:root[data-theme="light"] .sidebar-pane summary .caret,
+:root[data-theme="light"] .sidebar-content summary .caret {
+    color: var(--color-lyxios-green-700) !important;
 }
 
 .sidebar-pane summary:hover .caret,
 .sidebar-content summary:hover .caret {
     opacity: 1 !important;
-    color: var(--sl-color-text-accent) !important;
+    color: var(--color-lyxios-green-300) !important;
 }
 
-
-
-/* Liens vers les pages (en Roboto) */
 .sidebar-pane a,
 .sidebar-content a {
-    font-size: 0.95rem !important;
+    font-size: 0.89rem !important;
     font-weight: 400 !important;
     font-family: 'Roboto', sans-serif !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 0.5rem !important;
+    padding: 0.36rem 0.65rem !important;
+    border-radius: 0.4rem !important;
+    color: #c2c8d1 !important;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+:root[data-theme="light"] .sidebar-pane a,
+:root[data-theme="light"] .sidebar-content a {
+    color: #3a4540 !important;
 }
 
 .sidebar-pane a:hover,
-.sidebar-content a:hover,
-.sidebar-pane summary:hover,
-.sidebar-content summary:hover {
-    color: var(--sl-color-text-accent) !important;
+.sidebar-content a:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--color-lyxios-green-200) !important;
+}
+
+:root[data-theme="light"] .sidebar-pane a:hover,
+:root[data-theme="light"] .sidebar-content a:hover {
+    background-color: rgba(55, 106, 69, 0.07) !important;
+    color: var(--color-lyxios-green-800) !important;
 }
 
 /* --- Table of Contents Numbering (Sur cette page) --- */
@@ -856,22 +967,20 @@ mobile-starlight-toc nav > ul > li:first-child > a::before {
     border-color: rgba(5, 150, 105, 0.25) !important;
 }
 
-/* --- Badges sur lien Actif (Pour ressortir sur fond vert/foncé en mode sombre) --- */
-:root[data-theme="dark"] a[aria-current="page"] .sl-badge,
-:root:not([data-theme="light"]) a[aria-current="page"] .sl-badge {
-    background-color: #ffffff !important;
-    border-color: #ffffff !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
-}
-
 :root[data-theme="dark"] a[aria-current="page"] .sl-badge.note,
 :root:not([data-theme="light"]) a[aria-current="page"] .sl-badge.note {
-    color: #1d4ed8 !important;
+    background-color: rgba(59, 130, 246, 0.22) !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    color: #93c5fd !important;
+    box-shadow: none !important;
 }
 
 :root[data-theme="dark"] a[aria-current="page"] .sl-badge.success,
 :root:not([data-theme="light"]) a[aria-current="page"] .sl-badge.success {
-    color: #047857 !important;
+    background-color: rgba(16, 185, 129, 0.22) !important;
+    border-color: rgba(52, 211, 153, 0.45) !important;
+    color: #6ee7b7 !important;
+    box-shadow: none !important;
 }
 
 /* En mode clair, le lien actif ayant un fond vert très clair, le badge reste translucide avec une meilleure opacité */
