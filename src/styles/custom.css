@@ -1387,3 +1387,51 @@ html[data-theme="light"][data-has-hero]:not([data-has-sidebar]) .hero .sl-link-b
 
 
 
+
+.sidebar-new-pill {
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 32, 36, 0.94);
+  backdrop-filter: blur(8px);
+  color: #f2f3f5;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.sidebar-new-pill[hidden] {
+  display: none;
+}
+
+.sidebar-new-pill:hover {
+  background: rgba(43, 46, 52, 0.98);
+  transform: translateX(-50%) scale(1.03);
+}
+
+.sidebar-new-pill:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+:root[data-theme="light"] .sidebar-new-pill {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-lyxios-green-950);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme="light"] .sidebar-new-pill:hover {
+  background: #ffffff;
+}
