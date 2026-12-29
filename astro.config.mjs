@@ -102,6 +102,13 @@ export default defineConfig({
 						en: 'Blog',
 						es: 'Blog',
 					},
+					postCount: 8,
+					recentPostCount: 5,
+					prevNextLinksOrder: 'reverse-chronological',
+					metrics: {
+						readingTime: true,
+						words: 'rounded',
+					},
 					authors: {
 						xougui: {
 							name: 'Xougui',

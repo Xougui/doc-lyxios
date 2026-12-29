@@ -1,0 +1,33 @@
+name: Auto-close external blog PRs
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'src/content/docs/blog/**'
+      - 'src/content/docs/en/blog/**'
+      - 'src/content/docs/es/blog/**'
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: github.event.pull_request.user.login != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Les modifications du blog ne sont pas ouvertes aux pull requests externes. Merci de retirer les fichiers du dossier `blog/` de votre PR."
+            });
+            await github.rest.pulls.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              state: "closed"
+            });
