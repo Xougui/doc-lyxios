@@ -5,11 +5,9 @@ description: Discover the team members behind Lyxios.
 sidebar:
   order: 5
 template: splash
-lastUpdated: 2026-07-22
+lastUpdated: 2026-12-29
 ---
 import TeamList from '../../../../../components/TeamList.jsx';
-import { Card, CardGrid, Steps, Aside, Badge } from '@astrojs/starlight/components';
-import { UserCog } from 'lucide-react';
 
 <style is:global>{`
   .sl-markdown-content h2::before,
@@ -27,4 +25,4 @@ import { UserCog } from 'lucide-react';
 
 The **Lyxios** team consists of passionate individuals working daily to provide a high-performance, secure, and community-focused bot. Discover below the members who contribute to the project.
 
-<TeamList client:load />
+<TeamList client:load lang="en" />
