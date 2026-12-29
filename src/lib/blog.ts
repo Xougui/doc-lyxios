@@ -320,7 +320,9 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 			const link = `${base}${getPostUrl(post, locale)}`;
 			const categoryLabel = BLOG_CATEGORIES[post.data.category] ?? post.data.category;
 			const categories = `<category>${escapeXml(categoryLabel)}</category>`;
-			const rawCover = post.data.cover ?? '/blog/default-cover.svg';
+			const defaultCover =
+				post.data.category === 'maj' ? '/blog/default-maj.png' : '/blog/default-actualites.png';
+			const rawCover = post.data.cover ?? defaultCover;
 			const coverUrl = rawCover.startsWith('http') ? rawCover : `${base}${rawCover.startsWith('/') ? '' : '/'}${rawCover}`;
 			const coverExt = coverUrl.split('?')[0].split('.').pop()?.toLowerCase() ?? 'svg';
 			const coverMime =
