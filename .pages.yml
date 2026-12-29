@@ -1,16 +1,16 @@
 media:
-  input: src/assets/exemples
-  output: /src/assets/exemples
+  input: public/blog
+  output: /blog
 
 content:
   - name: blog-fr
     label: Blog (FR)
     type: collection
-    path: src/content/docs/blog
+    path: src/content/blog/fr
     format: yaml-frontmatter
     filename: "{fields.date}-{primary}.mdx"
     view:
-      fields: [title, date, featured, tags]
+      fields: [title, date, featured, draft, tags]
     fields:
       - name: title
         label: Titre
@@ -24,7 +24,11 @@ content:
         label: Dernière mise à jour
         type: date
       - name: featured
-        label: Mis en avant
+        label: À la une
+        type: boolean
+        default: false
+      - name: draft
+        label: Brouillon
         type: boolean
         default: false
       - name: authors
@@ -40,6 +44,9 @@ content:
         field:
           name: tag
           type: string
+      - name: cover
+        label: Image de couverture
+        type: image
       - name: excerpt
         label: Résumé
         type: text
@@ -51,11 +58,11 @@ content:
   - name: blog-en
     label: Blog (EN)
     type: collection
-    path: src/content/docs/en/blog
+    path: src/content/blog/en
     format: yaml-frontmatter
     filename: "{fields.date}-{primary}.mdx"
     view:
-      fields: [title, date, featured, tags]
+      fields: [title, date, featured, draft, tags]
     fields:
       - name: title
         label: Title
@@ -72,6 +79,10 @@ content:
         label: Featured
         type: boolean
         default: false
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
       - name: authors
         label: Authors
         type: list
@@ -85,6 +96,9 @@ content:
         field:
           name: tag
           type: string
+      - name: cover
+        label: Cover image
+        type: image
       - name: excerpt
         label: Excerpt
         type: text
@@ -96,11 +110,11 @@ content:
   - name: blog-es
     label: Blog (ES)
     type: collection
-    path: src/content/docs/es/blog
+    path: src/content/blog/es
     format: yaml-frontmatter
     filename: "{fields.date}-{primary}.mdx"
     view:
-      fields: [title, date, featured, tags]
+      fields: [title, date, featured, draft, tags]
     fields:
       - name: title
         label: Título
@@ -117,6 +131,10 @@ content:
         label: Destacado
         type: boolean
         default: false
+      - name: draft
+        label: Borrador
+        type: boolean
+        default: false
       - name: authors
         label: Autores
         type: list
@@ -130,6 +148,9 @@ content:
         field:
           name: tag
           type: string
+      - name: cover
+        label: Imagen de portada
+        type: image
       - name: excerpt
         label: Resumen
         type: text

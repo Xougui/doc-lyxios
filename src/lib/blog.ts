@@ -1,0 +1,244 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type BlogLocale = 'fr' | 'en' | 'es';
+export type BlogEntry = CollectionEntry<'blog'>;
+
+export interface BlogAuthorInfo {
+	name: string;
+	title: Record<BlogLocale, string>;
+	url?: string;
+}
+
+export const BLOG_AUTHORS: Record<string, BlogAuthorInfo> = {
+	xougui: {
+		name: 'Xougui',
+		title: {
+			fr: 'Créateur de Lyxios',
+			en: 'Creator of Lyxios',
+			es: 'Creador de Lyxios',
+		},
+		url: 'https://github.com/Xougui',
+	},
+};
+
+export interface BlogStrings {
+	title: string;
+	subtitle: string;
+	allTags: string;
+	featured: string;
+	readArticle: string;
+	backToBlog: string;
+	backToDocs: string;
+	home: string;
+	docs: string;
+	blog: string;
+	rss: string;
+	rssDescription: string;
+	minRead: string;
+	words: string;
+	updatedOn: string;
+	empty: string;
+	previous: string;
+	next: string;
+	noResults: string;
+	toggleTheme: string;
+	langLabel: string;
+}
+
+export const BLOG_STRINGS: Record<BlogLocale, BlogStrings> = {
+	fr: {
+		title: 'Blog Lyxios',
+		subtitle: 'Mises à jour du bot, nouveautés, guides et notes de développement.',
+		allTags: 'Tous',
+		featured: 'À la une',
+		readArticle: "Lire l'article",
+		backToBlog: 'Retour au blog',
+		backToDocs: 'Documentation',
+		home: 'Accueil',
+		docs: 'Documentation',
+		blog: 'Blog',
+		rss: 'Flux RSS',
+		rssDescription: 'Actualités, mises à jour et notes de développement de Lyxios.',
+		minRead: 'min de lecture',
+		words: 'mots',
+		updatedOn: 'Mis à jour le',
+		empty: 'Aucun article publié pour le moment.',
+		previous: 'Article précédent',
+		next: 'Article suivant',
+		noResults: 'Aucun article pour cette étiquette.',
+		toggleTheme: 'Changer de thème',
+		langLabel: 'Français',
+	},
+	en: {
+		title: 'Lyxios Blog',
+		subtitle: 'Bot updates, new features, guides, and development notes.',
+		allTags: 'All',
+		featured: 'Featured',
+		readArticle: 'Read article',
+		backToBlog: 'Back to blog',
+		backToDocs: 'Documentation',
+		home: 'Home',
+		docs: 'Documentation',
+		blog: 'Blog',
+		rss: 'RSS Feed',
+		rssDescription: 'News, updates, and development notes from Lyxios.',
+		minRead: 'min read',
+		words: 'words',
+		updatedOn: 'Updated on',
+		empty: 'No posts published yet.',
+		previous: 'Previous post',
+		next: 'Next post',
+		noResults: 'No posts match this tag.',
+		toggleTheme: 'Toggle theme',
+		langLabel: 'English',
+	},
+	es: {
+		title: 'Blog de Lyxios',
+		subtitle: 'Actualizaciones del bot, novedades, guías y notas de desarrollo.',
+		allTags: 'Todos',
+		featured: 'Destacado',
+		readArticle: 'Leer artículo',
+		backToBlog: 'Volver al blog',
+		backToDocs: 'Documentación',
+		home: 'Inicio',
+		docs: 'Documentación',
+		blog: 'Blog',
+		rss: 'Feed RSS',
+		rssDescription: 'Novedades, actualizaciones y notas de desarrollo de Lyxios.',
+		minRead: 'min de lectura',
+		words: 'palabras',
+		updatedOn: 'Actualizado el',
+		empty: 'Aún no hay artículos publicados.',
+		previous: 'Artículo anterior',
+		next: 'Siguiente artículo',
+		noResults: 'No hay artículos para esta etiqueta.',
+		toggleTheme: 'Cambiar tema',
+		langLabel: 'Español',
+	},
+};
+
+export function getBlogBasePath(locale: BlogLocale): string {
+	return locale === 'fr' ? '/blog' : `/${locale}/blog`;
+}
+
+export function getHomePath(locale: BlogLocale): string {
+	return locale === 'fr' ? '/' : `/${locale}/`;
+}
+
+export function getDocsPath(locale: BlogLocale): string {
+	return locale === 'fr' ? '/guides/modules/' : `/${locale}/guides/modules/`;
+}
+
+export function getPostSlug(entry: BlogEntry): string {
+	const parts = entry.id.split('/');
+	const filename = parts.length > 1 ? parts.slice(1).join('/') : parts[0];
+	return filename.replace(/\.(md|mdx)$/i, '');
+}
+
+export function getPostUrl(entry: BlogEntry, locale: BlogLocale): string {
+	return `${getBlogBasePath(locale)}/${getPostSlug(entry)}/`;
+}
+
+export async function getBlogPosts(locale: BlogLocale): Promise<BlogEntry[]> {
+	const all = await getCollection('blog', (entry) => {
+		if (!entry.id.startsWith(`${locale}/`)) return false;
+		if (entry.data.draft && import.meta.env.PROD) return false;
+		return true;
+	});
+	return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export function getWordCount(body?: string): number {
+	if (!body) return 0;
+	const clean = body
+		.replace(/```[\s\S]*?```/g, ' ')
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/[#*_`~>\[\]()!]/g, ' ')
+		.trim();
+	if (!clean) return 0;
+	return clean.split(/\s+/).length;
+}
+
+export function getReadingTime(body?: string): number {
+	const words = getWordCount(body);
+	return Math.max(1, Math.ceil(words / 200));
+}
+
+export function formatBlogDate(date: Date, locale: BlogLocale): string {
+	return new Intl.DateTimeFormat(locale, {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+	}).format(date);
+}
+
+export function formatShortDate(date: Date, locale: BlogLocale): string {
+	return new Intl.DateTimeFormat(locale, {
+		day: 'numeric',
+		month: 'short',
+		year: 'numeric',
+	}).format(date);
+}
+
+export function slugifyTag(tag: string): string {
+	return tag
+		.toLowerCase()
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '');
+}
+
+export function escapeXml(value: string): string {
+	return value
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;')
+		.replace(/'/g, '&apos;');
+}
+
+export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://doc.lyxios.fr'): Promise<Response> {
+	const strings = BLOG_STRINGS[locale];
+	const posts = await getBlogPosts(locale);
+	const base = siteUrl.replace(/\/$/, '');
+	const blogUrl = `${base}${getBlogBasePath(locale)}/`;
+	const feedUrl = `${base}${getBlogBasePath(locale)}/rss.xml`;
+
+	const items = posts
+		.map((post) => {
+			const link = `${base}${getPostUrl(post, locale)}`;
+			const categories = post.data.tags
+				.map((tag) => `<category>${escapeXml(tag)}</category>`)
+				.join('');
+			return `
+		<item>
+			<title>${escapeXml(post.data.title)}</title>
+			<link>${escapeXml(link)}</link>
+			<guid isPermaLink="true">${escapeXml(link)}</guid>
+			<pubDate>${post.data.date.toUTCString()}</pubDate>
+			<description>${escapeXml(post.data.excerpt)}</description>
+			${categories}
+		</item>`;
+		})
+		.join('');
+
+	const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>${escapeXml(strings.title)}</title>
+		<link>${escapeXml(blogUrl)}</link>
+		<description>${escapeXml(strings.rssDescription)}</description>
+		<language>${locale}</language>
+		<atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
+		<lastBuildDate>${(posts[0]?.data.date ?? new Date()).toUTCString()}</lastBuildDate>${items}
+	</channel>
+</rss>`;
+
+	return new Response(xml, {
+		headers: {
+			'Content-Type': 'application/xml; charset=utf-8',
+			'Cache-Control': 'public, max-age=3600',
+		},
+	});
+}

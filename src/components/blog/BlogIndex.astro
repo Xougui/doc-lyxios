@@ -1,0 +1,551 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import {
+	BLOG_AUTHORS,
+	BLOG_STRINGS,
+	formatShortDate,
+	getBlogBasePath,
+	getBlogPosts,
+	getPostUrl,
+	getReadingTime,
+	slugifyTag,
+	type BlogLocale,
+} from '../../lib/blog';
+
+interface Props {
+	locale: BlogLocale;
+}
+
+const { locale } = Astro.props;
+const strings = BLOG_STRINGS[locale];
+const blogPath = getBlogBasePath(locale);
+const rssUrl = `${blogPath}/rss.xml`;
+const posts = await getBlogPosts(locale);
+
+const featuredPost = posts.find((p) => p.data.featured) ?? posts[0];
+const gridPosts = featuredPost ? posts.filter((p) => p.id !== featuredPost.id) : [];
+
+const tagMap = new Map<string, { label: string; slug: string; count: number }>();
+for (const post of posts) {
+	for (const tag of post.data.tags) {
+		const slug = slugifyTag(tag);
+		const existing = tagMap.get(slug);
+		if (existing) {
+			existing.count += 1;
+		} else {
+			tagMap.set(slug, { label: tag, slug, count: 1 });
+		}
+	}
+}
+const tags = Array.from(tagMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+
+const getAuthor = (id?: string) => (id ? BLOG_AUTHORS[id] : undefined) ?? BLOG_AUTHORS.xougui;
+---
+
+<BlogLayout
+	locale={locale}
+	title={`${strings.title} — Lyxios`}
+	description={strings.subtitle}
+	canonicalPath={`${blogPath}/`}
+>
+	<div class="lyx-container">
+		<section class="blog-hero">
+			<div class="blog-hero-text">
+				<span class="blog-eyebrow">Lyxios</span>
+				<h1 class="blog-hero-title">{strings.title}</h1>
+				<p class="blog-hero-subtitle">{strings.subtitle}</p>
+			</div>
+			<a class="blog-rss-btn" href={rssUrl}>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M4 11a9 9 0 0 1 9 9"></path>
+					<path d="M4 4a16 16 0 0 1 16 16"></path>
+					<circle cx="5" cy="19" r="1"></circle>
+				</svg>
+				<span>{strings.rss}</span>
+			</a>
+		</section>
+
+		{tags.length > 0 && (
+			<div class="blog-filters" role="group" aria-label="Filtres par étiquette">
+				<button type="button" class="blog-filter-pill is-active" data-tag-filter="all">
+					{strings.allTags}
+					<span class="blog-filter-count">{posts.length}</span>
+				</button>
+				{tags.map((tag) => (
+					<button type="button" class="blog-filter-pill" data-tag-filter={tag.slug}>
+						{tag.label}
+						<span class="blog-filter-count">{tag.count}</span>
+					</button>
+				))}
+			</div>
+		)}
+
+		{posts.length === 0 ? (
+			<div class="blog-empty">
+				<p>{strings.empty}</p>
+			</div>
+		) : (
+			<div class="blog-content">
+				{featuredPost && (
+					<a
+						href={getPostUrl(featuredPost, locale)}
+						class="blog-featured-card"
+						data-post-card
+						data-post-tags={featuredPost.data.tags.map(slugifyTag).join(',')}
+					>
+						{featuredPost.data.cover && (
+							<div class="blog-featured-cover">
+								<img src={featuredPost.data.cover} alt={featuredPost.data.title} loading="eager" />
+							</div>
+						)}
+						<div class="blog-featured-body">
+							<div class="blog-meta-row">
+								<span class="blog-featured-badge">{strings.featured}</span>
+								<time datetime={featuredPost.data.date.toISOString()}>
+									{formatShortDate(featuredPost.data.date, locale)}
+								</time>
+								<span class="blog-dot" aria-hidden="true">·</span>
+								<span>{getReadingTime(featuredPost.body)} {strings.minRead}</span>
+							</div>
+							<h2 class="blog-featured-title">{featuredPost.data.title}</h2>
+							<p class="blog-featured-excerpt">{featuredPost.data.excerpt}</p>
+							<div class="blog-featured-footer">
+								<div class="blog-author-inline">
+									<span class="blog-author-avatar" aria-hidden="true">
+										{getAuthor(featuredPost.data.authors[0]).name.charAt(0).toUpperCase()}
+									</span>
+									<span class="blog-author-name">{getAuthor(featuredPost.data.authors[0]).name}</span>
+								</div>
+								<div class="blog-card-tags">
+									{featuredPost.data.tags.map((tag) => (
+										<span class="blog-tag-pill">{tag}</span>
+									))}
+								</div>
+							</div>
+							<span class="blog-read-more">
+								{strings.readArticle}
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M5 12h14"></path>
+									<path d="m12 5 7 7-7 7"></path>
+								</svg>
+							</span>
+						</div>
+					</a>
+				)}
+
+				{gridPosts.length > 0 && (
+					<div class="blog-grid">
+						{gridPosts.map((post) => (
+							<a
+								href={getPostUrl(post, locale)}
+								class="blog-card"
+								data-post-card
+								data-post-tags={post.data.tags.map(slugifyTag).join(',')}
+							>
+								{post.data.cover && (
+									<div class="blog-card-cover">
+										<img src={post.data.cover} alt={post.data.title} loading="lazy" />
+									</div>
+								)}
+								<div class="blog-card-body">
+									<div class="blog-meta-row">
+										<time datetime={post.data.date.toISOString()}>
+											{formatShortDate(post.data.date, locale)}
+										</time>
+										<span class="blog-dot" aria-hidden="true">·</span>
+										<span>{getReadingTime(post.body)} {strings.minRead}</span>
+									</div>
+									<h2 class="blog-card-title">{post.data.title}</h2>
+									<p class="blog-card-excerpt">{post.data.excerpt}</p>
+									<div class="blog-card-footer">
+										<span class="blog-author-name">{getAuthor(post.data.authors[0]).name}</span>
+										<div class="blog-card-tags">
+											{post.data.tags.slice(0, 3).map((tag) => (
+												<span class="blog-tag-pill">{tag}</span>
+											))}
+										</div>
+									</div>
+								</div>
+							</a>
+						))}
+					</div>
+				)}
+
+				<div class="blog-no-results" hidden>
+					<p>{strings.noResults}</p>
+				</div>
+			</div>
+		)}
+	</div>
+</BlogLayout>
+
+<script is:inline>
+	(function () {
+		const pills = document.querySelectorAll('[data-tag-filter]');
+		const cards = document.querySelectorAll('[data-post-card]');
+		const empty = document.querySelector('.blog-no-results');
+		if (!pills.length || !cards.length) return;
+
+		pills.forEach((pill) => {
+			pill.addEventListener('click', () => {
+				const selected = pill.getAttribute('data-tag-filter') || 'all';
+				pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+
+				let visible = 0;
+				cards.forEach((card) => {
+					const raw = card.getAttribute('data-post-tags') || '';
+					const cardTags = raw ? raw.split(',') : [];
+					const show = selected === 'all' || cardTags.includes(selected);
+					card.toggleAttribute('hidden', !show);
+					if (show) visible += 1;
+				});
+
+				if (empty) empty.toggleAttribute('hidden', visible > 0);
+			});
+		});
+	})();
+</script>
+
+<style>
+	.blog-hero {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem;
+		margin-bottom: 2.25rem;
+	}
+
+	.blog-eyebrow {
+		display: inline-block;
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--lyx-accent);
+		margin-bottom: 0.5rem;
+	}
+
+	.blog-hero-title {
+		margin: 0;
+		font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+		font-weight: 800;
+		letter-spacing: -0.035em;
+		line-height: 1.1;
+	}
+
+	.blog-hero-subtitle {
+		margin: 0.75rem 0 0;
+		max-width: 560px;
+		font-size: 1.05rem;
+		line-height: 1.6;
+		color: var(--lyx-text-muted);
+	}
+
+	.blog-rss-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.6rem 1.05rem;
+		border-radius: 999px;
+		border: 1px solid var(--lyx-border);
+		background: var(--lyx-surface);
+		color: var(--lyx-text);
+		text-decoration: none;
+		font-size: 0.88rem;
+		font-weight: 600;
+		transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+	}
+
+	.blog-rss-btn:hover {
+		border-color: var(--lyx-border-strong);
+		color: var(--lyx-accent);
+		transform: translateY(-1px);
+	}
+
+	.blog-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 2rem;
+	}
+
+	.blog-filter-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.42rem 0.9rem;
+		border-radius: 999px;
+		border: 1px solid var(--lyx-border);
+		background: var(--lyx-surface);
+		color: var(--lyx-text-muted);
+		font-family: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: all 0.16s ease;
+	}
+
+	.blog-filter-pill:hover {
+		color: var(--lyx-text);
+		border-color: var(--lyx-border-strong);
+	}
+
+	.blog-filter-pill.is-active {
+		background: var(--lyx-accent-soft);
+		border-color: var(--lyx-accent-border);
+		color: var(--lyx-accent);
+	}
+
+	.blog-filter-count {
+		font-size: 0.75rem;
+		opacity: 0.75;
+	}
+
+	.blog-content {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.blog-featured-card {
+		display: grid;
+		grid-template-columns: 1fr;
+		border-radius: var(--lyx-radius-lg);
+		border: 1px solid var(--lyx-border);
+		background: var(--lyx-surface);
+		overflow: hidden;
+		text-decoration: none;
+		color: inherit;
+		transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+	}
+
+	.blog-featured-card:has(.blog-featured-cover) {
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	}
+
+	.blog-featured-card:hover {
+		transform: translateY(-3px);
+		border-color: var(--lyx-border-strong);
+		box-shadow: var(--lyx-shadow);
+	}
+
+	.blog-featured-cover img {
+		width: 100%;
+		height: 100%;
+		min-height: 260px;
+		object-fit: cover;
+		display: block;
+	}
+
+	.blog-featured-body {
+		padding: 2.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.blog-meta-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.84rem;
+		color: var(--lyx-text-muted);
+	}
+
+	.blog-dot {
+		opacity: 0.45;
+	}
+
+	.blog-featured-badge {
+		padding: 0.2rem 0.65rem;
+		border-radius: 999px;
+		background: var(--lyx-accent-soft);
+		border: 1px solid var(--lyx-accent-border);
+		color: var(--lyx-accent);
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+	}
+
+	.blog-featured-title {
+		margin: 0;
+		font-size: clamp(1.55rem, 3vw, 2.2rem);
+		font-weight: 800;
+		letter-spacing: -0.028em;
+		line-height: 1.18;
+		transition: color 0.18s ease;
+	}
+
+	.blog-featured-card:hover .blog-featured-title {
+		color: var(--lyx-accent);
+	}
+
+	.blog-featured-excerpt {
+		margin: 0;
+		font-size: 1.03rem;
+		line-height: 1.65;
+		color: var(--lyx-text-muted);
+		max-width: 66ch;
+	}
+
+	.blog-featured-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: 0.5rem;
+	}
+
+	.blog-author-inline {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.blog-author-avatar {
+		width: 1.9rem;
+		height: 1.9rem;
+		border-radius: 999px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.82rem;
+		font-weight: 700;
+		background: var(--lyx-accent-soft);
+		color: var(--lyx-accent);
+		border: 1px solid var(--lyx-accent-border);
+	}
+
+	.blog-author-name {
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--lyx-text);
+	}
+
+	.blog-read-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 0.25rem;
+		font-size: 0.92rem;
+		font-weight: 600;
+		color: var(--lyx-accent);
+	}
+
+	.blog-featured-card:hover .blog-read-more svg {
+		transform: translateX(4px);
+	}
+
+	.blog-read-more svg {
+		transition: transform 0.18s ease;
+	}
+
+	.blog-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.blog-card {
+		display: flex;
+		flex-direction: column;
+		border-radius: var(--lyx-radius);
+		border: 1px solid var(--lyx-border);
+		background: var(--lyx-surface);
+		overflow: hidden;
+		text-decoration: none;
+		color: inherit;
+		transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.blog-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--lyx-border-strong);
+		box-shadow: var(--lyx-shadow);
+	}
+
+	.blog-card-cover img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		display: block;
+	}
+
+	.blog-card-body {
+		padding: 1.4rem 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		flex: 1;
+	}
+
+	.blog-card-title {
+		margin: 0;
+		font-size: 1.2rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.3;
+		transition: color 0.16s ease;
+	}
+
+	.blog-card:hover .blog-card-title {
+		color: var(--lyx-accent);
+	}
+
+	.blog-card-excerpt {
+		margin: 0;
+		font-size: 0.93rem;
+		line-height: 1.6;
+		color: var(--lyx-text-muted);
+		flex: 1;
+	}
+
+	.blog-card-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.65rem;
+		padding-top: 0.9rem;
+		margin-top: 0.2rem;
+		border-top: 1px solid var(--lyx-border);
+	}
+
+	.blog-card-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.blog-tag-pill {
+		padding: 0.18rem 0.6rem;
+		border-radius: 999px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		background: var(--lyx-accent-soft);
+		color: var(--lyx-accent);
+		border: 1px solid var(--lyx-accent-border);
+	}
+
+	.blog-empty,
+	.blog-no-results {
+		padding: 3rem 1.5rem;
+		text-align: center;
+		border-radius: var(--lyx-radius);
+		border: 1px dashed var(--lyx-border);
+		color: var(--lyx-text-muted);
+	}
+
+	@media (max-width: 820px) {
+		.blog-featured-card:has(.blog-featured-cover) {
+			grid-template-columns: 1fr;
+		}
+
+		.blog-featured-body {
+			padding: 1.5rem;
+		}
+	}
+</style>

@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import starlightBlog from 'starlight-blog';
 import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -95,29 +94,6 @@ export default defineConfig({
 		starlight({
 			title: 'Lyxios Docs',
 			disable404Route: true,
-			plugins: [
-				starlightBlog({
-					title: {
-						fr: 'Blog',
-						en: 'Blog',
-						es: 'Blog',
-					},
-					postCount: 8,
-					recentPostCount: 5,
-					prevNextLinksOrder: 'reverse-chronological',
-					metrics: {
-						readingTime: true,
-						words: 'rounded',
-					},
-					authors: {
-						xougui: {
-							name: 'Xougui',
-							title: 'Créateur de Lyxios',
-							url: 'https://github.com/Xougui',
-						},
-					},
-				}),
-			],
 			editLink: {
 				baseUrl: 'https://github.com/Xougui/doc-lyxios/edit/main/',
 			},
@@ -140,6 +116,7 @@ export default defineConfig({
 			],
 			sidebar: [
 				{ label: 'Accueil', translations: { en: 'Home', es: 'Inicio' }, link: '/' },
+				{ label: 'Blog', translations: { en: 'Blog', es: 'Blog' }, link: '/blog/' },
 				{
 					label: 'Démarrage',
 					translations: { en: 'Getting Started', es: 'Inicio Rápido' },

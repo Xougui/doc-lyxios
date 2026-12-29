@@ -4,9 +4,8 @@ on:
   pull_request_target:
     types: [opened, reopened, synchronize]
     paths:
-      - 'src/content/docs/blog/**'
-      - 'src/content/docs/en/blog/**'
-      - 'src/content/docs/es/blog/**'
+      - 'src/content/blog/**'
+      - 'public/blog/**'
 
 permissions:
   pull-requests: write
