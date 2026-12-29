@@ -19,7 +19,7 @@ export const collections = {
 			featured: z.boolean().default(false),
 			draft: z.boolean().default(false),
 			authors: z.array(z.string()).default(['xougui']),
-			tags: z.array(z.string()).default([]),
+			category: z.enum(['actualites', 'maj']).default('actualites'),
 			excerpt: z.string(),
 			cover: z.string().optional(),
 		}),

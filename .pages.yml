@@ -10,12 +10,22 @@ content:
     format: yaml-frontmatter
     filename: "{fields.date}-{primary}.mdx"
     view:
-      fields: [title, date, featured, draft, tags]
+      fields: [title, category, date, featured, draft]
     fields:
       - name: title
         label: Titre
         type: string
         required: true
+      - name: category
+        label: Catégorie
+        type: select
+        default: actualites
+        options:
+          values:
+            - name: actualites
+              label: Fil d'actualité
+            - name: maj
+              label: Mise à jour
       - name: date
         label: Date de publication
         type: date
@@ -36,10 +46,6 @@ content:
         type: string
         list: true
         default: ["xougui"]
-      - name: tags
-        label: Étiquettes
-        type: string
-        list: true
       - name: cover
         label: Image de couverture
         type: image

@@ -2,6 +2,7 @@
 import BlogLayout from '../../layouts/BlogLayout.astro';
 import {
 	BLOG_AUTHORS,
+	BLOG_CATEGORIES,
 	BLOG_STRINGS,
 	formatShortDate,
 	getBlogBasePath,
@@ -9,7 +10,7 @@ import {
 	getPostUrl,
 	getReadingTime,
 	resolveAuthorAvatar,
-	slugifyTag,
+	type BlogCategory,
 	type BlogLocale,
 } from '../../lib/blog';
 
@@ -26,19 +27,18 @@ const posts = await getBlogPosts(locale);
 const featuredPost = posts.find((p) => p.data.featured) ?? posts[0];
 const gridPosts = featuredPost ? posts.filter((p) => p.id !== featuredPost.id) : [];
 
-const tagMap = new Map<string, { label: string; slug: string; count: number }>();
-for (const post of posts) {
-	for (const tag of post.data.tags) {
-		const slug = slugifyTag(tag);
-		const existing = tagMap.get(slug);
-		if (existing) {
-			existing.count += 1;
-		} else {
-			tagMap.set(slug, { label: tag, slug, count: 1 });
-		}
-	}
-}
-const tags = Array.from(tagMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+const categories: { key: BlogCategory; label: string; count: number }[] = [
+	{
+		key: 'actualites',
+		label: BLOG_CATEGORIES.actualites,
+		count: posts.filter((p) => p.data.category === 'actualites').length,
+	},
+	{
+		key: 'maj',
+		label: BLOG_CATEGORIES.maj,
+		count: posts.filter((p) => p.data.category === 'maj').length,
+	},
+];
 
 const getAuthor = (id?: string) => (id ? BLOG_AUTHORS[id] : undefined) ?? BLOG_AUTHORS.xougui;
 const featuredAuthor = featuredPost ? getAuthor(featuredPost.data.authors[0]) : undefined;
@@ -70,20 +70,18 @@ const featuredDecoration = featuredMedia.decoration;
 			</a>
 		</section>
 
-		{tags.length > 0 && (
-			<div class="blog-filters" role="group" aria-label="Filtres par étiquette">
-				<button type="button" class="blog-filter-pill is-active" data-tag-filter="all">
-					{strings.allTags}
-					<span class="blog-filter-count">{posts.length}</span>
+		<div class="blog-filters" role="group" aria-label="Filtrer par catégorie">
+			<button type="button" class="blog-filter-pill is-active" data-category-filter="all">
+				{strings.allTags}
+				<span class="blog-filter-count">{posts.length}</span>
+			</button>
+			{categories.map((cat) => (
+				<button type="button" class="blog-filter-pill" data-category-filter={cat.key}>
+					{cat.label}
+					<span class="blog-filter-count">{cat.count}</span>
 				</button>
-				{tags.map((tag) => (
-					<button type="button" class="blog-filter-pill" data-tag-filter={tag.slug}>
-						{tag.label}
-						<span class="blog-filter-count">{tag.count}</span>
-					</button>
-				))}
-			</div>
-		)}
+			))}
+		</div>
 
 		{posts.length === 0 ? (
 			<div class="blog-empty">
@@ -96,7 +94,7 @@ const featuredDecoration = featuredMedia.decoration;
 						href={getPostUrl(featuredPost, locale)}
 						class="blog-featured-card"
 						data-post-card
-						data-post-tags={featuredPost.data.tags.map(slugifyTag).join(',')}
+						data-post-category={featuredPost.data.category}
 					>
 						{featuredPost.data.cover && (
 							<div class="blog-featured-cover">
@@ -142,9 +140,7 @@ const featuredDecoration = featuredMedia.decoration;
 									<span class="blog-author-name">{featuredAuthor?.name ?? 'Xougui'}</span>
 								</div>
 								<div class="blog-card-tags">
-									{featuredPost.data.tags.map((tag) => (
-										<span class="blog-tag-pill">{tag}</span>
-									))}
+									<span class="blog-tag-pill">{BLOG_CATEGORIES[featuredPost.data.category]}</span>
 								</div>
 							</div>
 							<span class="blog-read-more">
@@ -165,7 +161,7 @@ const featuredDecoration = featuredMedia.decoration;
 								href={getPostUrl(post, locale)}
 								class="blog-card"
 								data-post-card
-								data-post-tags={post.data.tags.map(slugifyTag).join(',')}
+								data-post-category={post.data.category}
 							>
 								{post.data.cover && (
 									<div class="blog-card-cover">
@@ -185,9 +181,7 @@ const featuredDecoration = featuredMedia.decoration;
 									<div class="blog-card-footer">
 										<span class="blog-author-name">{getAuthor(post.data.authors[0]).name}</span>
 										<div class="blog-card-tags">
-											{post.data.tags.slice(0, 3).map((tag) => (
-												<span class="blog-tag-pill">{tag}</span>
-											))}
+											<span class="blog-tag-pill">{BLOG_CATEGORIES[post.data.category]}</span>
 										</div>
 									</div>
 								</div>
@@ -206,21 +200,20 @@ const featuredDecoration = featuredMedia.decoration;
 
 <script is:inline>
 	(function () {
-		const pills = document.querySelectorAll('[data-tag-filter]');
+		const pills = document.querySelectorAll('[data-category-filter]');
 		const cards = document.querySelectorAll('[data-post-card]');
 		const empty = document.querySelector('.blog-no-results');
 		if (!pills.length || !cards.length) return;
 
 		pills.forEach((pill) => {
 			pill.addEventListener('click', () => {
-				const selected = pill.getAttribute('data-tag-filter') || 'all';
+				const selected = pill.getAttribute('data-category-filter') || 'all';
 				pills.forEach((p) => p.classList.toggle('is-active', p === pill));
 
 				let visible = 0;
 				cards.forEach((card) => {
-					const raw = card.getAttribute('data-post-tags') || '';
-					const cardTags = raw ? raw.split(',') : [];
-					const show = selected === 'all' || cardTags.includes(selected);
+					const cat = card.getAttribute('data-post-category') || '';
+					const show = selected === 'all' || cat === selected;
 					card.toggleAttribute('hidden', !show);
 					if (show) visible += 1;
 				});

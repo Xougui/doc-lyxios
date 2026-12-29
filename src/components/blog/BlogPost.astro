@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BlogLayout from '../../layouts/BlogLayout.astro';
 import {
 	BLOG_AUTHORS,
+	BLOG_CATEGORIES,
 	BLOG_STRINGS,
 	formatBlogDate,
 	getBlogBasePath,
@@ -124,13 +125,9 @@ const showUpdated =
 						</div>
 					</div>
 
-					{post.data.tags.length > 0 && (
-						<div class="post-tags">
-							{post.data.tags.map((tag) => (
-								<span class="post-tag">{tag}</span>
-							))}
-						</div>
-					)}
+					<div class="post-tags">
+						<span class="post-tag">{BLOG_CATEGORIES[post.data.category]}</span>
+					</div>
 				</div>
 
 				{showUpdated && post.data.lastUpdated && (

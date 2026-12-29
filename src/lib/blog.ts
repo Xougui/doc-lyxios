@@ -1,7 +1,13 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type BlogLocale = 'fr' | 'en' | 'es';
+export type BlogCategory = 'actualites' | 'maj';
 export type BlogEntry = CollectionEntry<'blog'>;
+
+export const BLOG_CATEGORIES: Record<BlogCategory, string> = {
+	actualites: "Fil d'actualité",
+	maj: 'Mise à jour',
+};
 
 export interface BlogAuthorInfo {
 	name: string;
@@ -312,9 +318,8 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 	const items = posts
 		.map((post) => {
 			const link = `${base}${getPostUrl(post, locale)}`;
-			const categories = post.data.tags
-				.map((tag) => `<category>${escapeXml(tag)}</category>`)
-				.join('');
+			const categoryLabel = BLOG_CATEGORIES[post.data.category] ?? post.data.category;
+			const categories = `<category>${escapeXml(categoryLabel)}</category>`;
 			const fullHtml = markdownToHtml(post.body ?? post.data.excerpt).replace(/]]>/g, ']]]]><![CDATA[>');
 			return `
 		<item>
