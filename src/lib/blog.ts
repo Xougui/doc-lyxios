@@ -198,6 +198,56 @@ export function escapeXml(value: string): string {
 		.replace(/'/g, '&apos;');
 }
 
+function markdownToHtml(markdown: string): string {
+	const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+	const out: string[] = [];
+	let inList = false;
+
+	const inline = (text: string) =>
+		escapeXml(text)
+			.replace(/`([^`]+)`/g, '<code>$1</code>')
+			.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+			.replace(/\*([^*]+)\*/g, '<em>$1</em>')
+			.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+
+	const closeList = () => {
+		if (inList) {
+			out.push('</ul>');
+			inList = false;
+		}
+	};
+
+	for (const rawLine of lines) {
+		const line = rawLine.trim();
+		if (!line) {
+			closeList();
+			continue;
+		}
+		if (line.startsWith('### ')) {
+			closeList();
+			out.push(`<h3>${inline(line.slice(4))}</h3>`);
+		} else if (line.startsWith('## ')) {
+			closeList();
+			out.push(`<h2>${inline(line.slice(3))}</h2>`);
+		} else if (line.startsWith('# ')) {
+			closeList();
+			out.push(`<h1>${inline(line.slice(2))}</h1>`);
+		} else if (line.startsWith('- ') || line.startsWith('* ')) {
+			if (!inList) {
+				out.push('<ul>');
+				inList = true;
+			}
+			out.push(`<li>${inline(line.slice(2))}</li>`);
+		} else {
+			closeList();
+			out.push(`<p>${inline(line)}</p>`);
+		}
+	}
+
+	closeList();
+	return out.join('\n');
+}
+
 export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://doc.lyxios.fr'): Promise<Response> {
 	const strings = BLOG_STRINGS[locale];
 	const posts = await getBlogPosts(locale);
@@ -211,6 +261,7 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 			const categories = post.data.tags
 				.map((tag) => `<category>${escapeXml(tag)}</category>`)
 				.join('');
+			const fullHtml = markdownToHtml(post.body ?? post.data.excerpt).replace(/]]>/g, ']]]]><![CDATA[>');
 			return `
 		<item>
 			<title>${escapeXml(post.data.title)}</title>
@@ -218,13 +269,14 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 			<guid isPermaLink="true">${escapeXml(link)}</guid>
 			<pubDate>${post.data.date.toUTCString()}</pubDate>
 			<description>${escapeXml(post.data.excerpt)}</description>
+			<content:encoded><![CDATA[${fullHtml}]]></content:encoded>
 			${categories}
 		</item>`;
 		})
 		.join('');
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 	<channel>
 		<title>${escapeXml(strings.title)}</title>
 		<link>${escapeXml(blogUrl)}</link>
