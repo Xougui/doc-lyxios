@@ -2,13 +2,13 @@
 slug: en/legal/privacy-policy
 title: Privacy Policy
 description: Detailed privacy policy of the Lyxios Discord bot. Full transparency on data collection and GDPR compliance.
-lastUpdated: 2026-10-11
+lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
 <Aside type="note" title="General Information">
-  **Last updated:** October 11, 2026  
+  **Last updated:** December 29, 2026  
   **Bot ID:** `1335228717403996160`
 </Aside>
 
@@ -57,6 +57,8 @@ To provide its services, Lyxios processes the following types of data:
 * **Starboard:** Original message ID, Starboard post ID, author ID (`author_id`), and star count.
 * **Reports:** Report metadata (reporter ID, reported target — member or message —, reason) forwarded to the designated moderation channel without unnecessary storage.
 * **Weather Requests:** Temporary query of the city name or location transmitted to the external weather API to fulfill `/meteo` command requests, without logging or user association.
+* **Campfire Sessions (`/feudecamp`):** Temporary tracking of active sessions (message ID, server ID, channel ID, host ID, language, and creation timestamp) to cleanly close orphaned sessions after a bot restart. These records are removed as soon as the session ends or expires.
+* **Quote Generation (`/quote`):** Temporary in-memory processing of the target message content, display name, and Discord avatar to render the PNG quote image, with no database storage.
 
 ### F. Moderation History
 *To allow community management and security:*
@@ -68,6 +70,7 @@ To provide its services, Lyxios processes the following types of data:
 * **Confessions:** Only the total count of confessions is stored. The author's Discord ID is temporarily kept (maximum 7 days) solely for moderation purposes in case of abuse. The text content of confessions is never saved in the database.
 * **Entraide (Anonymous Mutual Aid):** Storage of requester and helper IDs, temporary threads created, and links to their Discord avatars. This information is only used to relay messages anonymously and manage the voluntary identity reveal preferences of the participants.
 * **Server Bump Tracking:** Discord user ID of members running bump commands (e.g., Disboard), cumulative bump counts, and last bump timestamp to maintain server bump leaderboards.
+* **Campfire (`/feudecamp`):** Per-server storage of Discord IDs (`user_id`, `guild_id`), cumulative score, toasted marshmallow count, and number of games played to maintain module leaderboards. This data is included in `/rgpd` deletion.
 
 ### H. Statistics and Performances
 * **Vercel Web Analytics & Speed Insights:** Our main site uses Vercel Web Analytics (for anonymous traffic statistics) and Speed Insights (to analyze loading performance). Our documentation only uses Vercel Web Analytics. These tools collect non-identifying navigation data (visited pages, load times, country of origin) to help us improve user experience, without intrusive tracking cookies.
@@ -87,6 +90,7 @@ The collected data is strictly necessary for the operation of our modules. In ac
     - **Utilities & Engagement:** Managing personal reminders, temporary roles, Starboard, Sticky Messages, Member Counters, Staff Roster, and server bump tracking.
     - **Recruitment:** Managing application campaigns and assigning roles to accepted candidates.
     - **Entraide:** Connecting and relaying anonymous messages between help seekers and helpers.
+    - **Campfire & Quotes:** Running interactive mini-games (`/feudecamp`), persisting server leaderboards, and generating ephemeral quote images (`/quote`).
 *   **Legitimate Interests (Art. 6.1.f GDPR):**
     - **Security and Abuse Prevention:** Analyzing messages to block malicious links, intercepting scam/phishing, ghost ping detection, anti-bot controls, anti-raid protection, server blacklist enforcement, and automated Captcha verification to protect infrastructure integrity and community security.
     - **Maintenance & Debugging:** Diagnosing technical errors, automated disaster backups, and monitoring global service performance.
@@ -179,7 +183,7 @@ In compliance with the **General Data Protection Regulation (GDPR - Regulation E
 * **Right to Object (Art. 21 GDPR):** Object at any time, on legitimate grounds, to the processing of your personal data based on legitimate interest.
 
 ### Self-Service Instant Deletion via the Bot
-You can permanently delete all your personal data stored by Lyxios (economy balances, inventories, profiles, warnings, reminders, participations) directly from Discord at any time without waiting for manual intervention:
+You can permanently delete all your personal data stored by Lyxios (economy balances, inventories, profiles, warnings, reminders, participations, Campfire scores) directly from Discord at any time without waiting for manual intervention:
 
 <Steps>
 1. Run the slash command `/rgpd` in any server where Lyxios is present.

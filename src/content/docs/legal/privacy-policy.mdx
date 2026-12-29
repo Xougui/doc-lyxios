@@ -2,13 +2,13 @@
 slug: legal/privacy-policy
 title: Politique de Confidentialité
 description: Politique de confidentialité détaillée du bot Discord Lyxios. Transparence totale sur la collecte des données et conformité RGPD.
-lastUpdated: 2026-10-11
+lastUpdated: 2026-12-29
 ---
 
 import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 
 <Aside type="note" title="Informations Générales">
-  **Dernière mise à jour :** 11 Octobre 2026  
+  **Dernière mise à jour :** 29 Décembre 2026  
   **Identifiant du Bot :** `1335228717403996160`
 </Aside>
 
@@ -57,6 +57,8 @@ Pour fournir ses services, Lyxios traite les types de données suivants :
 *   **Starboard :** Identifiant du message d'origine, identifiant du message mis en avant dans le salon Starboard, identifiant de l'auteur du message (`author_id`) et décompte des étoiles.
 *   **Signalements (Reports) :** Métadonnées du signalement (identifiant de l'auteur, cible signalée — membre ou message —, raison saisie) transmises au salon de modération configuré sans rétention superflue.
 *   **Requêtes Météo :** Envoi temporaire et éphémère du nom de la ville ou de la commune recherchée à l'API météo externe pour générer la réponse de la commande `/meteo`, sans conservation ni association avec l'utilisateur.
+*   **Sessions de Feu de camp (`/feudecamp`) :** Suivi temporaire des sessions actives (identifiant du message, du serveur, du salon, de l'hôte, langue et horodatage de création) afin de fermer proprement les sessions orphelines en cas de redémarrage du bot. Ces enregistrements sont supprimés dès la clôture ou l'expiration de la session.
+*   **Génération de Citations (`/quote`) :** Traitement temporaire et en mémoire vive du contenu du message ciblé, du pseudonyme et de l'avatar Discord afin de générer l'image PNG de citation, sans stockage en base de données.
 
 ### F. Historique de Modération
 *Pour permettre la gestion et la sécurité des communautés :*
@@ -68,6 +70,7 @@ Pour fournir ses services, Lyxios traite les types de données suivants :
 *   **Confessions :** Seul le compteur total de confessions est stocké. L'identifiant Discord de l'auteur est conservé de façon éphémère (durée maximale de 7 jours) uniquement à des fins de modération en cas d'abus. Le contenu textuel des confessions n'est jamais enregistré en base de données.
 *   **Entraide (Aide Mutuelle Anonyme) :** Stockage des identifiants (IDs) du demandeur, de l'aidant, des fils de discussion temporaires créés et des liens vers leurs avatars Discord. Ces informations servent uniquement à relayer les messages de manière anonyme et à gérer le statut de révélation volontaire de l'identité des participants.
 *   **Suivi des Bumps Serveur :** Enregistrement de l'identifiant Discord de l'utilisateur ayant exécuté un bump (ex: Disboard), cumul du nombre de bumps réalisés et date du dernier bump pour alimenter les statistiques et classements du serveur.
+*   **Feu de camp (`/feudecamp`) :** Sauvegarde par serveur des identifiants Discord (`user_id`, `guild_id`), du score cumulé, du nombre de marshmallows grillés et du nombre de parties jouées afin d'alimenter les classements du module. Ces données sont incluses dans la suppression via `/rgpd`.
 
 ### H. Statistiques et Performances
 *   **Vercel Web Analytics & Speed Insights :** Notre site principal utilise Vercel Web Analytics (pour les statistiques de trafic anonymes) et Speed Insights (pour analyser les performances de chargement). Notre documentation n'utilise que Vercel Web Analytics. Ces outils collectent des données de navigation non identifiantes (pages visitées, temps de chargement, pays d'origine) pour nous aider à améliorer l'expérience utilisateur, sans cookies de traçage intrusifs.
@@ -87,6 +90,7 @@ Les données collectées sont strictement nécessaires au fonctionnement de nos 
     - **Utilitaires & Engagement :** Gestion des rappels personnels, des rôles temporaires, du Starboard, des messages persistants, des compteurs de membres, de l'organigramme de l'effectif et du suivi des bumps.
     - **Recrutement :** Gestion des campagnes de candidature et attribution automatique des rôles aux candidats acceptés.
     - **Entraide :** Mise en relation et relais de messages anonymes entre les demandeurs d'aide et les accompagnants.
+    - **Feu de camp & Citations :** Animation des mini-jeux interactifs (`/feudecamp`), persistance des classements de serveur et génération éphémère d'images de citation (`/quote`).
 *   **Intérêt Légitime (Art. 6.1.f RGPD) :**
     - **Sécurité et Prévention des Abus :** Analyse des messages pour bloquer les liens malveillants, interception du scam/phishing, détection de ghost ping, contrôle anti-bot, protection anti-raid, gestion de la blacklist de serveur et filtrage automatisé par Captcha pour préserver l'intégrité de l'infrastructure et la sécurité des communautés Discord.
     - **Maintenance et Débogage :** Diagnostic des erreurs techniques, sauvegardes automatisées et métriques globales de performance.
@@ -179,7 +183,7 @@ Conformément au **Règlement Général sur la Protection des Données (RGPD - R
 * **Droit d'opposition (Art. 21 RGPD) :** Vous opposer à tout moment, pour des motifs légitimes, au traitement de vos données fondé sur notre intérêt légitime.
 
 ### Suppression autonome et instantanée via le Bot
-Vous pouvez à tout moment supprimer l'intégralité de vos données personnelles stockées par Lyxios (soldes économiques, inventaires, profils, avertissements, rappels, participations) directement depuis Discord sans attendre d'intervention manuelle :
+Vous pouvez à tout moment supprimer l'intégralité de vos données personnelles stockées par Lyxios (soldes économiques, inventaires, profils, avertissements, rappels, participations, scores de Feu de camp) directement depuis Discord sans attendre d'intervention manuelle :
 
 <Steps>
 1. Tapez la commande slash `/rgpd` dans n'importe quel salon où Lyxios est présent.
