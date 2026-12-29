@@ -1,0 +1,22 @@
+# Lyxios Docs
+
+> Documentation officielle du bot Discord Lyxios (`https://doc.lyxios.fr/`).
+
+## Langues disponibles
+- Français (défaut) : https://doc.lyxios.fr/
+- English : https://doc.lyxios.fr/en/
+- Español : https://doc.lyxios.fr/es/
+
+## Sections principales
+- [Démarrage](https://doc.lyxios.fr/guides/demarrage/)
+- [Commandes](https://doc.lyxios.fr/commandes/)
+- [Modules](https://doc.lyxios.fr/guides/modules/)
+- [Commandes Perso](https://doc.lyxios.fr/guides/modules/commandes-perso/)
+- [Mentions légales](https://doc.lyxios.fr/legal/mentions-legales/)
+- [Conditions d'utilisation](https://doc.lyxios.fr/legal/terms-of-service/)
+- [Politique de confidentialité](https://doc.lyxios.fr/legal/privacy-policy/)
+
+## Liens utiles
+- Discord : https://discord.gg/RZHrtzwUC2
+- Statut : https://status.lyxios.fr/
+- Sitemap : https://doc.lyxios.fr/sitemap-index.xml

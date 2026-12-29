@@ -8,9 +8,10 @@ export default function CommandList() {
 
     useEffect(() => {
         const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-        const apiUrl = isLocal 
-            ? 'http://localhost:25002/api/v1/public/commands' 
-            : 'https://api-lyxios.xouxou-hosting.fr/api/v1/public/commands';
+        const configuredUrl = import.meta.env.PUBLIC_API_COMMANDS_URL;
+        const apiUrl = configuredUrl || (isLocal
+            ? 'http://localhost:25002/api/v1/public/commands'
+            : 'https://api-lyxios.xouxou-hosting.fr/api/v1/public/commands');
 
         fetch(apiUrl)
             .then((res) => res.ok ? res.json() : Promise.reject(`Erreur HTTP ${res.status}`))
@@ -37,14 +38,11 @@ export default function CommandList() {
     // Mise à jour de la Table des Matières (ToC) de Starlight après le chargement
     useEffect(() => {
         if (!loading && !error && commands.length > 0) {
-            setTimeout(() => {
+            const timeoutId = setTimeout(() => {
                 const tocContainer = document.querySelector('starlight-toc nav > ul') || document.querySelector('.right-sidebar nav > ul');
                 if (tocContainer) {
-                    // Nettoyer les anciennes entrées dynamiques si nécessaire ou éviter les doublons
-                    // Ici on ajoute simplement comme dans le script original
                     const categories = document.querySelectorAll('.category-section h2');
                     categories.forEach((heading) => {
-                        // Vérifier si le lien existe déjà pour éviter les doublons lors des re-renders
                         if (!tocContainer.querySelector(`a[href="#${heading.id}"]`)) {
                             const li = document.createElement('li');
                             const a = document.createElement('a');
@@ -55,7 +53,8 @@ export default function CommandList() {
                         }
                     });
                 }
-            }, 100); // Petit délai pour s'assurer que le DOM est prêt
+            }, 100);
+            return () => clearTimeout(timeoutId);
         }
     }, [loading, error, commands]);
 
