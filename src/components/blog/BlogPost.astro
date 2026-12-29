@@ -9,6 +9,7 @@ import {
 	getPostUrl,
 	getReadingTime,
 	getWordCount,
+	resolveAuthorAvatar,
 	type BlogEntry,
 	type BlogLocale,
 } from '../../lib/blog';
@@ -29,6 +30,9 @@ const readingTime = getReadingTime(post.body);
 const wordCount = getWordCount(post.body);
 const authorId = post.data.authors[0];
 const author = (authorId ? BLOG_AUTHORS[authorId] : undefined) ?? BLOG_AUTHORS.xougui;
+const authorMedia = await resolveAuthorAvatar(author);
+const authorAvatar = authorMedia.avatar;
+const authorDecoration = authorMedia.decoration;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://doc.lyxios.fr';
 const postUrl = `${site}${getPostUrl(post, locale)}`;
 const translateEnUrl = `https://translate.google.com/translate?sl=fr&tl=en&u=${encodeURIComponent(postUrl)}`;
@@ -85,8 +89,28 @@ const showUpdated =
 
 				<div class="post-header-bottom">
 					<div class="post-author">
-						<span class="post-author-avatar" aria-hidden="true">
-							{author.name.charAt(0).toUpperCase()}
+						<span class="post-author-avatar-wrap">
+							{authorAvatar ? (
+								<img
+									class="post-author-avatar post-author-avatar--img"
+									src={authorAvatar}
+									alt={author.name}
+									loading="lazy"
+								/>
+							) : (
+								<span class="post-author-avatar" aria-hidden="true">
+									{author.name.charAt(0).toUpperCase()}
+								</span>
+							)}
+							{authorDecoration && (
+								<img
+									class="post-author-decoration"
+									src={authorDecoration}
+									alt=""
+									aria-hidden="true"
+									loading="lazy"
+								/>
+							)}
 						</span>
 						<div class="post-author-info">
 							{author.url ? (
@@ -257,6 +281,16 @@ const showUpdated =
 		gap: 0.7rem;
 	}
 
+	.post-author-avatar-wrap {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		flex-shrink: 0;
+	}
+
 	.post-author-avatar {
 		width: 2.4rem;
 		height: 2.4rem;
@@ -269,6 +303,22 @@ const showUpdated =
 		background: var(--lyx-accent-soft);
 		color: var(--lyx-accent);
 		border: 1px solid var(--lyx-accent-border);
+	}
+
+	.post-author-avatar--img {
+		object-fit: cover;
+		display: block;
+	}
+
+	.post-author-decoration {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 120%;
+		height: 120%;
+		max-width: none;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
 	}
 
 	.post-author-info {

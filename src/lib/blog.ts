@@ -7,6 +7,8 @@ export interface BlogAuthorInfo {
 	name: string;
 	title: Record<BlogLocale, string>;
 	url?: string;
+	avatar?: string;
+	discordId?: string;
 }
 
 export const BLOG_AUTHORS: Record<string, BlogAuthorInfo> = {
@@ -18,8 +20,53 @@ export const BLOG_AUTHORS: Record<string, BlogAuthorInfo> = {
 			es: 'Creador de Lyxios',
 		},
 		url: 'https://github.com/Xougui',
+		avatar: 'https://github.com/Xougui.png',
+		discordId: '946098490654740580',
 	},
 };
+
+const STAFF_API_URL = 'https://api-lyxios.xouxou-hosting.fr/api/v1/staff';
+const avatarCache = new Map<string, { avatar?: string; decoration?: string; expiresAt: number }>();
+
+export async function resolveAuthorAvatar(
+	author: BlogAuthorInfo,
+): Promise<{ avatar?: string; decoration?: string }> {
+	if (!author.discordId) return { avatar: author.avatar };
+
+	const cached = avatarCache.get(author.discordId);
+	if (cached && cached.expiresAt > Date.now()) {
+		return { avatar: cached.avatar ?? author.avatar, decoration: cached.decoration };
+	}
+
+	try {
+		const res = await fetch(STAFF_API_URL, { signal: AbortSignal.timeout(3000) });
+		if (res.ok) {
+			const data = await res.json();
+			const members: Array<{
+				id?: string;
+				user_id?: string;
+				avatar_url?: string;
+				avatar_decoration_url?: string;
+			}> = Array.isArray(data) ? data : (data.members ?? data.staff ?? []);
+			const match = members.find((m) => String(m.id ?? m.user_id ?? '') === author.discordId);
+			if (match?.avatar_url || match?.avatar_decoration_url) {
+				const resolved = {
+					avatar: match.avatar_url ?? author.avatar,
+					decoration: match.avatar_decoration_url,
+				};
+				avatarCache.set(author.discordId, {
+					...resolved,
+					expiresAt: Date.now() + 5 * 60 * 1000,
+				});
+				return resolved;
+			}
+		}
+	} catch {
+		return { avatar: author.avatar };
+	}
+
+	return { avatar: author.avatar };
+}
 
 export interface BlogStrings {
 	title: string;

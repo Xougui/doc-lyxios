@@ -8,6 +8,7 @@ import {
 	getBlogPosts,
 	getPostUrl,
 	getReadingTime,
+	resolveAuthorAvatar,
 	slugifyTag,
 	type BlogLocale,
 } from '../../lib/blog';
@@ -40,6 +41,10 @@ for (const post of posts) {
 const tags = Array.from(tagMap.values()).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 
 const getAuthor = (id?: string) => (id ? BLOG_AUTHORS[id] : undefined) ?? BLOG_AUTHORS.xougui;
+const featuredAuthor = featuredPost ? getAuthor(featuredPost.data.authors[0]) : undefined;
+const featuredMedia = featuredAuthor ? await resolveAuthorAvatar(featuredAuthor) : {};
+const featuredAvatar = featuredMedia.avatar;
+const featuredDecoration = featuredMedia.decoration;
 ---
 
 <BlogLayout
@@ -111,10 +116,30 @@ const getAuthor = (id?: string) => (id ? BLOG_AUTHORS[id] : undefined) ?? BLOG_A
 							<p class="blog-featured-excerpt">{featuredPost.data.excerpt}</p>
 							<div class="blog-featured-footer">
 								<div class="blog-author-inline">
-									<span class="blog-author-avatar" aria-hidden="true">
-										{getAuthor(featuredPost.data.authors[0]).name.charAt(0).toUpperCase()}
+									<span class="blog-author-avatar-wrap">
+										{featuredAvatar ? (
+											<img
+												class="blog-author-avatar blog-author-avatar--img"
+												src={featuredAvatar}
+												alt={featuredAuthor?.name ?? 'Xougui'}
+												loading="lazy"
+											/>
+										) : (
+											<span class="blog-author-avatar" aria-hidden="true">
+												{(featuredAuthor?.name ?? 'X').charAt(0).toUpperCase()}
+											</span>
+										)}
+										{featuredDecoration && (
+											<img
+												class="blog-author-decoration"
+												src={featuredDecoration}
+												alt=""
+												aria-hidden="true"
+												loading="lazy"
+											/>
+										)}
 									</span>
-									<span class="blog-author-name">{getAuthor(featuredPost.data.authors[0]).name}</span>
+									<span class="blog-author-name">{featuredAuthor?.name ?? 'Xougui'}</span>
 								</div>
 								<div class="blog-card-tags">
 									{featuredPost.data.tags.map((tag) => (
@@ -405,6 +430,16 @@ const getAuthor = (id?: string) => (id ? BLOG_AUTHORS[id] : undefined) ?? BLOG_A
 		gap: 0.55rem;
 	}
 
+	.blog-author-avatar-wrap {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.9rem;
+		height: 1.9rem;
+		flex-shrink: 0;
+	}
+
 	.blog-author-avatar {
 		width: 1.9rem;
 		height: 1.9rem;
@@ -417,6 +452,22 @@ const getAuthor = (id?: string) => (id ? BLOG_AUTHORS[id] : undefined) ?? BLOG_A
 		background: var(--lyx-accent-soft);
 		color: var(--lyx-accent);
 		border: 1px solid var(--lyx-accent-border);
+	}
+
+	.blog-author-avatar--img {
+		object-fit: cover;
+		display: block;
+	}
+
+	.blog-author-decoration {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 120%;
+		height: 120%;
+		max-width: none;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
 	}
 
 	.blog-author-name {
