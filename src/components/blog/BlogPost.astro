@@ -73,7 +73,15 @@ const showUpdated =
 
 			<header class="post-header">
 				<div class="post-meta-top">
-					{post.data.featured && <span class="post-featured-badge">{strings.featured}</span>}
+					{post.data.featured && (
+						<span class="post-featured-badge">
+							<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M12 17v5"></path>
+								<path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+							</svg>
+							<span>{strings.featured}</span>
+						</span>
+					)}
 					<time datetime={post.data.date.toISOString()} itemprop="datePublished">{formatBlogDate(post.data.date, locale)}</time>
 					<span class="post-dot" aria-hidden="true">·</span>
 					<span>{readingTime} {strings.minRead}</span>
@@ -239,6 +247,9 @@ const showUpdated =
 	}
 
 	.post-featured-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
 		padding: 0.18rem 0.65rem;
 		border-radius: 999px;
 		background: var(--lyx-accent-soft);

@@ -96,6 +96,14 @@ const featuredDecoration = featuredMedia.decoration;
 						data-post-card
 						data-post-category={featuredPost.data.category}
 					>
+						{featuredPost.data.featured && (
+							<span class="blog-featured-pin" aria-hidden="true">
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M12 17v5"></path>
+									<path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+								</svg>
+							</span>
+						)}
 						<div class="blog-featured-cover">
 							{featuredPost.data.cover ? (
 								<img src={featuredPost.data.cover} alt={featuredPost.data.title} loading="eager" />
@@ -349,6 +357,7 @@ const featuredDecoration = featuredMedia.decoration;
 	}
 
 	.blog-featured-card {
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 		border-radius: var(--lyx-radius-lg);
@@ -358,6 +367,23 @@ const featuredDecoration = featuredMedia.decoration;
 		text-decoration: none;
 		color: inherit;
 		transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+	}
+
+	.blog-featured-pin {
+		position: absolute;
+		top: 2.25rem;
+		right: 2.25rem;
+		z-index: 2;
+		color: var(--lyx-accent);
+		opacity: 0.9;
+		transform: rotate(28deg);
+		pointer-events: none;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+
+	.blog-featured-card:hover .blog-featured-pin {
+		transform: rotate(18deg) scale(1.08);
+		opacity: 1;
 	}
 
 	.blog-featured-card:hover {
@@ -462,6 +488,9 @@ const featuredDecoration = featuredMedia.decoration;
 	}
 
 	.blog-featured-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
 		padding: 0.2rem 0.65rem;
 		border-radius: 999px;
 		background: var(--lyx-accent-soft);
@@ -680,6 +709,11 @@ const featuredDecoration = featuredMedia.decoration;
 
 		.blog-featured-body {
 			padding: 1.5rem;
+		}
+
+		.blog-featured-pin {
+			top: 1.5rem;
+			right: 1.5rem;
 		}
 	}
 </style>
