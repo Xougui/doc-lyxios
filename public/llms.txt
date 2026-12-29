@@ -1,6 +1,7 @@
 # Lyxios Docs
 
 > Documentation officielle du bot Discord Lyxios (`https://doc.lyxios.fr/`).
+> Ajouter `.md` à la fin de l'URL d'une page pour obtenir sa version Markdown brute (ex. `https://doc.lyxios.fr/guides/modules/bienvenue.md`).
 
 ## Langues disponibles
 - Français (défaut) : https://doc.lyxios.fr/
@@ -8,13 +9,13 @@
 - Español : https://doc.lyxios.fr/es/
 
 ## Sections principales
-- [Démarrage](https://doc.lyxios.fr/guides/demarrage/)
-- [Commandes](https://doc.lyxios.fr/commandes/)
-- [Modules](https://doc.lyxios.fr/guides/modules/)
-- [Commandes Perso](https://doc.lyxios.fr/guides/modules/commandes-perso/)
-- [Mentions légales](https://doc.lyxios.fr/legal/mentions-legales/)
-- [Conditions d'utilisation](https://doc.lyxios.fr/legal/terms-of-service/)
-- [Politique de confidentialité](https://doc.lyxios.fr/legal/privacy-policy/)
+- [Démarrage](https://doc.lyxios.fr/guides/demarrage/introduction.md)
+- [Commandes](https://doc.lyxios.fr/commandes.md)
+- [Modules](https://doc.lyxios.fr/guides/modules/index.md)
+- [Commandes Perso](https://doc.lyxios.fr/guides/modules/commandes-perso.md)
+- [Mentions légales](https://doc.lyxios.fr/legal/mentions-legales.md)
+- [Conditions d'utilisation](https://doc.lyxios.fr/legal/terms-of-service.md)
+- [Politique de confidentialité](https://doc.lyxios.fr/legal/privacy-policy.md)
 
 ## Liens utiles
 - Discord : https://discord.gg/RZHrtzwUC2
