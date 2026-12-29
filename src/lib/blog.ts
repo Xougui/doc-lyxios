@@ -320,6 +320,17 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 			const link = `${base}${getPostUrl(post, locale)}`;
 			const categoryLabel = BLOG_CATEGORIES[post.data.category] ?? post.data.category;
 			const categories = `<category>${escapeXml(categoryLabel)}</category>`;
+			const rawCover = post.data.cover ?? '/blog/default-cover.svg';
+			const coverUrl = rawCover.startsWith('http') ? rawCover : `${base}${rawCover.startsWith('/') ? '' : '/'}${rawCover}`;
+			const coverExt = coverUrl.split('?')[0].split('.').pop()?.toLowerCase() ?? 'svg';
+			const coverMime =
+				coverExt === 'png'
+					? 'image/png'
+					: coverExt === 'jpg' || coverExt === 'jpeg'
+						? 'image/jpeg'
+						: coverExt === 'webp'
+							? 'image/webp'
+							: 'image/svg+xml';
 			const fullHtml = markdownToHtml(post.body ?? post.data.excerpt).replace(/]]>/g, ']]]]><![CDATA[>');
 			return `
 		<item>
@@ -328,6 +339,8 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 			<guid isPermaLink="true">${escapeXml(link)}</guid>
 			<pubDate>${post.data.date.toUTCString()}</pubDate>
 			<description>${escapeXml(post.data.excerpt)}</description>
+			<enclosure url="${escapeXml(coverUrl)}" type="${coverMime}" length="0" />
+			<media:content url="${escapeXml(coverUrl)}" type="${coverMime}" medium="image" />
 			<content:encoded><![CDATA[${fullHtml}]]></content:encoded>
 			${categories}
 		</item>`;
@@ -335,7 +348,7 @@ export async function buildRssResponse(locale: BlogLocale, siteUrl = 'https://do
 		.join('');
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
 	<channel>
 		<title>${escapeXml(strings.title)}</title>
 		<link>${escapeXml(blogUrl)}</link>
