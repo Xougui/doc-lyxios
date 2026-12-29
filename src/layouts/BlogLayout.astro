@@ -560,12 +560,18 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 	}
 
 	.site-footer {
-		padding: 4rem 0 5rem;
-		border-top: 1px solid var(--glass-border);
+		padding: 4rem 0 6rem;
+		border-top: 1px solid rgba(121, 166, 130, 0.2);
 		background: var(--bg-secondary);
 		color: var(--text-secondary);
 		text-align: left;
 		margin-top: auto;
+		transition: background 0.3s ease, border-color 0.3s ease;
+	}
+
+	[data-theme='light'] .site-footer {
+		background: var(--bg-tertiary);
+		border-top-color: rgba(44, 89, 57, 0.2);
 	}
 
 	.site-footer .container {
@@ -611,7 +617,7 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 	}
 
 	.site-footer .space-y-2 > :not(:first-child) {
-		margin-top: 0.55rem;
+		margin-top: 0.5rem;
 	}
 
 	.site-footer .space-y-4 > :not(:first-child) {
@@ -659,18 +665,20 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 	}
 
 	.site-footer .text-2xl {
+		font-family: var(--font-sans);
 		font-size: 1.5rem;
-		line-height: 1.2;
+		line-height: 2rem;
 	}
 
 	.site-footer .text-lg {
+		font-family: var(--font-sans);
 		font-size: 1.125rem;
-		line-height: 1.4;
+		line-height: 1.75rem;
 	}
 
 	.site-footer .text-sm {
 		font-size: 0.875rem;
-		line-height: 1.5;
+		line-height: 1.25rem;
 	}
 
 	.site-footer .font-bold {
@@ -694,10 +702,6 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 	}
 
 	.site-footer .text-secondary {
-		color: var(--color-lyxios-green-200);
-	}
-
-	[data-theme='light'] .site-footer .text-secondary {
 		color: var(--text-secondary);
 	}
 
@@ -713,39 +717,39 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 	}
 
 	.site-footer h4 {
-		font-family: var(--font-display);
+		font-family: var(--font-sans);
 		margin-bottom: 1rem;
 		padding-bottom: 0.5rem;
-		border-bottom: 1px solid rgba(55, 106, 69, 0.55);
+		border-bottom: 1px solid var(--bg-tertiary);
 	}
 
 	.site-footer .social-link {
 		width: 2.25rem;
 		height: 2.25rem;
 		border-radius: 9999px;
-		background: var(--color-lyxios-green-800);
+		background: var(--bg-tertiary);
 		border: none;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		color: var(--color-lyxios-green-200);
+		color: var(--text-secondary);
 		text-decoration: none;
-		transition: transform 0.25s ease, color 0.2s ease, background-color 0.2s ease;
-	}
-
-	[data-theme='light'] .site-footer .social-link {
-		background: var(--color-lyxios-green-100);
-		color: var(--color-lyxios-green-800);
+		transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
 	}
 
 	.site-footer .social-link svg {
-		width: 1.15rem;
-		height: 1.15rem;
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	.site-footer .social-link[title='X (Twitter)'] svg {
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.site-footer .social-link:hover {
 		color: #ffffff;
-		transform: scale(1.08);
+		transform: scale(1.1);
 		background: var(--accent-primary);
 	}
 
@@ -772,27 +776,45 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 	.site-footer .footer-link {
 		display: inline-flex;
 		align-items: center;
-		color: var(--color-lyxios-green-200);
+		color: var(--text-secondary);
 		text-decoration: none;
-		font-size: 0.92rem;
+		font-size: inherit;
+		line-height: 1.5;
+		transition: color 0.2s ease, transform 0.2s ease;
+	}
+
+	.site-footer .footer-link span {
+		color: inherit;
 		transition: color 0.2s ease;
 	}
 
-	[data-theme='light'] .site-footer .footer-link {
-		color: var(--text-secondary);
+	.site-footer .footer-link svg,
+	.site-footer .footer-link i {
+		transition: opacity 0.2s ease, transform 0.2s ease;
 	}
 
 	.site-footer .footer-link:hover {
-		color: var(--accent-secondary);
+		color: var(--text-primary);
+	}
+
+	.site-footer .footer-link:hover span {
+		color: var(--text-primary);
+	}
+
+	.site-footer .footer-link:hover svg,
+	.site-footer .footer-link:hover i {
+		opacity: 1;
+		transform: translateX(3px);
+		color: var(--accent-primary);
 	}
 
 	.site-footer .lyx-footer-chevron {
-		opacity: 0.55;
+		opacity: 0.5;
 		flex-shrink: 0;
 	}
 
 	.site-footer .footer-divider {
-		border-top: 1px solid rgba(55, 106, 69, 0.55);
+		border-top: 1px solid var(--bg-tertiary);
 		padding-top: 1.5rem;
 	}
 
@@ -803,6 +825,8 @@ const locales: { code: BlogLocale; label: string; href: string }[] = [
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 	}
 
 	.site-footer .status-indicator {
