@@ -535,28 +535,54 @@ const featuredDecoration = featuredMedia.decoration;
 		transform: translateY(-50%);
 		z-index: 43;
 		display: inline-flex;
+		flex-direction: column;
 		align-items: center;
 		gap: 0.45rem;
-		padding: 0.65rem 0.95rem 0.65rem 0.75rem;
-		border-radius: 0 999px 999px 0;
-		border: 1px solid var(--lyx-border);
+		padding: 0.85rem 0.55rem;
+		border-radius: 0 12px 12px 0;
+		border: 1px solid var(--lyx-accent-border);
 		border-left: none;
-		background: var(--lyx-surface);
+		background: rgba(32, 32, 36, 0.88);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
 		color: var(--lyx-text);
-		font-family: inherit;
-		font-size: 0.85rem;
-		font-weight: 600;
+		font-family: var(--font-display);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 		cursor: pointer;
-		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-		transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, padding 0.16s ease;
+		box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+		transition: border-color 0.2s ease, background-color 0.2s ease, padding 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.blog-filter-toggle span {
+		writing-mode: vertical-rl;
+		transform: rotate(180deg);
+	}
+
+	.blog-filter-toggle svg {
+		color: var(--lyx-accent);
+		transition: transform 0.2s ease;
+	}
+
+	[data-theme='light'] .blog-filter-toggle {
+		background: rgba(255, 255, 255, 0.92);
+		box-shadow: 0 8px 22px -8px rgba(18, 18, 20, 0.2);
 	}
 
 	.blog-filter-toggle:hover,
 	.blog-filter-toggle.is-open {
-		border-color: var(--lyx-accent-border);
-		color: var(--lyx-accent);
+		border-color: var(--lyx-accent);
 		background: var(--lyx-accent-soft);
-		padding-right: 1rem;
+		padding-left: 0.75rem;
+		padding-right: 0.65rem;
+		box-shadow: 0 10px 28px -6px rgba(80, 132, 95, 0.35);
+	}
+
+	.blog-filter-toggle:hover svg,
+	.blog-filter-toggle.is-open svg {
+		transform: scale(1.1);
 	}
 
 	.blog-filter-chevron {
@@ -713,6 +739,12 @@ const featuredDecoration = featuredMedia.decoration;
 
 	.blog-search-input:focus {
 		border-color: var(--lyx-accent);
+	}
+
+	.blog-search-input::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+		appearance: none;
+		display: none;
 	}
 
 	.blog-filters {
