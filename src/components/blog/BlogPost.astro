@@ -12,6 +12,7 @@ import {
 	getWordCount,
 	renderInlineMarkdown,
 	resolveAuthorAvatar,
+	stripInlineMarkdown,
 	type BlogEntry,
 	type BlogLocale,
 } from '../../lib/blog';
@@ -37,6 +38,35 @@ const authorAvatar = authorMedia.avatar;
 const authorDecoration = authorMedia.decoration;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://doc.lyxios.fr';
 const postUrl = `${site}${getPostUrl(post, locale)}`;
+const cleanDescription = stripInlineMarkdown(post.data.excerpt);
+const defaultCover =
+	post.data.category === 'maj' ? '/blog/default-maj.png' : '/blog/default-actualites.png';
+const coverImage = post.data.cover ?? defaultCover;
+const absoluteCover = coverImage.startsWith('http')
+	? coverImage
+	: `${site}${coverImage.startsWith('/') ? '' : '/'}${coverImage}`;
+const publishedIso = post.data.date.toISOString();
+const modifiedIso = (post.data.lastUpdated ?? post.data.date).toISOString();
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: post.data.title,
+	description: cleanDescription,
+	image: absoluteCover,
+	datePublished: publishedIso,
+	dateModified: modifiedIso,
+	author: {
+		'@type': 'Person',
+		name: author.name,
+		...(author.url ? { url: author.url } : {}),
+	},
+	publisher: {
+		'@type': 'Organization',
+		name: 'Lyxios',
+		url: 'https://lyxios.fr',
+	},
+	mainEntityOfPage: postUrl,
+};
 const translateEnUrl = `https://translate.google.com/translate?sl=fr&tl=en&u=${encodeURIComponent(postUrl)}`;
 const translateEsUrl = `https://translate.google.com/translate?sl=fr&tl=es&u=${encodeURIComponent(postUrl)}`;
 const showUpdated =
@@ -47,8 +77,13 @@ const showUpdated =
 <BlogLayout
 	locale={locale}
 	title={`${post.data.title} — ${strings.title}`}
-	description={post.data.excerpt}
+	description={cleanDescription}
 	canonicalPath={getPostUrl(post, locale)}
+	ogType="article"
+	ogImage={coverImage}
+	publishedTime={publishedIso}
+	modifiedTime={modifiedIso}
+	jsonLd={jsonLd}
 >
 	<article class="post-shell" itemscope itemtype="https://schema.org/BlogPosting">
 		<div class="lyx-container post-container">
