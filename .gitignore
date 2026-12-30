@@ -26,3 +26,5 @@ pnpm-debug.log*
 .vscode/
 .vercel/
 .agents/
+
+transcript-mises-a-jour.html
