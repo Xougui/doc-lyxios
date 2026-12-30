@@ -6,7 +6,7 @@ content:
   - name: actualites
     label: Fil d'actualité
     type: collection
-    path: src/content/blog/fr
+    path: src/content/blog/fr/actualites
     format: yaml-frontmatter
     filename: "{fields.date}-{primary}.mdx"
     view:
@@ -59,7 +59,7 @@ content:
   - name: maj
     label: Mises à jour
     type: collection
-    path: src/content/blog/fr
+    path: src/content/blog/fr/maj
     format: yaml-frontmatter
     filename: "{fields.date}-{primary}.mdx"
     view:

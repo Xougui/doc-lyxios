@@ -184,7 +184,7 @@ export function getDocsPath(locale: BlogLocale): string {
 
 export function getPostSlug(entry: BlogEntry): string {
 	const parts = entry.id.split('/');
-	const filename = parts.length > 1 ? parts.slice(1).join('/') : parts[0];
+	const filename = parts[parts.length - 1] ?? entry.id;
 	return filename.replace(/\.(md|mdx)$/i, '');
 }
 
