@@ -135,7 +135,7 @@ const CUSTOM_INFO = {
     },
     '1525205870416494622': {
         roles: ["Gérant Blacklist"],
-        desc: "Chargé de la gestion de la Blacklist, il veille à la sécurité de la communauté.",
+        desc: "Unique au monde, accro à Claude & Claude Code. Personne la plus drôle de cet univers (enfin, je pense). (C'est lui qui a écrit ça, moi je le pense pas).",
         social: [
             { icon: "fab fa-github", url: "https://github.com/bykalry", title: "GitHub" }
         ]
