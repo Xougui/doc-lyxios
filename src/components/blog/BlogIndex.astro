@@ -63,17 +63,55 @@ const featuredDecoration = featuredMedia.decoration;
 			</div>
 		</section>
 
-		<div class="blog-filters" role="group" aria-label="Filtrer par catégorie">
-			<button type="button" class="blog-filter-pill is-active" data-category-filter="all">
-				{strings.allTags}
-				<span class="blog-filter-count">{posts.length}</span>
+		<div class="blog-toolbar">
+			<button
+				type="button"
+				class="blog-filter-toggle"
+				id="blog-filter-toggle"
+				aria-expanded="false"
+				aria-controls="blog-filter-panel"
+			>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+				</svg>
+				<span>Rechercher &amp; filtrer</span>
+				<svg class="blog-filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="m6 9 6 6 6-6"></path>
+				</svg>
 			</button>
-			{categories.map((cat) => (
-				<button type="button" class="blog-filter-pill" data-category-filter={cat.key}>
-					{cat.label}
-					<span class="blog-filter-count">{cat.count}</span>
+			<span class="blog-results-count" id="blog-results-count">{posts.length} articles</span>
+		</div>
+
+		<div class="blog-filter-panel" id="blog-filter-panel" hidden>
+			<div class="blog-search-wrap">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="11" cy="11" r="8"></circle>
+					<path d="m21 21-4.3-4.3"></path>
+				</svg>
+				<input
+					type="search"
+					id="blog-search-input"
+					class="blog-search-input"
+					placeholder="Rechercher un article (ex. captcha, v20, logs…)"
+					aria-label="Rechercher un article"
+				/>
+			</div>
+
+			<div class="blog-filters" role="group" aria-label="Filtrer par catégorie">
+				<button type="button" class="blog-filter-pill is-active" data-category-filter="all">
+					{strings.allTags}
+					<span class="blog-filter-count">{posts.length}</span>
 				</button>
-			))}
+				{categories.map((cat) => (
+					<button type="button" class="blog-filter-pill" data-category-filter={cat.key}>
+						{cat.label}
+						<span class="blog-filter-count">{cat.count}</span>
+					</button>
+				))}
+				<button type="button" class="blog-filter-reset" id="blog-filter-reset" hidden>
+					Réinitialiser
+				</button>
+			</div>
 		</div>
 
 		{posts.length === 0 ? (
@@ -88,6 +126,7 @@ const featuredDecoration = featuredMedia.decoration;
 						class="blog-featured-card"
 						data-post-card
 						data-post-category={featuredPost.data.category}
+						data-post-search={`${featuredPost.data.title} ${featuredPost.data.excerpt}`.toLowerCase()}
 					>
 						{featuredPost.data.featured && (
 							<span class="blog-featured-pin" aria-hidden="true">
@@ -174,6 +213,7 @@ const featuredDecoration = featuredMedia.decoration;
 								class="blog-card"
 								data-post-card
 								data-post-category={post.data.category}
+								data-post-search={`${post.data.title} ${post.data.excerpt}`.toLowerCase()}
 							>
 								<div class="blog-card-cover">
 									{post.data.cover ? (
@@ -188,6 +228,7 @@ const featuredDecoration = featuredMedia.decoration;
 													<path d="M10 6h8v4h-8V6Z"></path>
 												</svg>
 											</div>
+											<span class="blog-cover-placeholder-label">{BLOG_CATEGORIES[post.data.category]}</span>
 										</div>
 									)}
 								</div>
@@ -223,27 +264,75 @@ const featuredDecoration = featuredMedia.decoration;
 
 <script is:inline>
 	(function () {
+		const toggleBtn = document.getElementById('blog-filter-toggle');
+		const panel = document.getElementById('blog-filter-panel');
+		const searchInput = document.getElementById('blog-search-input');
+		const resetBtn = document.getElementById('blog-filter-reset');
+		const countEl = document.getElementById('blog-results-count');
 		const pills = document.querySelectorAll('[data-category-filter]');
 		const cards = document.querySelectorAll('[data-post-card]');
 		const empty = document.querySelector('.blog-no-results');
-		if (!pills.length || !cards.length) return;
+		if (!cards.length) return;
+
+		let selectedCategory = 'all';
+		const normalize = (s) =>
+			s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+		const applyFilters = () => {
+			const query = normalize(searchInput?.value || '');
+			let visible = 0;
+
+			cards.forEach((card) => {
+				const cat = card.getAttribute('data-post-category') || '';
+				const hay = normalize(card.getAttribute('data-post-search') || '');
+				const matchCat = selectedCategory === 'all' || cat === selectedCategory;
+				const matchQuery = !query || hay.includes(query);
+				const show = matchCat && matchQuery;
+				card.toggleAttribute('hidden', !show);
+				if (show) visible += 1;
+			});
+
+			if (empty) empty.toggleAttribute('hidden', visible > 0);
+			if (countEl) {
+				countEl.textContent = `${visible} ${visible > 1 ? 'articles' : 'article'}`;
+			}
+			if (resetBtn) {
+				resetBtn.toggleAttribute('hidden', selectedCategory === 'all' && !query);
+			}
+		};
+
+		if (toggleBtn && panel) {
+			toggleBtn.addEventListener('click', () => {
+				const isOpen = panel.hasAttribute('hidden');
+				panel.toggleAttribute('hidden', !isOpen);
+				toggleBtn.setAttribute('aria-expanded', String(isOpen));
+				toggleBtn.classList.toggle('is-open', isOpen);
+				if (isOpen && searchInput) searchInput.focus();
+			});
+		}
 
 		pills.forEach((pill) => {
 			pill.addEventListener('click', () => {
-				const selected = pill.getAttribute('data-category-filter') || 'all';
+				selectedCategory = pill.getAttribute('data-category-filter') || 'all';
 				pills.forEach((p) => p.classList.toggle('is-active', p === pill));
-
-				let visible = 0;
-				cards.forEach((card) => {
-					const cat = card.getAttribute('data-post-category') || '';
-					const show = selected === 'all' || cat === selected;
-					card.toggleAttribute('hidden', !show);
-					if (show) visible += 1;
-				});
-
-				if (empty) empty.toggleAttribute('hidden', visible > 0);
+				applyFilters();
 			});
 		});
+
+		if (searchInput) {
+			searchInput.addEventListener('input', applyFilters);
+		}
+
+		if (resetBtn) {
+			resetBtn.addEventListener('click', () => {
+				selectedCategory = 'all';
+				if (searchInput) searchInput.value = '';
+				pills.forEach((p) =>
+					p.classList.toggle('is-active', p.getAttribute('data-category-filter') === 'all'),
+				);
+				applyFilters();
+			});
+		}
 	})();
 </script>
 
@@ -283,11 +372,122 @@ const featuredDecoration = featuredMedia.decoration;
 		color: var(--lyx-text-muted);
 	}
 
+	.blog-toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.blog-filter-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.52rem 0.95rem;
+		border-radius: 999px;
+		border: 1px solid var(--lyx-border);
+		background: var(--lyx-surface);
+		color: var(--lyx-text);
+		font-family: inherit;
+		font-size: 0.88rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+	}
+
+	.blog-filter-toggle:hover,
+	.blog-filter-toggle.is-open {
+		border-color: var(--lyx-accent-border);
+		color: var(--lyx-accent);
+		background: var(--lyx-accent-soft);
+	}
+
+	.blog-filter-chevron {
+		transition: transform 0.2s ease;
+	}
+
+	.blog-filter-toggle.is-open .blog-filter-chevron {
+		transform: rotate(180deg);
+	}
+
+	.blog-results-count {
+		font-size: 0.85rem;
+		color: var(--lyx-text-muted);
+	}
+
+	.blog-filter-panel {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		padding: 1.15rem 1.25rem;
+		margin-bottom: 1.75rem;
+		border-radius: var(--lyx-radius);
+		border: 1px solid var(--lyx-border);
+		background: var(--lyx-surface);
+	}
+
+	.blog-filter-panel[hidden] {
+		display: none !important;
+	}
+
+	.blog-search-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+		color: var(--lyx-text-muted);
+	}
+
+	.blog-search-wrap svg {
+		position: absolute;
+		left: 0.85rem;
+		pointer-events: none;
+	}
+
+	.blog-search-input {
+		width: 100%;
+		padding: 0.62rem 0.9rem 0.62rem 2.45rem;
+		border-radius: 10px;
+		border: 1px solid var(--lyx-border);
+		background: var(--bg-primary);
+		color: var(--lyx-text);
+		font-family: inherit;
+		font-size: 0.92rem;
+		outline: none;
+		transition: border-color 0.16s ease;
+	}
+
+	.blog-search-input:focus {
+		border-color: var(--lyx-accent);
+	}
+
 	.blog-filters {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.5rem;
-		margin-bottom: 2rem;
+		margin-bottom: 0;
+	}
+
+	.blog-filter-reset {
+		margin-left: auto;
+		padding: 0.35rem 0.7rem;
+		border: none;
+		background: transparent;
+		color: var(--lyx-text-muted);
+		font-family: inherit;
+		font-size: 0.82rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: color 0.15s ease;
+	}
+
+	.blog-filter-reset:hover {
+		color: var(--lyx-accent);
+	}
+
+	.blog-filter-reset[hidden] {
+		display: none !important;
 	}
 
 	.blog-filter-pill {
@@ -667,6 +867,10 @@ const featuredDecoration = featuredMedia.decoration;
 		border-radius: var(--lyx-radius);
 		border: 1px dashed var(--lyx-border);
 		color: var(--lyx-text-muted);
+	}
+
+	[data-post-card][hidden] {
+		display: none !important;
 	}
 
 	@media (max-width: 820px) {
