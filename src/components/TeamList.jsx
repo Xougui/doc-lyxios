@@ -136,7 +136,9 @@ const CUSTOM_INFO = {
     '1525205870416494622': {
         roles: ["Gérant Blacklist"],
         desc: "Chargé de la gestion de la Blacklist, il veille à la sécurité de la communauté.",
-        social: []
+        social: [
+            { icon: "fab fa-github", url: "https://github.com/bykalry", title: "GitHub" }
+        ]
     }
 };
 
@@ -185,26 +187,35 @@ export default function TeamList({ lang = 'fr' }) {
         setError(false);
 
         const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-        const apiUrl = isLocal
-            ? 'http://127.0.0.1:25002/api/v1/staff'
-            : 'https://api-lyxios.xouxou-hosting.fr/api/v1/staff';
+        const publicUrl = 'https://api-lyxios.xouxou-hosting.fr/api/v1/staff';
+        const urls = isLocal
+            ? ['http://127.0.0.1:25002/api/v1/staff', publicUrl]
+            : [publicUrl];
 
-        fetch(apiUrl)
-            .then((res) => (res.ok ? res.json() : Promise.reject(`HTTP ${res.status}`)))
-            .then((data) => {
-                if (Array.isArray(data)) {
-                    setStaffData(data);
-                } else if (data.status === 'success' && Array.isArray(data.staff)) {
-                    setStaffData(data.staff);
-                } else {
-                    setStaffData([]);
-                }
-                setLoading(false);
-            })
-            .catch(() => {
-                setError(true);
-                setLoading(false);
-            });
+        const parseData = (data) => {
+            if (Array.isArray(data)) return data;
+            if (data.status === 'success' && Array.isArray(data.staff)) return data.staff;
+            return [];
+        };
+
+        const loadFrom = (index) => {
+            fetch(urls[index])
+                .then((res) => (res.ok ? res.json() : Promise.reject(`HTTP ${res.status}`)))
+                .then((data) => {
+                    setStaffData(parseData(data));
+                    setLoading(false);
+                })
+                .catch(() => {
+                    if (index + 1 < urls.length) {
+                        loadFrom(index + 1);
+                    } else {
+                        setError(true);
+                        setLoading(false);
+                    }
+                });
+        };
+
+        loadFrom(0);
     }, []);
 
     useEffect(() => {
@@ -318,7 +329,14 @@ export default function TeamList({ lang = 'fr' }) {
                             </div>
                             <div className="staff-identity">
                                 <div className="staff-name" title={member.display_name || member.name}>
-                                    {member.display_name || member.name}
+                                    <a
+                                        href={`https://discord.com/users/${member.id}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="staff-name-link"
+                                    >
+                                        {member.display_name || member.name}
+                                    </a>
                                     {info.heart && (
                                         <Heart
                                             size={16}
@@ -638,6 +656,13 @@ export default function TeamList({ lang = 'fr' }) {
                 .staff-card:hover {
                     transform: translateY(-6px) scale(1.01) !important;
                     box-shadow: 0 12px 24px -10px rgba(80, 132, 95, 0.3) !important;
+                }
+                .staff-name-link {
+                    color: inherit;
+                    text-decoration: none;
+                }
+                .staff-name-link:hover {
+                    text-decoration: underline;
                 }
 
                 .staff-header {
