@@ -151,6 +151,11 @@ const showUpdated =
 				</div>
 			)}
 
+			<aside class="post-summary" aria-label="En bref">
+				<div class="post-summary-title">En bref</div>
+				<p class="post-summary-text">{post.data.excerpt}</p>
+			</aside>
+
 			<div class="post-prose" itemprop="articleBody">
 				<Content />
 			</div>
@@ -265,6 +270,7 @@ const showUpdated =
 		font-weight: 800;
 		letter-spacing: -0.035em;
 		line-height: 1.14;
+		overflow-wrap: anywhere;
 	}
 
 	.post-excerpt {
@@ -385,39 +391,70 @@ const showUpdated =
 		display: block;
 	}
 
+	.post-summary {
+		margin-bottom: 2.25rem;
+		padding: 1.15rem 1.35rem;
+		border-radius: var(--lyx-radius);
+		border: 1px solid var(--lyx-accent-border);
+		border-left: 3px solid var(--lyx-accent);
+		background: var(--lyx-accent-soft);
+	}
+
+	.post-summary-title {
+		font-family: var(--font-display);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--lyx-accent);
+		margin-bottom: 0.45rem;
+	}
+
+	.post-summary-text {
+		margin: 0;
+		font-size: 0.98rem;
+		line-height: 1.6;
+		color: var(--lyx-text);
+	}
+
 	.post-prose {
-		font-size: 1.04rem;
-		line-height: 1.78;
+		font-size: 1.02rem;
+		line-height: 1.68;
 		color: var(--lyx-text);
 	}
 
 	.post-prose :global(h2) {
-		margin: 2.5rem 0 0.85rem;
-		font-size: 1.55rem;
-		font-weight: 750;
-		letter-spacing: -0.025em;
+		margin: 2rem 0 0.7rem;
+		font-size: 1.45rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
 		line-height: 1.25;
 	}
 
 	.post-prose :global(h3) {
-		margin: 1.9rem 0 0.65rem;
-		font-size: 1.22rem;
+		margin: 1.5rem 0 0.55rem;
+		font-size: 1.18rem;
 		font-weight: 700;
 		letter-spacing: -0.015em;
 	}
 
 	.post-prose :global(p) {
-		margin: 0 0 1.25rem;
+		margin: 0 0 0.95rem;
 	}
 
 	.post-prose :global(ul),
 	.post-prose :global(ol) {
-		margin: 0 0 1.35rem;
-		padding-left: 1.4rem;
+		margin: 0.4rem 0 1.1rem;
+		padding-left: 1.35rem;
 	}
 
 	.post-prose :global(li) {
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.28rem;
+		line-height: 1.58;
+	}
+
+	.post-prose :global(li > p) {
+		margin: 0;
 	}
 
 	.post-prose :global(a) {

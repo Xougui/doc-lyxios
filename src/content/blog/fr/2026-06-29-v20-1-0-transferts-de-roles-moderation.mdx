@@ -1,0 +1,28 @@
+---
+title: "v20.1.0 - Transferts de rôles & modération"
+date: 2026-06-29
+category: maj
+authors:
+  - xougui
+excerpt: "v20.1.0 - Transferts de rôles & modération : ajout de /transfert-roles qui permet de copier ou transférer les rôles d'un membre vers un autre :."
+---
+
+Ajout de `/transfert-roles` qui permet de copier ou transférer les rôles d'un membre vers un autre :
+
+- 2 actions : Copier (garder sur la source) ou Transférer (retirer de la source) ;
+
+- 2 modes : Compléter (ajouter aux rôles existants) ou Écraser (remplacer les rôles de la cible).
+
+ Ajout d'un bouton "Signaler 🚩" sous chaque confession.
+
+ Ajout d'un menu contextuel "Signaler la confession" (clic droit sur le message) (le premier sur le bot, d'ailleurs).
+
+ Création de fils de discussion sous chaque confession.
+
+ Ajout d'un cooldown (10 min) et d'un minimum de caractères (15) dans les confessions.
+
+ Commande `/ghost-ping` plus fluide et ajout d'un cooldown de 60 s.
+
+ `/info salon` et `/info role` refaits à neuf et beaucoup plus complets.
+
+ Mise à jour du menu de configuration des logs : passage aux composants v2 de Discord (une première aussi), amélioration de la fluidité du module, contournement des rate-limits en envoyant plusieurs embeds par message en cas de spam des logs.
