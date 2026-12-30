@@ -2,7 +2,7 @@
 slug: en/guides/modules/auto-role
 title: Auto Role
 description: Learn how to configure automatic role assignment in Lyxios.
-lastUpdated: 2026-07-23
+lastUpdated: 2026-12-31
 ---
 
 import { Aside, Steps, Badge } from '@astrojs/starlight/components';
@@ -63,6 +63,14 @@ Reward members who promote your server in their Discord custom status.
 
 <Aside type="caution" title="Required Discord Authorization (Presences Intent)">
 Custom status detection requires the `Presences` Intent approval from Discord. If this intent is not active on the bot, this sub-module will display a warning and remain locked.
+</Aside>
+
+<Aside type="note" title="Discord limitation (October 2026): custom status privacy">
+Since October 2026, Discord omits custom status (`CustomActivity`) from Gateway `Presence Update` events when a member's profile privacy settings restrict its visibility.
+
+- **Bot behavior**: in `cog/autorole.py` (`on_presence_update`), `extract_member_status_text(after)` returns an empty string, `self.presence_cache` is purged for that member, and `status_roles` are removed with the reason: `AutoRole: Mot-clé '<status_kw>' non trouvé dans le statut`.
+- **API limitation**: the bot cannot distinguish a removed status from one hidden by privacy settings (identical Discord payload).
+- **If a member loses their role**: if their status still displays locally while the role is removed, it is likely caused by their profile privacy settings.
 </Aside>
 
 ### 🏷️ 3. Guild Tag Roles
