@@ -76,28 +76,32 @@ function buildPoints(body, title) {
 	return unique;
 }
 
+function capitalizeStart(str) {
+	if (!str) return str;
+	return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
 function buildExcerpt(title, category, points) {
 	if (category !== 'maj') {
 		const joined = points.slice(0, 2).join(' — ');
-		const base = joined ? `${title} : ${joined}` : title;
-		return finalizeExcerpt(base);
+		return finalizeExcerpt(joined ? capitalizeStart(joined) : title);
 	}
 
 	if (points.length === 0) {
-		return finalizeExcerpt(`${title} : améliorations et correctifs divers sur Lyxios.`);
+		return finalizeExcerpt('Améliorations et correctifs divers sur Lyxios.');
 	}
 
 	const first = points[0];
 	if (points.length === 1) {
-		return finalizeExcerpt(`${title} : ${lowercaseStart(first)}.`);
+		return finalizeExcerpt(`${capitalizeStart(first)}.`);
 	}
 
-	const combined = `${title} : ${lowercaseStart(first)} et ${lowercaseStart(points[1])}.`;
+	const combined = `${capitalizeStart(first)} et ${lowercaseStart(points[1])}.`;
 	if (combined.length <= 155) {
 		return finalizeExcerpt(combined);
 	}
 
-	return finalizeExcerpt(`${title} : ${lowercaseStart(first)}.`);
+	return finalizeExcerpt(`${capitalizeStart(first)}.`);
 }
 
 function lowercaseStart(str) {

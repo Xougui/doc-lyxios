@@ -258,6 +258,22 @@ function escapeHtml(value: string): string {
 		.replace(/>/g, '&gt;');
 }
 
+export function renderInlineMarkdown(text: string): string {
+	return escapeHtml(text)
+		.replace(/`([^`]+)`/g, '<code>$1</code>')
+		.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+		.replace(/\*([^*]+)\*/g, '<em>$1</em>')
+		.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, '<a href="$2">$1</a>');
+}
+
+export function stripInlineMarkdown(text: string): string {
+	return text
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+		.replace(/`([^`]+)`/g, '$1')
+		.replace(/\*\*([^*]+)\*\*/g, '$1')
+		.replace(/\*([^*]+)\*/g, '$1');
+}
+
 function markdownToHtml(markdown: string): string {
 	const lines = markdown.replace(/\r\n/g, '\n').split('\n');
 	const out: string[] = [];

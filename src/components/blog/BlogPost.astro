@@ -10,6 +10,7 @@ import {
 	getPostUrl,
 	getReadingTime,
 	getWordCount,
+	renderInlineMarkdown,
 	resolveAuthorAvatar,
 	type BlogEntry,
 	type BlogLocale,
@@ -94,7 +95,9 @@ const showUpdated =
 				</div>
 
 				<h1 class="post-title" itemprop="headline">{post.data.title}</h1>
-				<p class="post-excerpt" itemprop="description">{post.data.excerpt}</p>
+				<p class="post-excerpt" itemprop="description">
+					<Fragment set:html={renderInlineMarkdown(post.data.excerpt)} />
+				</p>
 
 				<div class="post-header-bottom">
 					<div class="post-author">
@@ -153,7 +156,9 @@ const showUpdated =
 
 			<aside class="post-summary" aria-label="En bref">
 				<div class="post-summary-title">En bref</div>
-				<p class="post-summary-text">{post.data.excerpt}</p>
+				<p class="post-summary-text">
+					<Fragment set:html={renderInlineMarkdown(post.data.excerpt)} />
+				</p>
 			</aside>
 
 			<div class="post-prose" itemprop="articleBody">
@@ -415,6 +420,29 @@ const showUpdated =
 		font-size: 0.98rem;
 		line-height: 1.6;
 		color: var(--lyx-text);
+	}
+
+	.post-excerpt :global(a),
+	.post-summary-text :global(a) {
+		color: var(--lyx-accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		transition: color 0.15s ease;
+	}
+
+	.post-excerpt :global(a:hover),
+	.post-summary-text :global(a:hover) {
+		color: var(--lyx-accent-hover);
+	}
+
+	.post-excerpt :global(code),
+	.post-summary-text :global(code) {
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+		padding: 0.12rem 0.36rem;
+		border-radius: 5px;
+		background: var(--lyx-surface);
+		border: 1px solid var(--lyx-border);
 	}
 
 	.post-prose {

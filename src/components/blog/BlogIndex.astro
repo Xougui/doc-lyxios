@@ -10,6 +10,7 @@ import {
 	getPostUrl,
 	getReadingTime,
 	resolveAuthorAvatar,
+	stripInlineMarkdown,
 	type BlogCategory,
 	type BlogLocale,
 } from '../../lib/blog';
@@ -124,7 +125,7 @@ const featuredDecoration = featuredMedia.decoration;
 								<span>{getReadingTime(featuredPost.body)} {strings.minRead}</span>
 							</div>
 							<h2 class="blog-featured-title">{featuredPost.data.title}</h2>
-							<p class="blog-featured-excerpt">{featuredPost.data.excerpt}</p>
+							<p class="blog-featured-excerpt">{stripInlineMarkdown(featuredPost.data.excerpt)}</p>
 							<div class="blog-featured-footer">
 								<div class="blog-author-inline">
 									<span class="blog-author-avatar-wrap">
@@ -198,7 +199,7 @@ const featuredDecoration = featuredMedia.decoration;
 										<span>{getReadingTime(post.body)} {strings.minRead}</span>
 									</div>
 									<h2 class="blog-card-title">{post.data.title}</h2>
-									<p class="blog-card-excerpt">{post.data.excerpt}</p>
+									<p class="blog-card-excerpt">{stripInlineMarkdown(post.data.excerpt)}</p>
 									<div class="blog-card-footer">
 										<span class="blog-author-name">{getAuthor(post.data.authors[0]).name}</span>
 										<div class="blog-card-tags">

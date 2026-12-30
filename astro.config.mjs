@@ -111,6 +111,7 @@ export default defineConfig({
 				es: { label: 'Español', lang: 'es' }
 			},
 			social: [
+				{ icon: 'document', label: 'Blog', href: '/blog/' },
 				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/RZHrtzwUC2' },
 				{ icon: 'laptop', label: 'Statut', href: 'https://status.lyxios.fr/' },
 			],
