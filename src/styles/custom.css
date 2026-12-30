@@ -318,7 +318,8 @@ h3 {
 }
 
 /* 2. Ajouter le texte "Statut" à côté de l'icône Laptop */
-.social-icons a[href*="status"] {
+.social-icons a[href*="status"],
+.social-icons a[href*="blog.lyxios.fr"] {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -332,9 +333,16 @@ h3 {
     display: block;
 }
 
-/* Masquer le texte sur mobile pour gagner de la place */
+.social-icons a[href*="blog.lyxios.fr"]::after {
+    content: "Blog";
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: block;
+}
+
 @media (max-width: 600px) {
-    .social-icons a[href*="status"]::after {
+    .social-icons a[href*="status"]::after,
+    .social-icons a[href*="blog.lyxios.fr"]::after {
         display: none;
     }
 }
