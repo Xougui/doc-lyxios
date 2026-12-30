@@ -111,13 +111,13 @@ export default defineConfig({
 				es: { label: 'Español', lang: 'es' }
 			},
 			social: [
-				{ icon: 'document', label: 'Blog', href: '/blog/' },
+				{ icon: 'document', label: 'Blog', href: 'https://blog.lyxios.fr/' },
 				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/RZHrtzwUC2' },
 				{ icon: 'laptop', label: 'Statut', href: 'https://status.lyxios.fr/' },
 			],
 			sidebar: [
 				{ label: 'Accueil', translations: { en: 'Home', es: 'Inicio' }, link: '/' },
-				{ label: 'Blog', translations: { en: 'Blog', es: 'Blog' }, link: '/blog/' },
+				{ label: 'Blog', translations: { en: 'Blog', es: 'Blog' }, link: 'https://blog.lyxios.fr/' },
 				{
 					label: 'Démarrage',
 					translations: { en: 'Getting Started', es: 'Inicio Rápido' },
@@ -179,6 +179,12 @@ export default defineConfig({
 							items: [{ autogenerate: { directory: 'guides/feu-de-camp' } }]
 						}
 					]
+				},
+				{
+					label: 'Informations',
+					translations: { en: 'Information', es: 'Información' },
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'infos' } }]
 				},
 				{
 					label: 'Légal & Informations',
