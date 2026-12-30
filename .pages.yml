@@ -11,6 +11,9 @@ content:
     filename: "{fields.date}-{primary}.mdx"
     view:
       fields: [title, date, featured, draft]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Titre
@@ -64,6 +67,9 @@ content:
     filename: "{fields.date}-{primary}.mdx"
     view:
       fields: [title, version, date, featured, draft]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Titre
