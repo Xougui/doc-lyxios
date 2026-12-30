@@ -2,6 +2,18 @@
   "regions": ["cdg1"],
   "cleanUrls": true,
   "framework": "astro",
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "https://blog.lyxios.fr/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://blog.lyxios.fr/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",
