@@ -71,18 +71,28 @@ const featuredDecoration = featuredMedia.decoration;
 				aria-expanded="false"
 				aria-controls="blog-filter-panel"
 			>
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<line x1="4" x2="20" y1="6" y2="6"></line>
+					<line x1="4" x2="20" y1="12" y2="12"></line>
+					<line x1="4" x2="20" y1="18" y2="18"></line>
 				</svg>
 				<span>Rechercher &amp; filtrer</span>
-				<svg class="blog-filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<path d="m6 9 6 6 6-6"></path>
-				</svg>
 			</button>
 			<span class="blog-results-count" id="blog-results-count">{posts.length} articles</span>
 		</div>
 
-		<div class="blog-filter-panel" id="blog-filter-panel" hidden>
+		<div class="blog-drawer-backdrop" id="blog-drawer-backdrop" hidden></div>
+		<aside class="blog-drawer" id="blog-filter-panel" aria-label="Rechercher et filtrer" aria-hidden="true">
+			<div class="blog-drawer-header">
+				<span class="blog-drawer-title">Rechercher &amp; filtrer</span>
+				<button type="button" class="blog-drawer-close" id="blog-drawer-close" aria-label="Fermer">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M18 6 6 18"></path>
+						<path d="m6 6 12 12"></path>
+					</svg>
+				</button>
+			</div>
+
 			<div class="blog-search-wrap">
 				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<circle cx="11" cy="11" r="8"></circle>
@@ -92,27 +102,43 @@ const featuredDecoration = featuredMedia.decoration;
 					type="search"
 					id="blog-search-input"
 					class="blog-search-input"
-					placeholder="Rechercher un article (ex. captcha, v20, logs…)"
+					placeholder="Rechercher un article…"
 					aria-label="Rechercher un article"
 				/>
 			</div>
 
-			<div class="blog-filters" role="group" aria-label="Filtrer par catégorie">
-				<button type="button" class="blog-filter-pill is-active" data-category-filter="all">
-					{strings.allTags}
-					<span class="blog-filter-count">{posts.length}</span>
-				</button>
-				{categories.map((cat) => (
-					<button type="button" class="blog-filter-pill" data-category-filter={cat.key}>
-						{cat.label}
-						<span class="blog-filter-count">{cat.count}</span>
+			<div class="blog-drawer-section">
+				<span class="blog-drawer-label">Catégorie</span>
+				<div class="blog-filters blog-filters--drawer" role="group" aria-label="Filtrer par catégorie">
+					<button type="button" class="blog-filter-pill is-active" data-category-filter="all">
+						<span>{strings.allTags}</span>
+						<span class="blog-filter-count">{posts.length}</span>
 					</button>
-				))}
-				<button type="button" class="blog-filter-reset" id="blog-filter-reset" hidden>
-					Réinitialiser
-				</button>
+					{categories.map((cat) => (
+						<button type="button" class="blog-filter-pill" data-category-filter={cat.key}>
+							<span>{cat.label}</span>
+							<span class="blog-filter-count">{cat.count}</span>
+						</button>
+					))}
+				</div>
 			</div>
-		</div>
+
+			<div class="blog-drawer-section">
+				<span class="blog-drawer-label">Tri par date</span>
+				<div class="blog-sort-group" role="group" aria-label="Trier par date">
+					<button type="button" class="blog-filter-pill is-active" data-sort-order="desc">
+						Plus récents
+					</button>
+					<button type="button" class="blog-filter-pill" data-sort-order="asc">
+						Plus anciens
+					</button>
+				</div>
+			</div>
+
+			<button type="button" class="blog-filter-reset" id="blog-filter-reset" hidden>
+				Réinitialiser les filtres
+			</button>
+		</aside>
 
 		{posts.length === 0 ? (
 			<div class="blog-empty">
@@ -126,7 +152,7 @@ const featuredDecoration = featuredMedia.decoration;
 						class="blog-featured-card"
 						data-post-card
 						data-post-category={featuredPost.data.category}
-						data-post-search={`${featuredPost.data.title} ${featuredPost.data.excerpt}`.toLowerCase()}
+						data-post-search={`${featuredPost.data.title} ${featuredPost.data.version ?? ''} ${featuredPost.data.excerpt}`.toLowerCase()}
 					>
 						{featuredPost.data.featured && (
 							<span class="blog-featured-pin" aria-hidden="true">
@@ -157,6 +183,7 @@ const featuredDecoration = featuredMedia.decoration;
 							<div class="blog-meta-row">
 								<span class="blog-featured-badge">{strings.featured}</span>
 								<span class="blog-tag-pill">{BLOG_CATEGORIES[featuredPost.data.category]}</span>
+								{featuredPost.data.version && <span class="blog-version-pill">v{featuredPost.data.version.replace(/^v/i, '')}</span>}
 								<span class="blog-dot" aria-hidden="true">·</span>
 								<time datetime={featuredPost.data.date.toISOString()}>
 									{formatShortDate(featuredPost.data.date, locale)}
@@ -213,7 +240,9 @@ const featuredDecoration = featuredMedia.decoration;
 								class="blog-card"
 								data-post-card
 								data-post-category={post.data.category}
-								data-post-search={`${post.data.title} ${post.data.excerpt}`.toLowerCase()}
+								data-post-date={post.data.date.getTime()}
+								data-post-version={post.data.version ?? ''}
+								data-post-search={`${post.data.title} ${post.data.version ?? ''} ${post.data.excerpt}`.toLowerCase()}
 							>
 								<div class="blog-card-cover">
 									{post.data.cover ? (
@@ -234,6 +263,7 @@ const featuredDecoration = featuredMedia.decoration;
 								</div>
 								<div class="blog-card-body">
 									<div class="blog-meta-row">
+										{post.data.version && <span class="blog-version-pill">v{post.data.version.replace(/^v/i, '')}</span>}
 										<time datetime={post.data.date.toISOString()}>
 											{formatShortDate(post.data.date, locale)}
 										</time>
@@ -266,17 +296,59 @@ const featuredDecoration = featuredMedia.decoration;
 	(function () {
 		const toggleBtn = document.getElementById('blog-filter-toggle');
 		const panel = document.getElementById('blog-filter-panel');
+		const backdrop = document.getElementById('blog-drawer-backdrop');
+		const closeBtn = document.getElementById('blog-drawer-close');
 		const searchInput = document.getElementById('blog-search-input');
 		const resetBtn = document.getElementById('blog-filter-reset');
 		const countEl = document.getElementById('blog-results-count');
 		const pills = document.querySelectorAll('[data-category-filter]');
+		const sortPills = document.querySelectorAll('[data-sort-order]');
+		const grid = document.querySelector('.blog-grid');
 		const cards = document.querySelectorAll('[data-post-card]');
 		const empty = document.querySelector('.blog-no-results');
 		if (!cards.length) return;
 
 		let selectedCategory = 'all';
+		let sortOrder = 'desc';
 		const normalize = (s) =>
 			s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+		const setDrawerOpen = (open) => {
+			if (!panel || !toggleBtn) return;
+			panel.classList.toggle('is-open', open);
+			panel.setAttribute('aria-hidden', String(!open));
+			toggleBtn.setAttribute('aria-expanded', String(open));
+			toggleBtn.classList.toggle('is-open', open);
+			if (backdrop) backdrop.toggleAttribute('hidden', !open);
+			if (open && searchInput) searchInput.focus();
+		};
+
+		const cmpVer = (a, b) => {
+			if (!a && !b) return 0;
+			if (!a) return -1;
+			if (!b) return 1;
+			const pa = a.replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+			const pb = b.replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+			const len = Math.max(pa.length, pb.length);
+			for (let i = 0; i < len; i++) {
+				if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) - (pb[i] ?? 0);
+			}
+			return 0;
+		};
+
+		const applySort = () => {
+			if (!grid) return;
+			const gridCards = Array.from(grid.querySelectorAll('[data-post-card]'));
+			gridCards.sort((a, b) => {
+				const da = Number(a.getAttribute('data-post-date') || 0);
+				const db = Number(b.getAttribute('data-post-date') || 0);
+				if (da !== db) return sortOrder === 'asc' ? da - db : db - da;
+				const va = a.getAttribute('data-post-version') || '';
+				const vb = b.getAttribute('data-post-version') || '';
+				return sortOrder === 'asc' ? cmpVer(va, vb) : cmpVer(vb, va);
+			});
+			gridCards.forEach((card) => grid.appendChild(card));
+		};
 
 		const applyFilters = () => {
 			const query = normalize(searchInput?.value || '');
@@ -297,24 +369,36 @@ const featuredDecoration = featuredMedia.decoration;
 				countEl.textContent = `${visible} ${visible > 1 ? 'articles' : 'article'}`;
 			}
 			if (resetBtn) {
-				resetBtn.toggleAttribute('hidden', selectedCategory === 'all' && !query);
+				resetBtn.toggleAttribute('hidden', selectedCategory === 'all' && sortOrder === 'desc' && !query);
 			}
 		};
 
 		if (toggleBtn && panel) {
 			toggleBtn.addEventListener('click', () => {
-				const isOpen = panel.hasAttribute('hidden');
-				panel.toggleAttribute('hidden', !isOpen);
-				toggleBtn.setAttribute('aria-expanded', String(isOpen));
-				toggleBtn.classList.toggle('is-open', isOpen);
-				if (isOpen && searchInput) searchInput.focus();
+				setDrawerOpen(!panel.classList.contains('is-open'));
 			});
 		}
+		if (closeBtn) closeBtn.addEventListener('click', () => setDrawerOpen(false));
+		if (backdrop) backdrop.addEventListener('click', () => setDrawerOpen(false));
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && panel?.classList.contains('is-open')) {
+				setDrawerOpen(false);
+			}
+		});
 
 		pills.forEach((pill) => {
 			pill.addEventListener('click', () => {
 				selectedCategory = pill.getAttribute('data-category-filter') || 'all';
 				pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+				applyFilters();
+			});
+		});
+
+		sortPills.forEach((pill) => {
+			pill.addEventListener('click', () => {
+				sortOrder = pill.getAttribute('data-sort-order') || 'desc';
+				sortPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+				applySort();
 				applyFilters();
 			});
 		});
@@ -326,10 +410,15 @@ const featuredDecoration = featuredMedia.decoration;
 		if (resetBtn) {
 			resetBtn.addEventListener('click', () => {
 				selectedCategory = 'all';
+				sortOrder = 'desc';
 				if (searchInput) searchInput.value = '';
 				pills.forEach((p) =>
 					p.classList.toggle('is-active', p.getAttribute('data-category-filter') === 'all'),
 				);
+				sortPills.forEach((p) =>
+					p.classList.toggle('is-active', p.getAttribute('data-sort-order') === 'desc'),
+				);
+				applySort();
 				applyFilters();
 			});
 		}
@@ -416,19 +505,117 @@ const featuredDecoration = featuredMedia.decoration;
 		color: var(--lyx-text-muted);
 	}
 
-	.blog-filter-panel {
-		display: flex;
-		flex-direction: column;
-		gap: 0.9rem;
-		padding: 1.15rem 1.25rem;
-		margin-bottom: 1.75rem;
-		border-radius: var(--lyx-radius);
-		border: 1px solid var(--lyx-border);
-		background: var(--lyx-surface);
+	.blog-drawer-backdrop {
+		position: fixed;
+		top: 65px;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 44;
+		background: rgba(0, 0, 0, 0.25);
+		backdrop-filter: blur(2px);
 	}
 
-	.blog-filter-panel[hidden] {
+	.blog-drawer-backdrop[hidden] {
 		display: none !important;
+	}
+
+	.blog-drawer {
+		position: fixed;
+		top: 65px;
+		left: 0;
+		z-index: 45;
+		width: min(320px, 88vw);
+		height: calc(100vh - 65px);
+		padding: 1.4rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		background: var(--lyx-surface);
+		border-right: 1px solid var(--lyx-border);
+		box-shadow: 12px 0 32px rgba(0, 0, 0, 0.35);
+		transform: translateX(-100%);
+		transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+		overflow-y: auto;
+	}
+
+	.blog-drawer.is-open {
+		transform: translateX(0);
+	}
+
+	.blog-drawer-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--lyx-border);
+	}
+
+	.blog-drawer-title {
+		font-family: var(--font-display);
+		font-size: 1.15rem;
+		font-weight: 700;
+		color: var(--lyx-text);
+	}
+
+	.blog-drawer-close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border: none;
+		border-radius: 0.5rem;
+		background: transparent;
+		color: var(--lyx-text-muted);
+		cursor: pointer;
+		transition: color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.blog-drawer-close:hover {
+		color: var(--lyx-text);
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.blog-drawer-section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+	}
+
+	.blog-drawer-label {
+		font-size: 0.76rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--lyx-text-muted);
+	}
+
+	.blog-filters--drawer {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		width: 100%;
+	}
+
+	.blog-filters--drawer .blog-filter-pill {
+		width: 100%;
+		justify-content: space-between;
+		border-radius: 10px;
+		padding: 0.62rem 0.9rem;
+	}
+
+	.blog-sort-group {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+
+	.blog-sort-group .blog-filter-pill {
+		width: 100%;
+		justify-content: center;
+		border-radius: 10px;
+		padding: 0.55rem 0.75rem;
 	}
 
 	.blog-search-wrap {
@@ -858,6 +1045,17 @@ const featuredDecoration = featuredMedia.decoration;
 		background: var(--lyx-accent-soft);
 		color: var(--lyx-accent);
 		border: 1px solid var(--lyx-accent-border);
+	}
+
+	.blog-version-pill {
+		padding: 0.14rem 0.5rem;
+		border-radius: 6px;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		background: rgba(255, 255, 255, 0.06);
+		color: var(--lyx-text-muted);
+		border: 1px solid var(--lyx-border);
 	}
 
 	.blog-empty,

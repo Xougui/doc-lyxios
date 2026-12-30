@@ -192,13 +192,32 @@ export function getPostUrl(entry: BlogEntry, locale: BlogLocale): string {
 	return `${getBlogBasePath(locale)}/${getPostSlug(entry)}/`;
 }
 
+function compareVersions(a?: string, b?: string): number {
+	if (!a && !b) return 0;
+	if (!a) return -1;
+	if (!b) return 1;
+	const pa = a.replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10) || 0);
+	const pb = b.replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10) || 0);
+	const len = Math.max(pa.length, pb.length);
+	for (let i = 0; i < len; i++) {
+		if ((pa[i] ?? 0) !== (pb[i] ?? 0)) {
+			return (pa[i] ?? 0) - (pb[i] ?? 0);
+		}
+	}
+	return 0;
+}
+
 export async function getBlogPosts(locale: BlogLocale): Promise<BlogEntry[]> {
 	const all = await getCollection('blog', (entry) => {
 		if (!entry.id.startsWith(`${locale}/`)) return false;
 		if (entry.data.draft && import.meta.env.PROD) return false;
 		return true;
 	});
-	return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+	return all.sort((a, b) => {
+		const dateDiff = b.data.date.getTime() - a.data.date.getTime();
+		if (dateDiff !== 0) return dateDiff;
+		return compareVersions(b.data.version, a.data.version);
+	});
 }
 
 export function getWordCount(body?: string): number {
