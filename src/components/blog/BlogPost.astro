@@ -225,6 +225,24 @@ const showUpdated =
 	</article>
 </BlogLayout>
 
+<script is:inline>
+	(function () {
+		const back = document.querySelector('.post-back');
+		if (!back) return;
+		back.addEventListener('click', (e) => {
+			if (window.history.length > 1 && document.referrer) {
+				try {
+					const ref = new URL(document.referrer);
+					if (ref.origin === window.location.origin && /^\/blog\/?$/.test(ref.pathname)) {
+						e.preventDefault();
+						window.history.back();
+					}
+				} catch {}
+			}
+		});
+	})();
+</script>
+
 <style>
 	.post-container {
 		max-width: 780px;

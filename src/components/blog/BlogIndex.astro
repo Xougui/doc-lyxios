@@ -71,12 +71,10 @@ const featuredDecoration = featuredMedia.decoration;
 				aria-expanded="false"
 				aria-controls="blog-filter-panel"
 			>
-				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<line x1="4" x2="20" y1="6" y2="6"></line>
-					<line x1="4" x2="20" y1="12" y2="12"></line>
-					<line x1="4" x2="20" y1="18" y2="18"></line>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"></path>
 				</svg>
-				<span>Rechercher &amp; filtrer</span>
+				<span>Trier</span>
 			</button>
 			<span class="blog-results-count" id="blog-results-count">{posts.length} articles</span>
 		</div>
@@ -111,12 +109,37 @@ const featuredDecoration = featuredMedia.decoration;
 				<span class="blog-drawer-label">Catégorie</span>
 				<div class="blog-filters blog-filters--drawer" role="group" aria-label="Filtrer par catégorie">
 					<button type="button" class="blog-filter-pill is-active" data-category-filter="all">
-						<span>{strings.allTags}</span>
+						<span class="blog-filter-label">
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect width="7" height="7" x="3" y="3" rx="1"></rect>
+								<rect width="7" height="7" x="14" y="3" rx="1"></rect>
+								<rect width="7" height="7" x="14" y="14" rx="1"></rect>
+								<rect width="7" height="7" x="3" y="14" rx="1"></rect>
+							</svg>
+							<span>{strings.allTags}</span>
+						</span>
 						<span class="blog-filter-count">{posts.length}</span>
 					</button>
 					{categories.map((cat) => (
 						<button type="button" class="blog-filter-pill" data-category-filter={cat.key}>
-							<span>{cat.label}</span>
+							<span class="blog-filter-label">
+								{cat.key === 'actualites' && (
+									<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+										<path d="M18 14h-8"></path>
+										<path d="M15 18h-5"></path>
+										<path d="M10 6h8v4h-8V6Z"></path>
+									</svg>
+								)}
+								{cat.key === 'maj' && (
+									<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+										<path d="M21 3v5h-5"></path>
+										<path d="M12 7v5l3 2"></path>
+									</svg>
+								)}
+								<span>{cat.label}</span>
+							</span>
 							<span class="blog-filter-count">{cat.count}</span>
 						</button>
 					))}
@@ -127,16 +150,36 @@ const featuredDecoration = featuredMedia.decoration;
 				<span class="blog-drawer-label">Tri par date</span>
 				<div class="blog-sort-group" role="group" aria-label="Trier par date">
 					<button type="button" class="blog-filter-pill is-active" data-sort-order="desc">
-						Plus récents
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="m14 18 4 4 4-4"></path>
+							<path d="M16 2v4"></path>
+							<path d="M18 14v8"></path>
+							<path d="M21 11.354V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.343"></path>
+							<path d="M3 10h18"></path>
+							<path d="M8 2v4"></path>
+						</svg>
+						<span>Plus récents</span>
 					</button>
 					<button type="button" class="blog-filter-pill" data-sort-order="asc">
-						Plus anciens
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="m14 18 4-4 4 4"></path>
+							<path d="M16 2v4"></path>
+							<path d="M18 22v-8"></path>
+							<path d="M21 11.343V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9"></path>
+							<path d="M3 10h18"></path>
+							<path d="M8 2v4"></path>
+						</svg>
+						<span>Plus anciens</span>
 					</button>
 				</div>
 			</div>
 
 			<button type="button" class="blog-filter-reset" id="blog-filter-reset" hidden>
-				Réinitialiser les filtres
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+					<path d="M3 3v5h5"></path>
+				</svg>
+				<span>Réinitialiser les filtres</span>
 			</button>
 		</aside>
 
@@ -168,12 +211,20 @@ const featuredDecoration = featuredMedia.decoration;
 							) : (
 								<div class="blog-cover-placeholder" aria-hidden="true">
 									<div class="blog-cover-placeholder-icon">
-										<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-											<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
-											<path d="M18 14h-8"></path>
-											<path d="M15 18h-5"></path>
-											<path d="M10 6h8v4h-8V6Z"></path>
-										</svg>
+										{featuredPost.data.category === 'maj' ? (
+											<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+												<path d="M21 3v5h-5"></path>
+												<path d="M12 7v5l3 2"></path>
+											</svg>
+										) : (
+											<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+												<path d="M18 14h-8"></path>
+												<path d="M15 18h-5"></path>
+												<path d="M10 6h8v4h-8V6Z"></path>
+											</svg>
+										)}
 									</div>
 									<span class="blog-cover-placeholder-label">{BLOG_CATEGORIES[featuredPost.data.category]}</span>
 								</div>
@@ -250,12 +301,20 @@ const featuredDecoration = featuredMedia.decoration;
 									) : (
 										<div class="blog-cover-placeholder blog-cover-placeholder--sm" aria-hidden="true">
 											<div class="blog-cover-placeholder-icon">
-												<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-													<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
-													<path d="M18 14h-8"></path>
-													<path d="M15 18h-5"></path>
-													<path d="M10 6h8v4h-8V6Z"></path>
-												</svg>
+												{post.data.category === 'maj' ? (
+													<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+														<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+														<path d="M21 3v5h-5"></path>
+														<path d="M12 7v5l3 2"></path>
+													</svg>
+												) : (
+													<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+														<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+														<path d="M18 14h-8"></path>
+														<path d="M15 18h-5"></path>
+														<path d="M10 6h8v4h-8V6Z"></path>
+													</svg>
+												)}
 											</div>
 											<span class="blog-cover-placeholder-label">{BLOG_CATEGORIES[post.data.category]}</span>
 										</div>
@@ -470,19 +529,26 @@ const featuredDecoration = featuredMedia.decoration;
 	}
 
 	.blog-filter-toggle {
+		position: fixed;
+		left: 0;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 43;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.52rem 0.95rem;
-		border-radius: 999px;
+		gap: 0.45rem;
+		padding: 0.65rem 0.95rem 0.65rem 0.75rem;
+		border-radius: 0 999px 999px 0;
 		border: 1px solid var(--lyx-border);
+		border-left: none;
 		background: var(--lyx-surface);
 		color: var(--lyx-text);
 		font-family: inherit;
-		font-size: 0.88rem;
+		font-size: 0.85rem;
 		font-weight: 600;
 		cursor: pointer;
-		transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+		transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, padding 0.16s ease;
 	}
 
 	.blog-filter-toggle:hover,
@@ -490,6 +556,7 @@ const featuredDecoration = featuredMedia.decoration;
 		border-color: var(--lyx-accent-border);
 		color: var(--lyx-accent);
 		background: var(--lyx-accent-soft);
+		padding-right: 1rem;
 	}
 
 	.blog-filter-chevron {
@@ -657,6 +724,9 @@ const featuredDecoration = featuredMedia.decoration;
 	}
 
 	.blog-filter-reset {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
 		margin-left: auto;
 		padding: 0.35rem 0.7rem;
 		border: none;
@@ -702,6 +772,12 @@ const featuredDecoration = featuredMedia.decoration;
 		background: var(--lyx-accent-soft);
 		border-color: var(--lyx-accent-border);
 		color: var(--lyx-accent);
+	}
+
+	.blog-filter-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
 	}
 
 	.blog-filter-count {
