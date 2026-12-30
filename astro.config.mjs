@@ -93,6 +93,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Lyxios Docs',
+			titleDelimiter: '-',
 			disable404Route: true,
 			editLink: {
 				baseUrl: 'https://github.com/Xougui/doc-lyxios/edit/main/',
