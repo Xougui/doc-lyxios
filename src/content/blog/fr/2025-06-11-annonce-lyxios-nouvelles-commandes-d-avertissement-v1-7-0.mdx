@@ -1,69 +1,23 @@
 ---
-title: "Annonce Lyxios - Nouvelles Commandes d'Avertissement (v1.7.0)"
+title: "Nouvelles commandes d'avertissement (v7.0.0)"
 date: 2025-06-11
 category: maj
-version: "1.7.0"
+version: "7.0.0"
 authors:
   - xougui
-excerpt: "Bonjour à tous les utilisateurs de Lyxios."
+excerpt: "Ajout des commandes de modération /warn, /unwarn, /warn-list, /warn-clear et /warn-top, avec correctifs mineurs."
 ---
 
----
+Une mise à jour importante arrive avec **de nouvelles commandes de modération** pour gérer les avertissements sur votre serveur.
 
-Bonjour à tous les utilisateurs de Lyxios !
+## Nouvelles commandes
 
-Nous sommes ravis d'annoncer une mise à jour importante pour Lyxios avec l'arrivée de **nouvelles commandes de modération** pour gérer les avertissements sur votre serveur. Ces commandes sont conçues pour vous offrir plus de contrôle et de visibilité sur les avertissements des membres.
+- **`/warn <utilisateur> <raison>`** : donne un avertissement à un utilisateur avec une raison (notification en MP si possible).
+- **`/unwarn <utilisateur> <numéro_warn>`** : retire un avertissement précis grâce à son numéro.
+- **`/warn-list <utilisateur>`** : affiche la liste complète des avertissements d'un utilisateur.
+- **`/warn-clear <utilisateur>`** : supprime tous les avertissements d'un utilisateur.
+- **`/warn-top`** : affiche les utilisateurs avec le plus d'avertissements sur le serveur.
 
-## Nouvelles Commandes :
+## Correctifs (v1.7.0)
 
-- **`/warn <utilisateur> <raison>`** : Permet de donner un avertissement à un utilisateur avec une raison spécifiée. L'utilisateur sera également notifié en message privé (si possible).
-
-- **`/unwarn <utilisateur> <numéro_warn>`** : Retire un avertissement spécifique à un utilisateur en utilisant son numéro d'avertissement.
-
-- **`/warn-list <utilisateur>`** : Affiche la liste complète des avertissements d'un utilisateur.
-
-- **`/warn-clear <utilisateur>`** : Supprime tous les avertissements d'un utilisateur.
-
-- **`/warn-top`** : Affiche les utilisateurs avec le plus d'avertissements sur le serveur.
-
-## Patch Notes (v1.7.0) :
-
-- Corrections de bugs mineures suite à la transition de l'identité du bot.
-
-Nous espérons que ces nouvelles fonctionnalités vous aideront à mieux modérer vos serveurs. N'hésitez pas à nous faire part de vos retours !
-
-Merci de votre soutien !
-
-L'équipe Lyxios
-
----
-
-## Lyxios Announcement - New Warning Commands (v1.7.0)
-
----
-
-Hello to all Lyxios users!
-
-We are excited to announce an important update for Lyxios with the arrival of **new moderation commands** to manage warnings on your server. These commands are designed to give you more control and visibility over member warnings.
-
-## New Commands:
-
-- **`/warn <user> <reason>`**: Allows you to issue a warning to a user with a specified reason. The user will also be notified via direct message (if possible).
-
-- **`/unwarn <user> <warn_number>`**: Removes a specific warning from a user by using its warning number.
-
-- **`/warn-list <user>`**: Displays the full list of warnings for a user.
-
-- **`/warn-clear <user>`**: Deletes all warnings for a user.
-
-- **`/warn-top`**: Shows users with the most warnings on the server.
-
-## Patch Notes (v1.7.0):
-
-- Minor bug fixes following the transition of the bot identity.
-
-We hope these new features will help you better moderate your servers. Feel free to give us your feedback!
-
-Thank you for your support!
-
-The Lyxios Team
+- Corrections de bugs mineurs suite à la transition de l'identité du bot.
